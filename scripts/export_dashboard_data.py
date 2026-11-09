@@ -10,6 +10,7 @@ before `npm run build`.
 
 import json
 import re
+from contextlib import closing
 import shutil
 import subprocess
 import sys
@@ -18,6 +19,7 @@ from pathlib import Path
 import pandas as pd
 
 import kpis
+import query
 from indicators import COUNTRY_CODE, INDICATORS
 from ingest_peers import PEER_COUNTRIES, PEER_INDICATORS
 from ingest_wage_rice import PXWEB_BASE, RICE_TABLES, WAGE_PDF_URL
@@ -82,6 +84,7 @@ def main():
     write("kpis.json", kpis.scorecard(kpis.load(PROCESSED)))
     write("checks.json", validation_results())
     write("limitations.json", limitations(ROOT / "docs" / "LIMITATIONS.md"))
+    write("presidencies.json", presidency_table())
     # The run order itself, so the method page draws the pipeline that runs.
     write("pipeline.json", {"command": "python scripts/run_pipeline.py",
                             "pipelines": PIPELINES})
@@ -116,6 +119,25 @@ def validation_results():
             results.append({"pipeline": pipeline, "script": script,
                             "exit_code": run.returncode, "checks": checks})
     return results
+
+
+PRESIDENCY_SQL = ROOT / "sql" / "02_who_had_it_better_by_presidency.sql"
+
+
+def presidency_table():
+    """The result of sql/02, run the way query.py runs it.
+
+    The presidents page shows this query's output, not a second
+    implementation of it, so the page and output/query-results.md agree.
+    """
+    sql_text = PRESIDENCY_SQL.read_text()
+    with closing(query.build_database()) as connection:
+        frame = pd.read_sql_query(sql_text, connection)
+    return {
+        "query": PRESIDENCY_SQL.relative_to(ROOT).as_posix(),
+        "question": query.read_question(sql_text),
+        "rows": json.loads(frame.to_json(orient="records")),
+    }
 
 
 BULLET = re.compile(r"^- \*\*(.+?)\*\*\s*(.*)$")
