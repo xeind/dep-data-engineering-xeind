@@ -12,6 +12,7 @@ import json
 import re
 from contextlib import closing
 import shutil
+import sqlite3
 import subprocess
 import sys
 from pathlib import Path
@@ -85,6 +86,7 @@ def main():
     write("checks.json", validation_results())
     write("limitations.json", limitations(ROOT / "docs" / "LIMITATIONS.md"))
     write("presidencies.json", presidency_table())
+    write_sql_page_data()
     # The run order itself, so the method page draws the pipeline that runs.
     write("pipeline.json", {"command": "python scripts/run_pipeline.py",
                             "pipelines": PIPELINES})
@@ -138,6 +140,33 @@ def presidency_table():
         "question": query.read_question(sql_text),
         "rows": json.loads(frame.to_json(orient="records")),
     }
+
+
+def write_sql_page_data():
+    """The SQL page runs the repo's queries in the browser on SQLite.
+
+    Ship the database query.py builds, not CSVs: pandas fixes the column
+    types (int64 -> INTEGER), and re-inferring them in the browser could turn
+    `year / 10` from integer into float division. Also ship every query with
+    its result, so the page can show that its own run matches.
+    """
+    queries = []
+    with closing(query.build_database()) as connection:
+        target = PUBLIC / "ledger.sqlite"
+        with closing(sqlite3.connect(target)) as copy:
+            connection.backup(copy)
+        print(f"wrote {target.relative_to(ROOT)}")
+        for path in sorted((ROOT / "sql").glob("*.sql")):
+            sql_text = path.read_text()
+            frame = pd.read_sql_query(sql_text, connection)
+            queries.append({
+                "file": path.relative_to(ROOT).as_posix(),
+                "question": query.read_question(sql_text),
+                "sql": sql_text,
+                "columns": list(frame.columns),
+                "rows": json.loads(frame.to_json(orient="values")),
+            })
+    write("queries.json", queries)
 
 
 BULLET = re.compile(r"^- \*\*(.+?)\*\*\s*(.*)$")

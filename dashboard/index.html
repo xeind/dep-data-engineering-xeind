@@ -9,6 +9,13 @@
     />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>The Ledger · Philippines 1960–2025</title>
+    <script>
+      // Apply a saved light/dark choice before first paint (see ThemeToggle.tsx).
+      try {
+        const theme = localStorage.getItem("ledger-theme");
+        if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
+      } catch {}
+    </script>
   </head>
   <body>
     <div id="root"></div>

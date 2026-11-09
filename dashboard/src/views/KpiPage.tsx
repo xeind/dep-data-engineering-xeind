@@ -1,4 +1,4 @@
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useParams } from "react-router";
 import kpisJson from "../data/kpis.json";
 import type { Kpi } from "../data/types";
@@ -32,6 +32,17 @@ export default function KpiPage() {
 function KpiView({ kpi }: { kpi: Kpi }) {
   const series = kpi.series;
   const [selected, setSelected] = useState(series[series.length - 1]);
+
+  // Keep the selected row visible inside the scroll box. Only the box scrolls:
+  // scrollIntoView could also move the page, which on load would jump down.
+  const tableBox = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const box = tableBox.current;
+    const row = box?.querySelector<HTMLElement>(`tr[data-year="${selected.year}"]`);
+    if (!box || !row) return;
+    const top = row.offsetTop - box.clientHeight / 2 + row.offsetHeight / 2;
+    box.scrollTop = Math.max(0, top);
+  }, [selected]);
   const format = useCallback((v: number) => formatValue(kpi, v), [kpi]);
   const i = series.findIndex((p) => p.year === selected.year);
   // Readings on either side of a basis change (Gini: consumption to income in
@@ -94,8 +105,10 @@ function KpiView({ kpi }: { kpi: Kpi }) {
 
         <div>
           <h2 className="text-ink-secondary text-xs tracking-widest uppercase">Every reading</h2>
-          <table className="mt-2 w-full border-collapse text-sm tabular-nums" style={{ borderTop: "var(--rule-double)", borderBottom: "var(--rule-double)" }}>
-            <thead>
+          {/* A scroll box with a pinned header: GDP alone has 66 readings. */}
+          <div ref={tableBox} className="mt-2 max-h-[28rem] overflow-y-auto" style={{ borderTop: "var(--rule-double)", borderBottom: "var(--rule-double)" }}>
+          <table className="w-full border-collapse text-sm tabular-nums">
+            <thead className="bg-paper sticky top-0">
               <tr className="text-ink-secondary text-xs" style={{ borderBottom: "var(--rule-dotted)" }}>
                 <th scope="col" className="py-1.5 text-left font-normal">Year</th>
                 <th scope="col" className="py-1.5 text-right font-normal">Reading</th>
@@ -108,6 +121,7 @@ function KpiView({ kpi }: { kpi: Kpi }) {
                   key={p.year}
                   onClick={() => setSelected(p)}
                   aria-selected={p.year === selected.year}
+                  data-year={p.year}
                   className={`cursor-pointer ${p.year === selected.year ? "bg-paper-raised text-accent" : "hover:bg-paper-raised"} ${kpi.since && p.year < kpi.since ? "text-ink-muted" : ""}`}
                   style={{ borderBottom: "var(--rule-hair)" }}
                 >
@@ -120,6 +134,7 @@ function KpiView({ kpi }: { kpi: Kpi }) {
               ))}
             </tbody>
           </table>
+          </div>
         </div>
       </section>
     </article>

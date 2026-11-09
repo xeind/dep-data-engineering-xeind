@@ -35,8 +35,10 @@ ANALYSIS                                    reads data/processed/
   notebooks/segmentation.ipynb   indicators.csv, peers.csv     -> output/figures/seg-*.png
   notebooks/kpis.ipynb           indicators.csv, wage_rice.csv -> output/figures/kpi-*.png
 
-DASHBOARD
-  dashboard/  React app, bundles indicators.json at build time -> GitHub Pages
+SITE
+  -> scripts/export_dashboard_data.py  -> dashboard/src/data/*.json     imported at build time
+                                          dashboard/public/data/        CSVs, ledger.sqlite
+  dashboard/  Vite + React app "The Ledger" -> dist/ -> GitHub Pages
 ```
 
 ## Directory Structure
@@ -70,7 +72,9 @@ dep-data-engineering-xeind/
 │   ├── validate_peers.py           # peers: data quality gate
 │   ├── ingest_wage_rice.py         # wage-rice: fetch rice, check transcription
 │   ├── transform_wage_rice.py      # wage-rice: annualise + ratio
-│   └── validate_wage_rice.py       # wage-rice: data quality gate
+│   ├── validate_wage_rice.py       # wage-rice: data quality gate
+│   ├── kpis.py                     # the five KPIs and their verdict rules
+│   └── export_dashboard_data.py    # last step: writes everything the site reads
 ├── sql/                            # 5 business questions, one file each
 ├── notebooks/
 │   ├── insights.ipynb
@@ -79,11 +83,19 @@ dep-data-engineering-xeind/
 ├── output/
 │   ├── figures/                    # exported charts
 │   └── query-results.md
-├── dashboard/                      # Vite + React app
+├── dashboard/                      # Vite + React app, "The Ledger"
+│   ├── index.html
 │   ├── src/
-│   │   ├── data/                   # dataset.ts + bundled indicators.json
-│   │   ├── components/ui/          # shadcn-style primitives
-│   │   └── components/charts/      # ProgressGapChart, SeriesChart
+│   │   ├── pages.ts                # every page: path, title, audience question
+│   │   ├── views/                  # one file per page
+│   │   ├── components/             # layout, charts, jump menu, theme toggle
+│   │   ├── lib/                    # formatting, cohorts, peers, datasets
+│   │   ├── styles/tokens.css       # colours, type, rules; light and dark
+│   │   └── data/                   # types.ts; the *.json here is generated, not committed
+│   ├── public/data/                # generated CSVs and ledger.sqlite, not committed
+│   ├── scripts/
+│   │   ├── write_route_pages.mjs   # after the build: index.html at every address
+│   │   └── check_pages.mjs         # loads every page at 375 and 1440 px
 │   └── dist/                       # build output, not committed
 ├── docs/
 │   ├── ARCHITECTURE.md
@@ -155,12 +167,34 @@ day-weighted annual wage, and divides. Eighteen checks gate it. See
 Read only from `data/processed/` and write only to `output/figures/`. They
 are committed with outputs embedded, so GitHub renders every chart.
 
-### Dashboard (`dashboard/`)
+### Export (`scripts/export_dashboard_data.py`)
 
-A Vite + React app. `indicators.json` is imported at build time rather than
-fetched, so there is no runtime data request and no base-path problem on
-Pages. Deployed by `.github/workflows/pages.yml` on any push to `main` that
-touches `dashboard/` or `data/processed/`.
+The last pipeline step. It writes everything the site reads, so the site
+never computes a headline number itself:
+
+- the processed tables as JSON, and the three CSVs for download
+- `kpis.json`: the five KPIs and verdicts, from `scripts/kpis.py`
+- `checks.json`: every check each validator prints
+- `presidencies.json` and `queries.json`: the results of the `sql/` files,
+  run the way `query.py` runs them
+- `ledger.sqlite`: the database `query.py` builds, for the SQL page
+- `sources.json`, `pipeline.json`, `limitations.json`, `cleaning-report.json`
+
+The generated files are not committed; the deploy rebuilds them.
+
+### Site (`dashboard/`)
+
+"The Ledger", a Vite + React app with ten pages: the five-KPI front page,
+one page per KPI, any year, a birth cohort, the five neighbours, the ten
+administrations, rice and wages, every dataset, SQL in the browser, and
+this method. JSON is imported at build time, so there is no runtime data
+request except on `/sql`, which fetches `ledger.sqlite`.
+
+`.github/workflows/pages.yml` runs `run_pipeline.py --offline` first, so a
+failed check stops the deploy, then builds the app and uploads `dist/`. It
+runs on any push to `main` that touches `dashboard/`, `data/`, `scripts/` or
+`sql/`. `npm run check` loads every page the way Pages serves it and fails on
+any console error.
 
 ## Tech Stack
 
@@ -173,11 +207,15 @@ touches `dashboard/` or `data/processed/`.
 | Transform | pandas | Reshape, derive, write |
 | Validation | pandas | Data quality gate |
 | Analysis | Jupyter + Plotly | Exploration, figure export |
-| App | React + TypeScript + Vite | Dashboard |
-| Styling | Tailwind CSS v4 | Design tokens, layout |
-| Components | shadcn-style primitives | Card, Button |
-| Charts | Recharts | Line, area, reference bands and markers |
-| Motion | motion | Entrance and state transitions |
+| App | React + TypeScript + Vite | The site |
+| Routing | React Router | Ten pages, clean URLs |
+| Styling | Tailwind CSS v4 + `tokens.css` | Yearbook design tokens, light and dark |
+| Charts | Observable Plot; hand-drawn SVG sparklines | KPI, cohort and neighbour charts |
+| Tables | TanStack Table | Search, sort and column picker on `/data` |
+| SQL in the browser | sql.js (SQLite in WASM) | Runs the `sql/` files on `/sql` |
+| Jump menu | cmdk | ⌘K search across pages, measures, years |
+| Motion | motion | Ranking rows reorder on `/neighbours` |
+| Page checks | Playwright | `npm run check` |
 | Deployment | GitHub Pages via Actions | Static hosting |
 
 ## Design Decisions
@@ -189,61 +227,51 @@ a different indicator list — 11, a different 11, and 10. `scripts/indicators.p
 now defines the codes, column names, and units once, and both `ingest.py` and
 `transform.py` import it.
 
-### Why index everything to 1960 = 100?
+### Why the site computes no headline number
 
-The original plan was one timeline with GDP, life expectancy, and inflation
-overlaid. Those have different units, which means two y-scales, and the
-alignment between two y-scales is arbitrary — it invents a correlation the
-data does not contain. Indexing every series to a shared 1960 base puts them
-on one honest axis, and the gap between the GDP line and the life-expectancy
-line becomes the answer to the project question rather than an artifact of
-scale choice.
+Every KPI value, verdict and SQL result on the site comes from the export,
+which runs the same Python and SQL as the notebooks and `query.py`. A second
+implementation in TypeScript would drift. The site only computes what
+depends on the visitor's input: a birth year, a chosen year, an edited query.
 
-Only series with a real 1960 observation appear on that chart. Indexing the
-Gini series, which starts in 1985, to a 1960 base it never had would be
-fabrication. Those series get their own charts in native units.
+### Why a table-first design
 
-### Why a build step, when the earlier plan said none?
+The question is about 65 years of exact numbers, and the audience will want
+to check them. So the site reads like a statistical yearbook: tables with
+ruled lines, tabular figures, and charts inside the cells (sparklines, bars)
+or beside the tables, never instead of them. Every chart has its numbers in
+a table on the same page.
 
-The earlier decision was a single static `index.html` pulling React and
-Plotly from a CDN, chosen because Pages hosts static files. shadcn/ui cannot
-work that way — it is component source copied into the project, and it needs
-Tailwind compiled. Since the stack now includes it, the app is built by Vite
-and Actions uploads `dist/` as the Pages artifact. Pages still only ever
-serves static files; the build just happens in CI instead of not at all.
+### Why SQLite in the browser, not DuckDB
 
-### Why Recharts instead of Plotly?
+The plan named DuckDB-WASM. Run against the same data, DuckDB failed
+`sql/01` with a GROUP BY error and returned 49 rows instead of 6 for
+`sql/03`, because it divides integers as floats and `year / 10 * 10` stops
+producing decades. `query.py` runs on SQLite, so the SQL page uses sql.js
+and loads the database file `query.py` builds. All five queries match
+`output/query-results.md`, and the page says so when they do.
 
-Recharts composes with the React component tree and the Tailwind token layer,
-so the charts inherit the same colour and type scale as the rest of the UI.
-Plotly brings its own rendering and theming model, which would mean
-maintaining two design systems. Plotly stays in the notebooks, where static
-figure export is what matters.
+### Why a copy of index.html at every address
+
+GitHub Pages has no rewrite rules. With only a `404.html` fallback, every
+deep link such as `/year/1975` came back as HTTP 404 with a console error,
+which crawlers and link previews read as a missing page. After the build,
+`write_route_pages.mjs` writes `index.html` at all 145 real addresses;
+unknown addresses still get a true 404.
 
 ### When charts animate, and when they do not
 
-Recharts draws lines progressively on mount. Firing that on page load meant
-five charts animating at once, most of them off-screen where nobody saw
-them, and any interruption left a truncated line that looked like a bug.
-
-The single-series charts now mount when they scroll into view instead, so
-the line draws itself as the reader arrives at it. A two-second fallback
-renders them regardless, so a chart never sits blank when it is printed,
-opened on a very tall viewport, or jumped to directly.
-
-The main chart does not draw on mount. It is the first thing on the page and
-carries the argument, so its data appears immediately. Its motion is in the
-brush: jumping to an administration glides the window over 500ms rather than
-snapping, which keeps the reader oriented in the 66-year range.
-
-All of it is disabled under `prefers-reduced-motion`, which renders every
-chart immediately and turns the brush jump into an instant move.
+Only the neighbours ranking moves: rows slide to their new rank as the year
+changes, because the reorder is the point. Nothing animates on page load.
+Under `prefers-reduced-motion` the rows jump instead of sliding.
 
 ### Colour
 
-Palette, contrast, and colourblind separation follow a validated categorical
-scale, checked with a script rather than by eye, in both light and dark. Hues
-are assigned per series identity and never by rank, so toggling a series off
-never repaints the others. Three light-mode hues fall below 3:1 against the
-surface, so the main chart carries direct endpoint labels and a table view —
-identity is never colour alone.
+Paper, ink and one red accent, defined in `dashboard/src/styles/tokens.css`
+for light and dark. Every text colour passes WCAG AA in both modes; the
+values were computed with a contrast script, not picked by eye. The five
+countries use a validated categorical scale, assigned by country and never
+by rank. Three light-mode country colours fall below 3:1 against the paper,
+so every chart that uses them carries direct labels and a table. The red
+accent marks emphasis and links; it never means "worse". Better and worse
+read from a glyph and a word: ▲ Improved, – Mixed, ▼ Worsened.

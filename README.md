@@ -1,5 +1,19 @@
 # 1960 vs 2025: Who Had It Better?
 
+**Did the average Filipino's life actually get better between 1960 and 2025?**
+Mostly yes, and slower than next door. Income per person is 3.6 times its
+1960 level, infant deaths fell by two-thirds, and a day's minimum wage buys
+more rice than in 1990. But in 1960 the Philippines was the second-richest of
+the four neighbours with data, and by 2025 it was the poorest of five.
+
+**Live site: [The Ledger](https://xeind.github.io/dep-data-engineering-xeind/)**
+
+A Python pipeline pulls 16 World Bank series for the Philippines, the same
+core series for four neighbours, and 36 years of NCR minimum wages and rice
+prices. It runs 50 checks on the result, then publishes it as a site where
+every number can be traced to its source and every SQL query re-run in the
+browser.
+
 ## Thought Process
 
 I'm still figuring out what exactly I want to build. But here's where my head is at.
@@ -99,7 +113,7 @@ For lifestyle comparisons, ratios may be more honest than raw pesos:
 
 Prices were lower before, of course. The better question is: **after adjusting for inflation and income, what could a Filipino household actually afford?**
 
-## Likely Data Source
+## Data Source
 
 My primary source is the **World Bank API** (https://api.worldbank.org/v2/country/PH), which is free, requires no API key, and provides Philippines indicators such as GDP per capita, life expectancy, inflation, population, unemployment, inequality, remittances, health spending, and household consumption from 1960 onward.
 
@@ -151,6 +165,23 @@ Useful starting indicators:
 - **Known limitations:** The PSA site is currently blocked by a Cloudflare challenge from this environment, the survey is less frequent than the World Bank annual series, and the files may need manual download and cleaning.
 
 For Week 2, my committed plan is: **primary source = World Bank API**, **fallback source = PSA FIES**.
+
+## Pipeline
+
+Three pipelines, each ingest → transform → validate, then one export step
+that writes everything the site reads:
+
+- **Main:** 16 World Bank series for the Philippines, 1960–2025, 25 checks.
+- **Peers:** the same core series for Thailand, Viet Nam, Indonesia and
+  Malaysia, 7 checks.
+- **Wage-rice:** NCR minimum wage orders and PSA rice prices, 1990–2025,
+  18 checks.
+- **Export:** the KPI scorecard, every check result, the SQL results and the
+  SQLite database for the site.
+
+One command runs all of it, in order, and stops at the first failure. The
+diagram and the design decisions are in
+[`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
 
 ## How To Run
 
@@ -356,6 +387,44 @@ income and lifespan, the two measures that reach back that far. Most of the
 gain came before 2015. The notebook's inference section states what the data
 cannot show, including cause.
 
-## Possible Final Dashboard
+## Dashboard
 
-The dashboard should let someone explore their own question. One 65-year timeline as the base. GDP is the default line. Toggle on life expectancy or inflation. Presidential eras appear as background bands. Event markers for recessions and crises. Era toggles: click "Internet Era" and the pre-1994 section grays out. Click "OFW Boom" and watch remittance lines against GDP. Pick any year - see what life was like. Pick two presidencies - see which had better numbers.
+**[The Ledger](https://xeind.github.io/dep-data-engineering-xeind/)** is built
+from the pipeline's output on every deploy, and a failed check stops the
+deploy. It reads like a statistical yearbook: tables first, with the charts
+inside or beside them, so every number can be checked.
+
+| Page | The question it answers |
+|---|---|
+| Ledger | Did life get better? The answer in one sentence and five KPIs with verdicts |
+| KPI pages | When did each measure improve, and when did it stall? |
+| Year | Was my youth really easier? Any year from 1960 beside the latest |
+| Born | How did my generation fare? Any birth year, from birth to age 20 |
+| Neighbours | Is home falling behind? The five countries ranked, year by year |
+| Presidents | What changed during each term? The `sql/02` result, shaded by rank |
+| Rice | What does a day's minimum wage buy? 1990–2025 |
+| Data | What exactly is in the dataset? Every table, searchable, with CSV downloads |
+| SQL | Can I check the numbers myself? The five queries, editable, run in the browser |
+| Method | Where does every number come from? The pipeline, all 50 checks, sources, limits |
+
+The first plan was one 65-year timeline with toggles. The site keeps the
+questions behind it, "pick any year" and "pick two presidencies", and answers
+them as tables you can read and check.
+
+## Limitations
+
+Every number except the rice ratio is a national average, so none shows how
+a given household, region or income group fared. Nothing here shows cause:
+the presidents page shows what changed during each term, not who changed it.
+The Gini series switches from consumption to income in 2000, so readings on
+either side of that year do not compare. The rice ratio covers NCR
+minimum-wage earners and one food item. The full list is in
+[`docs/LIMITATIONS.md`](docs/LIMITATIONS.md).
+
+## Next Steps
+
+- Add the three sources already built and tested outside this repo: World
+  Bank poverty and income distribution, real wages back to 1951, and food
+  supply and schooling.
+- Make `notebooks/kpis.ipynb` import `scripts/kpis.py`, so the KPI rules live
+  in one place.

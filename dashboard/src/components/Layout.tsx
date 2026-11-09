@@ -1,6 +1,7 @@
 import { NavLink, Outlet, ScrollRestoration } from "react-router";
 import { PAGES } from "../pages";
 import JumpMenu from "./JumpMenu";
+import ThemeToggle from "./ThemeToggle";
 
 export default function Layout() {
   return (
@@ -13,9 +14,13 @@ export default function Layout() {
           <span className="text-ink-secondary hidden text-xs tracking-widest uppercase sm:inline">
             Philippines 1960–2025
           </span>
-          <JumpMenu />
+          <span className="flex gap-2">
+            <ThemeToggle />
+            <JumpMenu />
+          </span>
         </div>
-        <nav aria-label="Pages" className="-mx-[var(--gutter)] mt-4 overflow-x-auto px-[var(--gutter)]">
+        {/* On phones the tabs scroll sideways; the fade at the right edge says there are more. */}
+        <nav aria-label="Pages" className="-mx-[var(--gutter)] mt-4 overflow-x-auto px-[var(--gutter)] [mask-image:linear-gradient(to_right,black_80%,transparent)] sm:[mask-image:none]">
           <ul className="flex gap-5 pb-3 text-sm whitespace-nowrap">
             {PAGES.map((page) => (
               <li key={page.href}>

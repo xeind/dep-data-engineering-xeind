@@ -15,6 +15,7 @@ const BornPage = lazy(() => import("./views/BornPage"));
 const NeighboursPage = lazy(() => import("./views/NeighboursPage"));
 const PresidentsPage = lazy(() => import("./views/PresidentsPage"));
 const RicePage = lazy(() => import("./views/RicePage"));
+const SqlPage = lazy(() => import("./views/SqlPage"));
 
 const NOT_FOUND = { path: "*", href: "", title: "Not in the ledger", question: "No page lives at this address.", step: "" };
 
@@ -32,6 +33,7 @@ const VIEWS: Record<string, ReactElement> = {
   presidents: <Loading><PresidentsPage /></Loading>,
   rice: <Loading><RicePage /></Loading>,
   data: <Loading><DataPage /></Loading>,
+  sql: <Loading><SqlPage /></Loading>,
   method: <Loading><MethodPage /></Loading>,
 };
 

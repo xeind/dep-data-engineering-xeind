@@ -24,7 +24,7 @@ const BASE = "/dep-data-engineering-xeind";
 const DIST = new URL("../dist/", import.meta.url).pathname;
 const SHOTS = join(tmpdir(), "ledger-check");
 const WIDTHS = [375, 1440];
-const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml", ".woff2": "font/woff2", ".json": "application/json" };
+const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml", ".woff2": "font/woff2", ".json": "application/json", ".wasm": "application/wasm", ".csv": "text/csv" };
 
 const NOT_FOUND = "/no-such-page";
 const ROUTES = [...PAGES.map((p) => p.href), ...KPI_IDS.map((id) => `/kpi/${id}`), "/year", NOT_FOUND];
