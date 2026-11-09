@@ -11,6 +11,10 @@ import YearPage from "./views/YearPage";
 const KpiPage = lazy(() => import("./views/KpiPage"));
 const DataPage = lazy(() => import("./views/DataPage"));
 const MethodPage = lazy(() => import("./views/MethodPage"));
+const BornPage = lazy(() => import("./views/BornPage"));
+const NeighboursPage = lazy(() => import("./views/NeighboursPage"));
+const PresidentsPage = lazy(() => import("./views/PresidentsPage"));
+const RicePage = lazy(() => import("./views/RicePage"));
 
 const NOT_FOUND = { path: "*", href: "", title: "Not in the ledger", question: "No page lives at this address.", step: "" };
 
@@ -23,6 +27,10 @@ const VIEWS: Record<string, ReactElement> = {
   "": <Home />,
   "kpi/:id": <Loading><KpiPage /></Loading>,
   "year/:year?": <YearPage />,
+  "born/:year?": <Loading><BornPage /></Loading>,
+  neighbours: <Loading><NeighboursPage /></Loading>,
+  presidents: <Loading><PresidentsPage /></Loading>,
+  rice: <Loading><RicePage /></Loading>,
   data: <Loading><DataPage /></Loading>,
   method: <Loading><MethodPage /></Loading>,
 };
