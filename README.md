@@ -177,6 +177,21 @@ and names it.
 The raw snapshots are committed, so `--offline` reproduces every number in
 this repo. All transform steps write byte-identical output on repeated runs.
 
+### The site
+
+The last pipeline step, `export_dashboard_data.py`, writes the data the site
+reads into `dashboard/src/data/` and `dashboard/public/data/`. Those files
+are not committed, so run the pipeline before the first build. Needs Node 24.
+
+```bash
+python scripts/run_pipeline.py --offline
+cd dashboard
+npm ci
+npm run dev      # local preview
+npm run build    # the files GitHub Pages serves, in dashboard/dist/
+npm run check    # loads every page at 375 and 1440 px; fails on any console error
+```
+
 ### Step by step
 
 The same run, one script at a time. Order matters. Each step reads what the

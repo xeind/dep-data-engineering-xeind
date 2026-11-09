@@ -1,0 +1,92 @@
+/*
+ * The Ledger — design tokens. Style: statistical yearbook.
+ * See dep-data/M6-SITE-PLAN.md section 7.
+ *
+ * Contrast checked 2026-11-09 with the dataviz skill's validate_palette.js:
+ *   text (WCAG / APCA) on paper and raised, both modes:
+ *     ink 14.2+ / 94+, secondary 7.2+ / 80+ (light), muted 5.2+ / 71+ (light),
+ *     dark secondary 10.4+ / 75+, dark muted 8.0+ / 60+, accent 5.8+ / 72+ (light), 8.6+ / 64+ (dark).
+ *   series 1–5 (the reference categorical palette, unchanged):
+ *     light on #fbf8f1: all hard checks pass; slots 3–5 sit below 3:1, so any
+ *     chart using them must carry direct labels or a table view.
+ *     dark on #142035: all checks pass.
+ *   Fonts: all three use tabular digits by default (one advance width for 0–9).
+ */
+
+:root {
+  color-scheme: light;
+
+  /* paper and ink */
+  --paper: #f6f1e7;          /* page */
+  --paper-raised: #fbf8f1;   /* tables, chart surface */
+  --ink: #14213d;            /* body text, double rules */
+  --ink-secondary: #44506a;  /* labels, column heads */
+  --ink-muted: #6a6457;      /* footnotes, source lines */
+  --accent: #b3261e;         /* emphasis and links only; never means "worse" */
+  --rule: #c9bfa8;           /* hairlines and dotted leaders (decorative) */
+
+  /* countries, fixed order: assign by country, never by rank */
+  --series-1: #2a78d6;
+  --series-2: #eb6834;
+  --series-3: #1baf7a;
+  --series-4: #eda100;
+  --series-5: #e87ba4;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+    --paper: #0e1626;
+    --paper-raised: #142035;
+    --ink: #f3ecdc;
+    --ink-secondary: #d6cebd;
+    --ink-muted: #bdb5a2;
+    --accent: #f7a99f;
+    --rule: #33405a;
+    --series-1: #3987e5;
+    --series-2: #d95926;
+    --series-3: #199e70;
+    --series-4: #c98500;
+    --series-5: #d55181;
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #0e1626;
+  --paper-raised: #142035;
+  --ink: #f3ecdc;
+  --ink-secondary: #d6cebd;
+  --ink-muted: #bdb5a2;
+  --accent: #f7a99f;
+  --rule: #33405a;
+  --series-1: #3987e5;
+  --series-2: #d95926;
+  --series-3: #199e70;
+  --series-4: #c98500;
+  --series-5: #d55181;
+}
+
+:root {
+  /* type */
+  --font-serif: "Source Serif 4 Variable", Georgia, serif;   /* headlines, answers */
+  --font-sans: "IBM Plex Sans Variable", system-ui, sans-serif; /* tables, UI */
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;      /* /sql only */
+
+  --text-xs: 0.75rem;    /* source lines */
+  --text-sm: 0.875rem;   /* table cells */
+  --text-base: 1rem;     /* body */
+  --text-lg: 1.25rem;    /* page answer sentence */
+  --text-xl: 1.75rem;    /* page title */
+  --text-2xl: 2.5rem;    /* front-page question */
+
+  /* rules */
+  --rule-hair: 1px solid var(--rule);
+  --rule-dotted: 1px dotted var(--rule);
+  --rule-double: 3px double var(--ink);   /* opens and closes every table */
+
+  /* grid: 12 columns from 640px; tables become stacked cards below it */
+  --page-max: 72rem;
+  --gutter: 1.5rem;
+  --space: 0.25rem;      /* spacing unit; use multiples */
+}

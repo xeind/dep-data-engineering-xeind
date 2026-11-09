@@ -1,6 +1,14 @@
 name: Deploy Dashboard to GitHub Pages
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - "dashboard/**"
+      - "data/**"
+      - "scripts/**"
+      - "sql/**"
+      - ".github/workflows/pages.yml"
   workflow_dispatch:
 
 permissions:
@@ -13,19 +21,51 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+
+      # The offline pipeline needs only pandas; the pin matches requirements.txt.
+      - run: pip install pandas==3.0.5
+
+      # Rebuild from data/raw/, run every validator, then export the JSON the
+      # site imports. Any failed check exits non-zero, so a broken dataset
+      # never reaches the live site.
+      - name: Run pipeline and export site data
+        run: python scripts/run_pipeline.py --offline
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: dashboard/package-lock.json
+
+      - name: Build site
+        working-directory: dashboard
+        run: |
+          npm ci
+          # Also writes index.html at every real address and a 404.html copy,
+          # so deep links such as /year/1975 load with status 200 on Pages.
+          # See dashboard/scripts/write_route_pages.mjs.
+          npm run build
+
+      - uses: actions/configure-pages@v6
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dashboard/dist
+
   deploy:
+    needs: build
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
-
-      - uses: actions/configure-pages@v5
-
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: dashboard/
-
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5

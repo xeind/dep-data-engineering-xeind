@@ -16,3 +16,9 @@ venv/
 # Node — the dashboard keeps its own .gitignore too, this is the backstop
 node_modules/
 dist/
+*.tsbuildinfo
+
+# Written by scripts/export_dashboard_data.py on every pipeline run, from
+# data/processed/. The deploy regenerates them, so git keeps only the source.
+dashboard/src/data/*.json
+dashboard/public/data/

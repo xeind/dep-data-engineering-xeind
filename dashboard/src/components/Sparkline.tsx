@@ -1,0 +1,77 @@
+import { useState } from "react";
+import { FIRST_YEAR, LAST_YEAR } from "../pages";
+
+type Point = { year: number; value: number };
+
+type Props = {
+  series: Point[];
+  format: (value: number) => string;
+  /** Readings before this year are drawn faded: a different, non-comparable basis. */
+  since?: number | null;
+  label: string;
+};
+
+const W = 132;
+const H = 32;
+const PAD = 4;
+
+// Every sparkline shares the 1960–2025 axis, so years line up row to row.
+const x = (year: number) => PAD + ((year - FIRST_YEAR) / (LAST_YEAR - FIRST_YEAR)) * (W - 2 * PAD);
+
+export default function Sparkline({ series, format, since, label }: Props) {
+  const [hover, setHover] = useState<Point | null>(null);
+  const values = series.map((p) => p.value);
+  const lo = Math.min(...values);
+  const hi = Math.max(...values);
+  const y = (v: number) => H - PAD - ((v - lo) / (hi - lo || 1)) * (H - 2 * PAD);
+  const path = (points: Point[]) => points.map((p, i) => `${i ? "L" : "M"}${x(p.year).toFixed(1)},${y(p.value).toFixed(1)}`).join("");
+
+  const before = since ? series.filter((p) => p.year < since) : [];
+  const main = since ? series.filter((p) => p.year >= since) : series;
+  const first = main[0];
+  const last = main[main.length - 1];
+
+  function onMove(event: React.PointerEvent<SVGSVGElement>) {
+    const box = event.currentTarget.getBoundingClientRect();
+    const year = FIRST_YEAR + ((event.clientX - box.left) / box.width * W - PAD) / (W - 2 * PAD) * (LAST_YEAR - FIRST_YEAR);
+    let nearest = series[0];
+    for (const p of series) if (Math.abs(p.year - year) < Math.abs(nearest.year - year)) nearest = p;
+    setHover(nearest);
+  }
+
+  return (
+    <span className="relative inline-block align-middle">
+      <svg
+        width={W}
+        height={H}
+        viewBox={`0 0 ${W} ${H}`}
+        role="img"
+        aria-label={label}
+        className="block cursor-crosshair overflow-visible"
+        onPointerMove={onMove}
+        onPointerLeave={() => setHover(null)}
+      >
+        {before.length > 1 && (
+          <path d={path(before)} fill="none" stroke="var(--ink-muted)" strokeWidth={1.5} strokeDasharray="2 2" />
+        )}
+        <path d={path(main)} fill="none" stroke="var(--ink)" strokeWidth={1.5} strokeLinejoin="round" />
+        <circle cx={x(first.year)} cy={y(first.value)} r={2.5} fill="var(--ink)" />
+        <circle cx={x(last.year)} cy={y(last.value)} r={2.5} fill="var(--accent)" />
+        {hover && (
+          <>
+            <line x1={x(hover.year)} x2={x(hover.year)} y1={0} y2={H} stroke="var(--rule)" />
+            <circle cx={x(hover.year)} cy={y(hover.value)} r={3} fill="var(--paper-raised)" stroke="var(--ink)" strokeWidth={1.5} />
+          </>
+        )}
+      </svg>
+      {hover && (
+        <span
+          className="bg-ink text-paper pointer-events-none absolute bottom-full mb-1 -translate-x-1/2 rounded px-1.5 py-0.5 text-xs whitespace-nowrap"
+          style={{ left: x(hover.year) }}
+        >
+          {hover.year}: {format(hover.value)}
+        </span>
+      )}
+    </span>
+  );
+}
