@@ -1,5 +1,7 @@
 """
-Copy the processed datasets the dashboard bundles into dashboard/src/data/.
+Write everything the dashboard bundles into dashboard/src/data/: the
+processed datasets, the KPI scorecard, every validation result, and the
+source list.
 
 The dashboard imports these JSON files at build time, so they must be
 refreshed after every pipeline run. The Pages workflow runs this script
@@ -7,14 +9,25 @@ before `npm run build`.
 """
 
 import json
+import re
+import shutil
+import subprocess
+import sys
 from pathlib import Path
 
 import pandas as pd
+
+import kpis
+from indicators import COUNTRY_CODE, INDICATORS
+from ingest_peers import PEER_COUNTRIES, PEER_INDICATORS
+from ingest_wage_rice import PXWEB_BASE, RICE_TABLES, WAGE_PDF_URL
+from run_pipeline import PIPELINES
 
 ROOT = Path(__file__).resolve().parent.parent
 PROCESSED = ROOT / "data" / "processed"
 REFERENCE = ROOT / "data" / "reference"
 TARGET = ROOT / "dashboard" / "src" / "data"
+PUBLIC = ROOT / "dashboard" / "public" / "data"
 
 
 def records(csv_path):
@@ -54,6 +67,106 @@ def main():
 
     sources = json.loads((REFERENCE / "primary_sources.json").read_text())
     write("primary_sources.json", sources)
+
+    # The processed CSVs themselves, served for download from the data page,
+    # so a download is byte-for-byte what the pipeline produced.
+    PUBLIC.mkdir(parents=True, exist_ok=True)
+    for name in ("indicators.csv", "peers.csv", "wage_rice.csv"):
+        shutil.copyfile(PROCESSED / name, PUBLIC / name)
+        print(f"copied {(PUBLIC / name).relative_to(ROOT)}")
+
+    # Per-column coverage and the stated reason for every gap, so the site
+    # can say why a cell is blank instead of leaving it empty.
+    write("cleaning-report.json", json.loads((PROCESSED / "cleaning-report.json").read_text()))
+
+    write("kpis.json", kpis.scorecard(kpis.load(PROCESSED)))
+    write("checks.json", validation_results())
+    write("limitations.json", limitations(ROOT / "docs" / "LIMITATIONS.md"))
+    # The run order itself, so the method page draws the pipeline that runs.
+    write("pipeline.json", {"command": "python scripts/run_pipeline.py",
+                            "pipelines": PIPELINES})
+    write("sources.json", source_list())
+
+
+CHECK_LINE = re.compile(r"^\[(PASS|FAIL)\] (.+?)(?:  \((.*)\))?$")
+
+
+def validation_results():
+    """Run every validator in the pipeline and record each check it prints.
+
+    run_pipeline.py has already run these and stopped on any failure, so in a
+    normal run every result here is a pass. Reading the printed lines rather
+    than importing the validators keeps one output format as the contract.
+    """
+    results = []
+    for pipeline, scripts in PIPELINES.items():
+        for script in scripts:
+            if not script.startswith("validate"):
+                continue
+            run = subprocess.run([sys.executable, script], cwd=Path(__file__).parent,
+                                 capture_output=True, text=True)
+            checks = []
+            for line in run.stdout.splitlines():
+                match = CHECK_LINE.match(line)
+                if match:
+                    status, name, detail = match.groups()
+                    checks.append({"name": name, "passed": status == "PASS", "detail": detail})
+            if not checks:
+                raise RuntimeError(f"{script} printed no [PASS]/[FAIL] lines")
+            results.append({"pipeline": pipeline, "script": script,
+                            "exit_code": run.returncode, "checks": checks})
+    return results
+
+
+BULLET = re.compile(r"^- \*\*(.+?)\*\*\s*(.*)$")
+
+
+def limitations(path):
+    """The '- **Title.** text' bullets of LIMITATIONS.md, grouped by '## ' heading.
+
+    The method page shows the document's own words, so it cannot drift from
+    the doc. Fails loudly if the doc stops following that shape.
+    """
+    sections, current, item = [], None, None
+    for line in path.read_text().splitlines():
+        if line.startswith("## "):
+            current = {"heading": line[3:].strip(), "items": []}
+            sections.append(current)
+            item = None
+        elif (match := BULLET.match(line)) and current is not None:
+            item = {"title": match.group(1).rstrip("."), "text": match.group(2).strip()}
+            current["items"].append(item)
+        elif item is not None and line.startswith("  ") and line.strip():
+            item["text"] = f"{item['text']} {line.strip()}".strip()
+        elif not line.strip():
+            item = None
+    sections = [s for s in sections if s["items"]]
+    if not sections:
+        raise RuntimeError(f"{path} has no '- **Title.** text' bullets under '## ' headings")
+    for s in sections:
+        for i in s["items"]:
+            i["text"] = i["text"].replace("`", "")
+    return sections
+
+
+def source_list():
+    """Every external source, built from the registries the ingest scripts use."""
+    coverage = pd.read_csv(PROCESSED / "indicators.csv", index_col="year")
+    world_bank = []
+    for code, (column, label, unit) in INDICATORS.items():
+        years = coverage[column].dropna().index
+        world_bank.append({
+            "code": code, "column": column, "label": label, "unit": unit,
+            "first_year": int(years.min()), "last_year": int(years.max()), "years": len(years),
+            "url": f"https://data.worldbank.org/indicator/{code}?locations={COUNTRY_CODE}",
+        })
+    return {
+        "world_bank": world_bank,
+        "peers": {"countries": PEER_COUNTRIES, "indicators": PEER_INDICATORS},
+        "psa_rice": [{"series": series, "name": t["name"], "url": f"{PXWEB_BASE}/{t['path']}"}
+                     for series, t in RICE_TABLES.items()],
+        "nwpc_wage_orders": {"url": WAGE_PDF_URL},
+    }
 
 
 if __name__ == "__main__":
