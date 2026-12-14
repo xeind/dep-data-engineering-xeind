@@ -41,25 +41,28 @@ inflation, and remittance dependency across every administration from
 Total real change is measured against the year BEFORE the term starts,
 so a president is not credited with the level they inherited. Garcia is
 null for that column because 1959 is outside the dataset. That gap is
-left visible rather than filled.
+left visible rather than filled. For the same reason 1960 has no growth
+reading, so Garcia's average growth rests on 1961 alone: growth_years
+counts the readings behind each average. Remittances start in 1977, so
+Marcos Sr.'s remittance average covers 9 of his 20 years (1977-1985).
 
 A year is credited to whoever held office for most of it. Ties, where a
 handover fell on June 30, go to the outgoing president, since that year's
 budget was set under them. See docs/SCHEMA.md.
 ```
 
-| president               | term      | years_in_data | avg_annual_gdp_growth_pct | total_real_gdp_per_capita_change_pct | avg_inflation_pct | avg_remittances_pct_gdp |
-|-------------------------|-----------|---------------|---------------------------|--------------------------------------|-------------------|-------------------------|
-| Carlos P. Garcia        | 1960-1961 | 2             | 2.39                      |                                      | 2.9               |                         |
-| Diosdado Macapagal      | 1962-1965 | 4             | 1.92                      | 7.9                                  | 5.5               |                         |
-| Ferdinand E. Marcos Sr. | 1966-1985 | 20            | 1.16                      | 23.9                                 | 14.3              | 2.05                    |
-| Corazon C. Aquino       | 1986-1992 | 7             | 0.81                      | 5.6                                  | 10.2              | 3.09                    |
-| Fidel V. Ramos          | 1993-1998 | 6             | 1.24                      | 7.5                                  | 7.7               | 5.75                    |
-| Joseph E. Estrada       | 1999-2000 | 2             | 1.33                      | 2.7                                  | 5                 | 8.05                    |
-| Gloria Macapagal Arroyo | 2001-2010 | 10            | 2.85                      | 32.3                                 | 4.6               | 11.4                    |
-| Benigno S. Aquino III   | 2011-2016 | 6             | 4.43                      | 29.6                                 | 2.6               | 9.63                    |
-| Rodrigo R. Duterte      | 2017-2022 | 6             | 2.74                      | 16.3                                 | 3.8               | 9.57                    |
-| Ferdinand R. Marcos Jr. | 2023-2025 | 3             | 4.36                      | 13.6                                 | 3.6               | 8.73                    |
+| president               | term      | years_in_data | growth_years | avg_annual_gdp_growth_pct | total_real_gdp_per_capita_change_pct | avg_inflation_pct | avg_remittances_pct_gdp |
+|-------------------------|-----------|---------------|--------------|---------------------------|--------------------------------------|-------------------|-------------------------|
+| Carlos P. Garcia        | 1960-1961 | 2             | 1            | 2.39                      |                                      | 2.9               |                         |
+| Diosdado Macapagal      | 1962-1965 | 4             | 4            | 1.92                      | 7.9                                  | 5.5               |                         |
+| Ferdinand E. Marcos Sr. | 1966-1985 | 20            | 20           | 1.16                      | 23.9                                 | 14.3              | 2.05                    |
+| Corazon C. Aquino       | 1986-1992 | 7             | 7            | 0.81                      | 5.6                                  | 10.2              | 3.09                    |
+| Fidel V. Ramos          | 1993-1998 | 6             | 6            | 1.24                      | 7.5                                  | 7.7               | 5.75                    |
+| Joseph E. Estrada       | 1999-2000 | 2             | 2            | 1.33                      | 2.7                                  | 5                 | 8.05                    |
+| Gloria Macapagal Arroyo | 2001-2010 | 10            | 10           | 2.85                      | 32.3                                 | 4.6               | 11.4                    |
+| Benigno S. Aquino III   | 2011-2016 | 6             | 6            | 4.43                      | 29.6                                 | 2.6               | 9.63                    |
+| Rodrigo R. Duterte      | 2017-2022 | 6             | 6            | 2.74                      | 16.3                                 | 3.8               | 9.57                    |
+| Ferdinand R. Marcos Jr. | 2023-2025 | 3             | 3            | 4.36                      | 13.6                                 | 3.6               | 8.73                    |
 
 ## 03_remittance_dependency.sql
 
