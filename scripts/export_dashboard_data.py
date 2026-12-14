@@ -24,6 +24,7 @@ import query
 from indicators import COUNTRY_CODE, INDICATORS
 from ingest_peers import PEER_COUNTRIES, PEER_INDICATORS
 from ingest_wage_rice import PXWEB_BASE, RICE_TABLES, WAGE_PDF_URL
+from transform_wage_rice import SPLICE_YEAR
 from run_pipeline import PIPELINES
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -86,6 +87,7 @@ def main():
     write("checks.json", validation_results())
     write("limitations.json", limitations(ROOT / "docs" / "LIMITATIONS.md"))
     write("presidencies.json", presidency_table())
+    write("annotations.json", chart_annotations())
     write_sql_page_data()
     # The run order itself, so the method page draws the pipeline that runs.
     write("pipeline.json", {"command": "python scripts/run_pipeline.py",
@@ -124,6 +126,60 @@ def validation_results():
 
 
 PRESIDENCY_SQL = ROOT / "sql" / "02_who_had_it_better_by_presidency.sql"
+
+# Turning points the charts label. Years that state a finding are computed
+# from the data; years that mark a method change come from the pipeline.
+RICE_BEST_RUN = (2002, 2007)
+
+
+def chart_annotations():
+    """One record per label: chart, kind (point, span or break), year, end,
+    label, and series (the peer country a point sits on, else None)."""
+    df = kpis.load(PROCESSED)
+    out = []
+
+    def add(chart, kind, year, label, end=None, series=None):
+        out.append(dict(chart=chart, kind=kind, year=int(year),
+                        end=None if end is None else int(end), label=label, series=series))
+
+    gdp = df["gdp_per_capita_const"]
+    peak = int(gdp.loc[:1990].idxmax())
+    regained = int(gdp.index[(gdp.index > peak) & (gdp > gdp[peak])].min())
+    add("kpi:gdp", "point", peak, f"Peak, not passed again until {regained}")
+    add("kpi:gdp", "point", regained, f"Passes the {peak} peak")
+    worst = int(df["gdp_growth_pct"].idxmin())
+    fall = f"{df.loc[worst, 'gdp_growth_pct']:.1f}".replace("-", "−")
+    add("kpi:gdp", "point", worst, f"{fall}%, the deepest one-year fall")
+
+    remit = df["remittances"]
+    top = int(remit.idxmax())
+    add("kpi:remittances", "point", top, f"Peak, {remit[top]:.1f}% of GDP")
+
+    gini_since = next(k["since"] for k in kpis.KPIS if k["id"] == "gini")
+    add("kpi:gini", "break", gini_since, "Income surveys from this year on; consumption surveys before")
+
+    rice = df["rice_kg_per_day_wage"]
+    start, end = RICE_BEST_RUN
+    run, later = rice.loc[start:end], rice.loc[end + 1:2024]
+    if run.min() <= later.max():
+        raise SystemExit(f"rice: {start}-{end} is no longer above every year from {end + 1} to 2024")
+    add("kpi:rice", "span", start, f"{run.min():.1f}–{run.max():.1f} kg, unmatched until 2025", end=end)
+    add("kpi:rice", "break", SPLICE_YEAR, "PSA price series changes")
+
+    peers = pd.read_csv(PROCESSED / "peers.csv")
+    wide = peers.pivot(index="year", columns="country", values="gdp_per_capita_const")
+    ph = wide["Philippines"]
+    for country in wide.columns.drop("Philippines"):
+        s = wide[country].dropna()
+        if s.index[0] > wide.index[0]:
+            add("peers:gdp_per_capita_const", "point", s.index[0],
+                f"{country} data starts", series=country)
+        ahead = s > ph.loc[s.index]
+        for year in s.index[1:]:
+            if ahead[year] and not ahead[year - 1]:
+                add("peers:gdp_per_capita_const", "point", year,
+                    f"{country} passes the Philippines", series=country)
+    return out
 
 
 def presidency_table():
