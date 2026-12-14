@@ -16,8 +16,9 @@ KPIS = [
     dict(id="gdp", kpi="Real GDP per capita", tier="Official", column="gdp_per_capita_const",
          source="indicators.csv", better="higher", unit="constant 2015 US$",
          formula="GDP in constant 2015 US$ / mid-year population (World Bank NY.GDP.PCAP.KD)",
-         limits="National average: says nothing about who received it. In US dollars, "
-                "so it carries exchange-rate effects."),
+         limits="National average: says nothing about who received it. Real pesos at the "
+                "2015 exchange rate, so growth matches real peso growth; not adjusted "
+                "for price differences between countries."),
     dict(id="infant-mortality", kpi="Infant mortality", tier="Lived", column="infant_mortality",
          source="indicators.csv", better="lower", unit="deaths per 1,000 live births",
          formula="Deaths before age 1 per 1,000 live births in the same year "

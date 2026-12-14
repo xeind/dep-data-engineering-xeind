@@ -5,6 +5,7 @@ type Row = {
   president: string;
   term: string;
   years_in_data: number;
+  growth_years: number;
   avg_annual_gdp_growth_pct: number;
   total_real_gdp_per_capita_change_pct: number | null;
   avg_inflation_pct: number;
@@ -18,8 +19,9 @@ const signed = (v: number, d: number) => `${v > 0 ? "+" : v < 0 ? MINUS : ""}${M
 
 /**
  * Only the per-year rates are shaded. Total change grows with the length of
- * the term (Marcos Sr. 20 years, Estrada 2), and a higher remittance share is
- * neither better nor worse, so those two columns are printed plain.
+ * the term (Marcos Sr. 20 years, Estrada 2), and the remittance share moves
+ * with both money sent home and the size of GDP, so those two columns are
+ * printed plain.
  */
 const COLUMNS: { key: Key; label: string; unit: string; better?: "higher" | "lower"; format: (v: number) => string }[] = [
   { key: "years_in_data", label: "Years", unit: "in office", format: (v) => String(v) },
@@ -110,9 +112,9 @@ export default function PresidentsPage() {
       </div>
 
       <dl className="text-ink-secondary mt-6 grid max-w-4xl gap-x-8 gap-y-3 text-xs sm:grid-cols-2">
-        <div><dt className="text-ink inline font-medium">Shading. </dt><dd className="inline">Darker is better, for the two yearly rates only: growth (higher) and inflation (lower). Total change grows with the length of a term, and a higher remittance share is neither better nor worse, so those columns are left plain.</dd></div>
+        <div><dt className="text-ink inline font-medium">Shading. </dt><dd className="inline">Darker is better, for the two yearly rates only: growth (higher) and inflation (lower). Total change grows with the length of a term, and the remittance share moves with both money sent home and the size of GDP, so those columns are left plain.</dd></div>
         <div><dt className="text-ink inline font-medium">Which years count. </dt><dd className="inline">A year goes to whoever held office for most of it; a 30 June handover goes to the outgoing president. Total change is measured from the year before the term, so no one is credited with what they inherited.</dd></div>
-        <div><dt className="text-ink inline font-medium">Gaps. </dt><dd className="inline">Garcia has no total change because 1959 is outside the data. Remittance figures start in 1977, so the Marcos Sr. average covers 1977–1985 only.</dd></div>
+        <div><dt className="text-ink inline font-medium">Gaps. </dt><dd className="inline">Garcia has no total change because 1959 is outside the data, and his growth average rests on 1961 alone. Remittance figures start in 1977, so the Marcos Sr. average covers 1977–1985 only.</dd></div>
         <div><dt className="text-ink inline font-medium">Source. </dt><dd className="inline">The output of <code className="font-mono">{DATA.query}</code>, run by the pipeline on every build.</dd></div>
       </dl>
     </article>

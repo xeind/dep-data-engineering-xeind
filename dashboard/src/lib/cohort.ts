@@ -31,7 +31,7 @@ export type Cohort = {
   /** Years GDP per capita fell, ages 1 to the end of the window. */
   shrinkYears: number;
   growthReadings: number;
-  /** Mean annual inflation over every observed year in the window. */
+  /** Mean annual inflation, ages 1 to the end of the window. */
   inflationMean: number | null;
   /** What ₱100 of goods in the birth year cost at the end of the window. */
   pesosFor100: number | null;
@@ -50,9 +50,9 @@ export function cohort(born: number): Cohort {
   const gdpRatio = endAge > 0 ? ratio(gdpEnd, gdpBirth) : null;
   const priceRatio = endAge > 0 ? ratio(valueIn("cpi_index_2024", endYear), valueIn("cpi_index_2024", born)) : null;
 
-  const inflation = window.map((y) => valueIn("inflation", y)).filter((v): v is number => v !== null);
-  // Growth in the birth year is growth from the year before birth, so the
-  // notebook counts ages 1 to 20 only.
+  // Growth and inflation in the birth year measure the change from the year
+  // before birth, so the notebook counts ages 1 to 20 only.
+  const inflation = window.slice(1).map((y) => valueIn("inflation", y)).filter((v): v is number => v !== null);
   const growth = window.slice(1).map((y) => valueIn("gdp_growth_pct", y)).filter((v): v is number => v !== null);
 
   return {

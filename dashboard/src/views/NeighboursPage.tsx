@@ -76,7 +76,7 @@ export default function NeighboursPage() {
           <section aria-live="polite">
             <p className="font-serif text-[length:var(--text-2xl)] leading-none tabular-nums">{year}</p>
             <p className="text-ink-secondary mt-2 text-sm">
-              {measure.unit}. {measure.better ? `${measure.better === "higher" ? "Highest" : "Lowest"} first.` : "Highest share first; a higher share is neither better nor worse."}
+              {measure.unit}. {measure.better ? `${measure.better === "higher" ? "Highest" : "Lowest"} first.` : "Highest share first: more of GDP rests on money sent from abroad."}
               {phRank > 0 && <> The Philippines ranks <strong className="text-ink">{phRank} of {measured.length}</strong>.</>}
             </p>
 

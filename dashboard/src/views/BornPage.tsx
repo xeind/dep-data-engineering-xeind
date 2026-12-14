@@ -95,7 +95,7 @@ export default function BornPage() {
     },
     {
       label: "What ₱100 of goods costs",
-      detail: `priced in ${born} pesos`,
+      detail: `goods that cost ₱100 in ${born}`,
       cells: [
         { value: peso(100), year: born },
         c.pesosFor100 === null ? null : { value: peso(c.pesosFor100), year: c.endYear },
