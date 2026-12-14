@@ -1,11 +1,13 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useParams } from "react-router";
 import kpisJson from "../data/kpis.json";
-import type { Kpi } from "../data/types";
+import annotationsJson from "../data/annotations.json";
+import type { Annotation, Kpi } from "../data/types";
 import KpiChart from "../components/KpiChart";
 import { formatValue, VERDICT_LABEL } from "../lib/format";
 
 const KPIS = kpisJson as Kpi[];
+const ANNOTATIONS = annotationsJson as Annotation[];
 const MINUS = "−";
 
 function pct(from: number, to: number) {
@@ -65,13 +67,22 @@ function KpiView({ kpi }: { kpi: Kpi }) {
       {kpi.id === "gini" && (
         <p className="border-accent text-ink-secondary mt-4 max-w-3xl border-l-2 pl-3 text-sm">
           Framing pending. Readings before {kpi.since} measure how evenly households spend; later
-          ones measure how evenly they earn. The dashed line marks the earlier basis, and the
+          ones measure how evenly they earn. Hollow dots mark the earlier basis, and the
           verdict uses {kpi.since} onward only.
         </p>
       )}
 
       <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_16rem]">
-        <KpiChart series={series} since={kpi.since} selected={selected} onSelect={setSelected} format={format} label={kpi.kpi} />
+        <KpiChart
+          series={series}
+          since={kpi.since}
+          recentStart={kpi.recent.start}
+          annotations={ANNOTATIONS.filter((a) => a.chart === `kpi:${kpi.id}`)}
+          selected={selected}
+          onSelect={setSelected}
+          format={format}
+          label={kpi.kpi}
+        />
 
         <dl className="self-start text-sm tabular-nums" style={{ borderTop: "var(--rule-double)", borderBottom: "var(--rule-double)" }}>
           <div className="flex justify-between py-2" style={{ borderBottom: "var(--rule-dotted)" }}>

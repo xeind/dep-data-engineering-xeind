@@ -13,6 +13,17 @@ export type KpiWindow = {
   annual_pct: number;
 };
 
+/** A labelled turning point. `chart` is "kpi:<id>" or "peers:<measure>". */
+export type Annotation = {
+  chart: string;
+  kind: "point" | "span" | "break";
+  year: number;
+  end: number | null;
+  label: string;
+  /** The peer country a point sits on; null on single-series charts. */
+  series: string | null;
+};
+
 export type Kpi = {
   id: string;
   kpi: string;
