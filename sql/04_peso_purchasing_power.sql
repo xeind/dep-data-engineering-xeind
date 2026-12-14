@@ -5,7 +5,7 @@
 -- bumili ng isang linggong ulam." The CPI chain in transform.py converts
 -- every year onto one price base so the comparison is fair.
 --
--- Landmark years only, to keep the answer readable. Nominal GDP per capita
+-- Landmark years only, to keep the answer readable. Real GDP per capita
 -- sits beside it as a reminder that incomes rose too: the honest question
 -- is not whether prices went up, but whether pay outran them.
 
