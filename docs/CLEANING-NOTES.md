@@ -94,9 +94,9 @@ keeps this table from drifting away from the dataset.
   a cumulative product across 66 annual inflation figures. Any revision to
   an early year shifts every later value. It is right for showing orders of
   magnitude, not for precise peso claims.
-- **Constant 2015 US dollars are not pesos.** The GDP columns are already
-  inflation-adjusted, but in dollars, so they also carry exchange-rate
-  effects. The peso columns exist to answer affordability questions; the
+- **Constant 2015 US dollars are not pesos.** The GDP columns are real pesos
+  converted at the 2015 exchange rate in every year, so exchange-rate swings
+  do not move them. The peso columns exist to answer affordability questions; the
   dollar columns answer growth questions. Do not mix them.
 - **2025 is partial for some indicators.** Life expectancy, infant
   mortality, fertility, and electricity access have no 2025 value, and other

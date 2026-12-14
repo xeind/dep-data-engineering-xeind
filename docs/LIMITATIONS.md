@@ -34,9 +34,14 @@ Read these before quoting any number from the notebooks or the
 - **Life expectancy and infant mortality are modelled estimates.** They move
   smoothly from year to year and are published on a lag. Neither has a 2025
   value, for the Philippines or any peer.
-- **Constant 2015 US dollars are not pesos.** GDP per capita is
-  inflation-adjusted, but in dollars, so it also carries exchange-rate
-  movement. It answers growth questions, not affordability questions.
+- **Constant 2015 US dollars are not pesos.** GDP per capita is real pesos
+  converted at the 2015 exchange rate in every year, so exchange-rate swings
+  do not move it and its growth matches real peso growth. It answers growth
+  questions, not affordability questions. Across countries it ignores price
+  differences: it is not adjusted for purchasing power.
+- **"Income per person" means GDP per capita.** It is national output
+  divided by population, so it includes profits, taxes and government
+  spending. It is not what a household earns or spends.
 - **The chained CPI is right for orders of magnitude, not exact pesos.**
   `cpi_index_2024` multiplies 66 annual inflation figures together. A revision
   to any early year moves every later value. "₱100 of 1960 money is about
