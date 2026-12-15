@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import * as Plot from "@observablehq/plot";
 import { FIRST_YEAR, LAST_YEAR } from "../pages";
 import type { Annotation } from "../data/types";
+import ChartKey, { NUMERAL, numbered } from "./ChartKey";
 
 type Point = { year: number; value: number };
 
@@ -16,25 +17,6 @@ type Props = {
   format: (value: number) => string;
   label: string;
 };
-
-/**
- * Turning points are numbered in year order and explained in a key under the
- * chart, like footnotes in a yearbook table. Text labels inside the plot
- * collided with the line and with each other on phones.
- */
-export function numbered(annotations: Annotation[]) {
-  return [...annotations]
-    .sort((a, b) => a.year - b.year)
-    .map((a, i) => ({ ...a, n: i + 1 }));
-}
-
-const NUMERAL = {
-  fill: "var(--ink)",
-  fontSize: 11,
-  fontWeight: 600,
-  stroke: "var(--paper)",
-  strokeWidth: 4,
-} as const;
 
 function annotationMarks(annotations: Annotation[], series: Point[]) {
   const value = new Map(series.map((p) => [p.year, p.value]));
@@ -231,7 +213,7 @@ export default function KpiChart({
         onKeyDown={onKey}
       />
       <figcaption className="text-ink-secondary mt-3 text-xs">
-        <ol className="grid gap-x-6 gap-y-1 sm:grid-cols-2">
+        <ChartKey annotations={annotations}>
           <li className="flex gap-2">
             <span
               aria-hidden="true"
@@ -244,21 +226,7 @@ export default function KpiChart({
               : the recent window the verdict compares
             </span>
           </li>
-          {numbered(annotations).map((a) => (
-            <li key={a.n} className="flex gap-2">
-              <span className="text-ink w-3 shrink-0 text-center font-semibold tabular-nums">
-                {a.n}
-              </span>
-              <span>
-                <span className="tabular-nums">
-                  {a.year}
-                  {a.end ? `–${a.end}` : ""}
-                </span>
-                : {a.label}
-              </span>
-            </li>
-          ))}
-        </ol>
+        </ChartKey>
       </figcaption>
     </figure>
   );

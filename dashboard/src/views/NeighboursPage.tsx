@@ -1,9 +1,16 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { motion, MotionConfig } from "motion/react";
 import PeerChart from "../components/PeerChart";
+import ChartKey from "../components/ChartKey";
+import annotationsJson from "../data/annotations.json";
+import type { Annotation } from "../data/types";
 import { MEASURES, ranking, yearSpan, type MeasureKey } from "../lib/peers";
 
 const PLAY_STEP_MS = 180;
+const ANNOTATIONS = annotationsJson as Annotation[];
+// Only income spans a range wide enough (over 20 times, lowest reading to
+// highest) for a linear axis to flatten the early decades.
+const LOG_MEASURE: MeasureKey = "gdp_per_capita_const";
 
 export default function NeighboursPage() {
   const [key, setKey] = useState<MeasureKey>("gdp_per_capita_const");
@@ -11,6 +18,9 @@ export default function NeighboursPage() {
   const [first, last] = yearSpan(key);
   const [year, setYear] = useState(first);
   const [playing, setPlaying] = useState(false);
+  const [logScale, setLogScale] = useState(true);
+  const log = key === LOG_MEASURE && logScale;
+  const annotations = useMemo(() => ANNOTATIONS.filter((a) => a.chart === `peers:${key}`), [key]);
   const timer = useRef<number | null>(null);
 
   // A measure change keeps the year if the new measure covers it.
@@ -112,9 +122,24 @@ export default function NeighboursPage() {
           </section>
 
           <figure>
-            <PeerChart measure={key} year={year} format={measure.format} label={`${measure.label} for five countries, ${first} to ${last}`} />
-            <figcaption className="text-ink-muted mt-2 text-xs">
-              Dashed line: the year in the table. Colours stay with each country, not its rank.
+            {key === LOG_MEASURE && (
+              <div role="group" aria-label="Axis scale" className="mb-3 flex justify-end text-xs">
+                {([[true, "Log"], [false, "Linear"]] as const).map(([value, text]) => (
+                  <button key={text} type="button" aria-pressed={logScale === value} onClick={() => setLogScale(value)}
+                    className={`border-ink -ml-px border px-3 py-1 first:rounded-l last:rounded-r ${logScale === value ? "bg-ink text-paper" : "text-ink hover:bg-paper-raised"}`}>
+                    {text}
+                  </button>
+                ))}
+              </div>
+            )}
+            <PeerChart measure={key} year={year} format={measure.format} unit={log ? `${measure.unit}, log scale` : measure.unit}
+              log={log} annotations={annotations} label={`${measure.label} for five countries, ${first} to ${last}`} />
+            <figcaption className="text-ink-secondary mt-3 text-xs">
+              <p className="text-ink-muted mb-2">
+                Dashed line: the year in the table. Colours stay with each country, not its rank.
+                {log && " On a log scale equal steps are equal growth rates, so a steeper line grew faster."}
+              </p>
+              <ChartKey annotations={annotations} />
             </figcaption>
           </figure>
         </div>
