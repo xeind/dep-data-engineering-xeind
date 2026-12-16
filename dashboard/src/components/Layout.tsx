@@ -19,10 +19,10 @@ export default function Layout() {
             <JumpMenu />
           </span>
         </div>
-        {/* On phones the tabs scroll sideways; the fade at the right edge says there are more. */}
+        {/* Primary story navigation: descriptive/representative pages only. */}
         <nav aria-label="Pages" className="-mx-[var(--gutter)] mt-4 overflow-x-auto px-[var(--gutter)] [mask-image:linear-gradient(to_right,black_80%,transparent)] sm:[mask-image:none]">
           <ul className="flex gap-5 pb-3 text-sm whitespace-nowrap">
-            {PAGES.map((page) => (
+            {PAGES.filter((p) => p.group === "story").map((page) => (
               <li key={page.href}>
                 <NavLink
                   to={page.href.replace(/\/\d+$/, "")}
@@ -43,8 +43,21 @@ export default function Layout() {
         <Outlet />
       </main>
 
-      <footer className="text-ink-muted py-4 text-xs" style={{ borderTop: "var(--rule-double)" }}>
-        Sources: World Bank · PSA · NWPC. Rebuilt from the validated pipeline on every deploy.
+      <footer className="text-ink-muted flex flex-wrap items-baseline justify-between gap-4 py-4 text-xs" style={{ borderTop: "var(--rule-double)" }}>
+        <span>Sources: World Bank · PSA · NWPC. Rebuilt from the validated pipeline on every deploy.</span>
+        <nav aria-label="Technical pages" className="flex items-center gap-4">
+          {PAGES.filter((p) => p.group === "technical").map((page) => (
+            <NavLink
+              key={page.href}
+              to={page.href}
+              className={({ isActive }) =>
+                isActive ? "text-accent underline underline-offset-4" : "text-ink-secondary hover:text-ink"
+              }
+            >
+              {page.title}
+            </NavLink>
+          ))}
+        </nav>
       </footer>
       <ScrollRestoration />
     </div>

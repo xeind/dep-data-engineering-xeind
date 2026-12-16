@@ -1,5 +1,6 @@
-import { Fragment } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import wageRiceJson from "../data/wage_rice.json";
+import YearContextStrip from "../components/YearContextStrip";
 
 type Row = {
   year: number;
@@ -27,6 +28,37 @@ const peso = (v: number) => `₱${v.toFixed(2)}`;
 const kg = (v: number) => `${v.toFixed(1)} kg`;
 
 export default function RicePage() {
+  const [selectedYear, setSelectedYear] = useState(LAST.year);
+  const tableBox = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    function onKey(event: KeyboardEvent) {
+      const target = event.target as HTMLElement | null;
+      if (!target || target.closest("input, select, textarea, [contenteditable]") || event.metaKey || event.ctrlKey || event.altKey) return;
+      const step = event.shiftKey ? 5 : 1;
+      let delta = 0;
+      if (event.key === "j" || event.key === "J" || event.key === "ArrowDown" || event.key === "l" || event.key === "L") delta = step;
+      else if (event.key === "k" || event.key === "K" || event.key === "ArrowUp" || event.key === "h" || event.key === "H") delta = -step;
+      else return;
+      event.preventDefault();
+      setSelectedYear((y) => {
+        const idx = ROWS.findIndex((r) => r.year === y);
+        const next = Math.min(ROWS.length - 1, Math.max(0, idx + delta));
+        return ROWS[next].year;
+      });
+    }
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
+  useEffect(() => {
+    const box = tableBox.current;
+    const row = box?.querySelector<HTMLElement>(`tr[data-year="${selectedYear}"]`);
+    if (!box || !row) return;
+    const top = row.offsetTop - box.clientHeight / 2 + row.offsetHeight / 2;
+    box.scrollTop = Math.max(0, top);
+  }, [selectedYear]);
+
   return (
     <article>
       <h1 className="font-serif text-[length:var(--text-xl)]">Rice</h1>
@@ -37,52 +69,80 @@ export default function RicePage() {
         {kg(BETWEEN_BEST.rice_kg_per_day_wage)} in {BETWEEN_BEST.year}.
       </p>
 
-      <table className="mt-8 w-full max-w-4xl border-collapse text-sm tabular-nums [--bar-max:4.5rem] sm:[--bar-max:12rem]" style={{ borderTop: "var(--rule-double)", borderBottom: "var(--rule-double)" }}>
-        <thead className="bg-paper sticky top-0 z-[1]">
-          <tr className="text-ink-secondary text-xs" style={{ borderBottom: "var(--rule-dotted)" }}>
-            <th scope="col" className="py-2 pr-3 text-left font-normal">Year</th>
-            <th scope="col" className="py-2 pr-3 text-right font-normal">Minimum wage<span className="text-ink-muted block">₱ a day, NCR</span></th>
-            <th scope="col" className="py-2 pr-3 text-right font-normal">Rice<span className="text-ink-muted block">₱ per kg</span></th>
-            <th scope="col" className="py-2 text-left font-normal sm:pl-3">Kilos a day’s wage buys</th>
-          </tr>
-        </thead>
-        <tbody>
-          {ROWS.map((r, i) => {
-            const seriesChanged = i > 0 && r.rice_price_series !== ROWS[i - 1].rice_price_series;
-            const marked = (r.year >= 2002 && r.year <= 2007) || r.year === LAST.year;
-            return (
-              <Fragment key={r.year}>
-                {seriesChanged && (
-                  <tr>
-                    <td colSpan={4} className="text-ink-muted py-1.5 text-xs italic" style={{ borderTop: "var(--rule-dotted)", borderBottom: "var(--rule-dotted)" }}>
-                      PSA’s rice price series changes from {r.year}: {ROWS[i - 1].rice_price_series} before, {r.rice_price_series} after.
+      <div className="mt-6 flex max-w-4xl items-baseline justify-between text-xs text-ink-muted tabular-nums">
+        <span>Selected year: <strong className="text-ink font-semibold">{selectedYear}</strong></span>
+        <span>j / k or ↑ / ↓ to scroll rows</span>
+      </div>
+
+      <div
+        ref={tableBox}
+        className="mt-2 max-h-[30rem] max-w-4xl overflow-y-auto"
+        style={{ borderTop: "var(--rule-double)", borderBottom: "var(--rule-double)" }}
+      >
+        <table className="w-full table-fixed border-collapse text-sm tabular-nums [--bar-max:4.5rem] sm:[--bar-max:12rem]">
+          <colgroup>
+            <col className="w-[14%] sm:w-[12%]" />
+            <col className="w-[24%] sm:w-[22%]" />
+            <col className="w-[20%] sm:w-[18%]" />
+            <col className="w-[42%] sm:w-[48%]" />
+          </colgroup>
+          <thead className="bg-paper sticky top-0 z-[1]">
+            <tr className="text-ink-secondary text-xs" style={{ borderBottom: "var(--rule-dotted)" }}>
+              <th scope="col" className="py-2 pr-3 text-left font-normal">Year</th>
+              <th scope="col" className="py-2 pr-3 text-right font-normal">Minimum wage<span className="text-ink-muted block">₱ a day, NCR</span></th>
+              <th scope="col" className="py-2 pr-3 text-right font-normal">Rice<span className="text-ink-muted block">₱ per kg</span></th>
+              <th scope="col" className="py-2 text-left font-normal sm:pl-3">Kilos a day’s wage buys</th>
+            </tr>
+          </thead>
+          <tbody>
+            {ROWS.map((r, i) => {
+              const seriesChanged = i > 0 && r.rice_price_series !== ROWS[i - 1].rice_price_series;
+              const marked = (r.year >= 2002 && r.year <= 2007) || r.year === LAST.year;
+              const active = r.year === selectedYear;
+              return (
+                <Fragment key={r.year}>
+                  {seriesChanged && (
+                    <tr>
+                      <td colSpan={4} className="text-ink-muted py-1.5 text-xs italic" style={{ borderTop: "var(--rule-dotted)", borderBottom: "var(--rule-dotted)" }}>
+                        PSA’s rice price series changes from {r.year}: {ROWS[i - 1].rice_price_series} before, {r.rice_price_series} after.
+                      </td>
+                    </tr>
+                  )}
+                  <tr
+                    data-year={r.year}
+                    onClick={() => setSelectedYear(r.year)}
+                    aria-selected={active}
+                    className={`h-9 cursor-pointer ${active ? "text-accent" : "hover:bg-paper-raised"}`}
+                    style={{
+                      borderBottom: "var(--rule-hair)",
+                      background: active
+                        ? "color-mix(in srgb, var(--accent) 10%, var(--paper))"
+                        : marked
+                          ? "color-mix(in srgb, var(--ink) 6%, var(--paper))"
+                          : undefined,
+                    }}
+                  >
+                    <th scope="row" className="py-1.5 pr-3 text-left font-normal">{r.year}</th>
+                    <td className="py-1.5 pr-3 text-right">{peso(r.ncr_min_wage_daily)}</td>
+                    <td className="py-1.5 pr-3 text-right">{peso(r.rice_regular_milled_ncr)}</td>
+                    <td className="py-1.5 sm:pl-3">
+                      <span className="flex items-center gap-2">
+                        <span aria-hidden="true" className="inline-block h-2 shrink-0"
+                          // A fixed scale per screen size (--bar-max is the record year), so
+                          // bar length stays proportional at every width.
+                          style={{ width: `calc(${r.rice_kg_per_day_wage / MAX_KG} * var(--bar-max))`, background: r.year === LAST.year || active ? "var(--accent)" : "var(--ink-secondary)" }} />
+                        <span className={r.year === LAST.year || active ? "font-semibold" : "text-ink"}>{r.rice_kg_per_day_wage.toFixed(2)}</span>
+                      </span>
                     </td>
                   </tr>
-                )}
-                <tr
-                  style={{
-                    borderBottom: "var(--rule-hair)",
-                    background: marked ? "color-mix(in srgb, var(--ink) 6%, var(--paper))" : undefined,
-                  }}
-                >
-                  <th scope="row" className="py-1.5 pr-3 text-left font-normal">{r.year}</th>
-                  <td className="py-1.5 pr-3 text-right">{peso(r.ncr_min_wage_daily)}</td>
-                  <td className="py-1.5 pr-3 text-right">{peso(r.rice_regular_milled_ncr)}</td>
-                  <td className="py-1.5 sm:pl-3">
-                    <span className="flex items-center gap-2">
-                      <span aria-hidden="true" className="inline-block h-2 shrink-0"
-                        // A fixed scale per screen size (--bar-max is the record year), so
-                        // bar length stays proportional at every width.
-                        style={{ width: `calc(${r.rice_kg_per_day_wage / MAX_KG} * var(--bar-max))`, background: r.year === LAST.year ? "var(--accent)" : "var(--ink-secondary)" }} />
-                      <span className={r.year === LAST.year ? "text-ink font-semibold" : "text-ink"}>{r.rice_kg_per_day_wage.toFixed(2)}</span>
-                    </span>
-                  </td>
-                </tr>
-              </Fragment>
-            );
-          })}
-        </tbody>
-      </table>
+                </Fragment>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+
+      <YearContextStrip year={selectedYear} anchor="rice_kg_per_day_wage" limit={2} className="mt-4 max-w-4xl" />
 
       <dl className="text-ink-secondary mt-6 grid max-w-4xl gap-x-8 gap-y-3 text-xs sm:grid-cols-2">
         <div><dt className="text-ink inline font-medium">How it is built. </dt><dd className="inline">The day-weighted yearly average of the NCR non-agriculture minimum wage, including COLA, from NWPC wage orders, divided by PSA’s yearly average NCR retail price of regular-milled rice.</dd></div>
