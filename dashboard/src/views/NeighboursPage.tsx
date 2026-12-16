@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { motion, MotionConfig } from "motion/react";
 import PeerChart from "../components/PeerChart";
+import PeerRaceChart, { RACE_FIRST_YEAR, RACE_LAST_YEAR } from "../components/PeerRaceChart";
 import ChartKey from "../components/ChartKey";
 import YearContextStrip from "../components/YearContextStrip";
 import annotationsJson from "../data/annotations.json";
@@ -15,10 +16,13 @@ const ANNOTATIONS = annotationsJson as Annotation[];
 const LOG_MEASURE: MeasureKey = "gdp_per_capita_const";
 
 export default function NeighboursPage() {
+  const [view, setView] = useState<"lines" | "race">("lines");
   const [key, setKey] = useState<MeasureKey>("gdp_per_capita_const");
   const measure = MEASURES.find((m) => m.key === key)!;
-  const [first, last] = yearSpan(key);
-  const [year, setYear] = useState(first);
+  const [measureFirst, measureLast] = yearSpan(key);
+  const first = view === "race" ? RACE_FIRST_YEAR : measureFirst;
+  const last = view === "race" ? RACE_LAST_YEAR : measureLast;
+  const [year, setYear] = useState(measureFirst);
   const [playing, setPlaying] = useState(false);
   const [logScale, setLogScale] = useState(true);
   const log = key === LOG_MEASURE && logScale;
@@ -30,6 +34,13 @@ export default function NeighboursPage() {
     const [a, b] = yearSpan(next);
     setKey(next);
     setYear((y) => Math.min(Math.max(y, a), b));
+  }
+
+  function chooseView(next: "lines" | "race") {
+    setView(next);
+    if (next === "race") {
+      setYear((y) => Math.min(Math.max(y, RACE_FIRST_YEAR), RACE_LAST_YEAR));
+    }
   }
 
   // Play sweeps from the first year to the last, one year per step.
@@ -98,7 +109,7 @@ export default function NeighboursPage() {
         </div>
 
         <div className="mt-8 grid gap-10 lg:grid-cols-[minmax(0,26rem)_1fr]">
-          <section aria-live="polite">
+          <section aria-live="polite" className="min-w-0">
             <p className="font-serif text-[length:var(--text-2xl)] leading-none tabular-nums">{year}</p>
             <p className="text-ink-secondary mt-2 text-sm">
               {measure.unit}. {measure.better ? `${measure.better === "higher" ? "Highest" : "Lowest"} first.` : "Highest share first: more of GDP rests on money sent from abroad."}
@@ -139,25 +150,50 @@ export default function NeighboursPage() {
           </section>
 
           <figure>
-            {key === LOG_MEASURE && (
-              <div role="group" aria-label="Axis scale" className="mb-3 flex justify-end text-xs">
-                {([[true, "Log"], [false, "Linear"]] as const).map(([value, text]) => (
-                  <button key={text} type="button" aria-pressed={logScale === value} onClick={() => setLogScale(value)}
-                    className={`border-ink -ml-px border px-3 py-1 first:rounded-l last:rounded-r ${logScale === value ? "bg-ink text-paper" : "text-ink hover:bg-paper-raised"}`}>
+            <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+              <div role="group" aria-label="Chart view" className="flex">
+                {([["lines", "Lines"], ["race", "Wealth × Health"]] as const).map(([value, text]) => (
+                  <button key={value} type="button" aria-pressed={view === value} onClick={() => chooseView(value)}
+                    className={`border-ink -ml-px border px-3 py-1 first:rounded-l last:rounded-r ${view === value ? "bg-ink text-paper" : "text-ink hover:bg-paper-raised"}`}>
                     {text}
                   </button>
                 ))}
               </div>
+              {view === "lines" && key === LOG_MEASURE && (
+                <div role="group" aria-label="Axis scale" className="flex">
+                  {([[true, "Log"], [false, "Linear"]] as const).map(([value, text]) => (
+                    <button key={text} type="button" aria-pressed={logScale === value} onClick={() => setLogScale(value)}
+                      className={`border-ink -ml-px border px-3 py-1 first:rounded-l last:rounded-r ${logScale === value ? "bg-ink text-paper" : "text-ink hover:bg-paper-raised"}`}>
+                      {text}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+            {view === "race" ? (
+              <>
+                <PeerRaceChart
+                  year={year}
+                  label={`GDP per capita against life expectancy for five countries, ${RACE_FIRST_YEAR} to ${year}`}
+                />
+                <figcaption className="text-ink-muted mt-3 text-xs">
+                  Hollow dots mark each country’s first reading (1960; Viet Nam 1984). Trails trace each country up to {year}.
+                  Life expectancy runs through {RACE_LAST_YEAR}.
+                </figcaption>
+              </>
+            ) : (
+              <>
+                <PeerChart measure={key} year={year} format={measure.format} unit={log ? `${measure.unit}, log scale` : measure.unit}
+                  log={log} annotations={annotations} label={`${measure.label} for five countries, ${first} to ${last}`} />
+                <figcaption className="text-ink-secondary mt-3 text-xs">
+                  <p className="text-ink-muted mb-2">
+                    Dashed line: the year in the table. Colours stay with each country, not its rank.
+                    {log && " On a log scale equal steps are equal growth rates, so a steeper line grew faster."}
+                  </p>
+                  <ChartKey annotations={annotations} />
+                </figcaption>
+              </>
             )}
-            <PeerChart measure={key} year={year} format={measure.format} unit={log ? `${measure.unit}, log scale` : measure.unit}
-              log={log} annotations={annotations} label={`${measure.label} for five countries, ${first} to ${last}`} />
-            <figcaption className="text-ink-secondary mt-3 text-xs">
-              <p className="text-ink-muted mb-2">
-                Dashed line: the year in the table. Colours stay with each country, not its rank.
-                {log && " On a log scale equal steps are equal growth rates, so a steeper line grew faster."}
-              </p>
-              <ChartKey annotations={annotations} />
-            </figcaption>
           </figure>
         </div>
 
