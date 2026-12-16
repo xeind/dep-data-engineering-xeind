@@ -99,7 +99,13 @@ export default function YearPage() {
         {measured} of {INDICATORS.length} measures have a reading for {year}. Each sits beside its latest reading.
       </p>
 
-      <table className="mt-6 w-full border-collapse text-sm tabular-nums" style={{ borderTop: "var(--rule-double)", borderBottom: "var(--rule-double)" }}>
+      <table className="mt-6 w-full table-fixed border-collapse text-sm tabular-nums" style={{ borderTop: "var(--rule-double)", borderBottom: "var(--rule-double)" }}>
+        <colgroup>
+          <col className="w-[44%] sm:w-[46%]" />
+          <col className="w-[22%] sm:w-[18%]" />
+          <col className="w-[34%] sm:w-[20%]" />
+          <col className="hidden sm:table-column sm:w-[16%]" />
+        </colgroup>
         <thead>
           <tr className="text-ink-secondary text-left text-xs" style={{ borderBottom: "var(--rule-dotted)" }}>
             <th scope="col" className="py-2 pr-4 font-normal">Measure</th>
@@ -113,14 +119,16 @@ export default function YearPage() {
             const then = valueIn(ind.column, year);
             const now = latest(ind.column);
             return (
-              <tr key={ind.column} className="hover:bg-paper-raised align-top" style={{ borderBottom: "var(--rule-hair)" }}>
+              <tr key={ind.column} className="hover:bg-paper-raised h-14 align-middle" style={{ borderBottom: "var(--rule-hair)" }}>
                 <th scope="row" className="py-2.5 pr-4 text-left font-normal">
-                  {ind.label}
-                  <span className="text-ink-muted block text-xs">{ind.unit}</span>
+                  <span className="block truncate" title={ind.label}>{ind.label}</span>
+                  <span className="text-ink-muted block truncate text-xs" title={ind.unit}>{ind.unit}</span>
                 </th>
                 {then === null ? (
                   <td colSpan={3} className="text-ink-muted py-2.5 pl-2 text-right text-xs">
-                    <span className="italic">Not measured.</span> {gapReason(ind.column)}
+                    <div className="truncate" title={gapReason(ind.column)}>
+                      <span className="italic">Not measured.</span> {gapReason(ind.column)}
+                    </div>
                   </td>
                 ) : (
                   <>

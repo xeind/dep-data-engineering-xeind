@@ -84,7 +84,15 @@ export default function Home() {
       </div>
 
       {/* Desktop and tablet: the ledger table. */}
-      <table className="mt-3 hidden w-full border-collapse text-sm tabular-nums sm:table" style={{ borderTop: "var(--rule-double)", borderBottom: "var(--rule-double)" }}>
+      <table className="mt-3 hidden w-full table-fixed border-collapse text-sm tabular-nums sm:table" style={{ borderTop: "var(--rule-double)", borderBottom: "var(--rule-double)" }}>
+        <colgroup>
+          <col className="w-[28%]" />
+          <col className="w-[13%]" />
+          <col className="w-[13%]" />
+          <col className="w-[10%]" />
+          <col className="w-[16%]" />
+          <col className="w-[20%]" />
+        </colgroup>
         <thead>
           <tr className="text-ink-secondary text-left text-xs" style={{ borderBottom: "var(--rule-dotted)" }}>
             <th scope="col" className="py-2 pr-4 font-normal">Measure</th>
@@ -100,12 +108,12 @@ export default function Home() {
             const pending = FRAMING_PENDING.has(kpi.id);
             const atYear = kpi.series.find((p) => p.year === activeYear);
             return (
-              <tr key={kpi.id} className="hover:bg-paper-raised align-middle" style={{ borderBottom: "var(--rule-hair)" }}>
+              <tr key={kpi.id} className="hover:bg-paper-raised h-16 align-middle" style={{ borderBottom: "var(--rule-hair)" }}>
                 <th scope="row" className="py-3 pr-4 text-left font-normal">
                   <Link to={`/kpi/${kpi.id}`} className="text-ink hover:text-accent underline-offset-4 hover:underline">
                     {kpi.kpi}
                   </Link>
-                  <span className="text-ink-muted block text-xs">
+                  <span className="text-ink-muted block truncate text-xs">
                     {kpi.unit}
                     {!pending && activeYear !== LAST_YEAR && (
                       <> · <span className="text-accent">{activeYear}: {atYear ? formatValue(kpi, atYear.value) : "no reading"}</span></>

@@ -84,7 +84,7 @@ function KpiView({ kpi }: { kpi: Kpi }) {
       )}
 
       <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_16rem]">
-        <div>
+        <div className="min-w-0">
           <KpiChart
             series={series}
             since={kpi.since}

@@ -152,10 +152,16 @@ export default function BornPage() {
         <span className="text-ink-muted text-xs">Type any year, {FIRST_YEAR}–{LAST_YEAR}</span>
       </div>
 
-      <p className="font-serif text-ink-secondary mt-6 max-w-3xl text-[length:var(--text-lg)]">{sentence}</p>
+      <p className="font-serif text-ink-secondary mt-6 max-w-3xl min-h-[3.5rem] text-[length:var(--text-lg)]">{sentence}</p>
 
       <div className="mt-8 grid gap-10 lg:grid-cols-[1fr_1fr]">
-        <table className="w-full self-start border-collapse text-sm tabular-nums" style={{ borderTop: "var(--rule-double)", borderBottom: "var(--rule-double)" }}>
+        <table className="w-full table-fixed self-start border-collapse text-sm tabular-nums" style={{ borderTop: "var(--rule-double)", borderBottom: "var(--rule-double)" }}>
+          <colgroup>
+            <col className="w-[46%]" />
+            <col className="w-[18%]" />
+            <col className="w-[18%]" />
+            <col className="w-[18%]" />
+          </colgroup>
           <thead>
             <tr className="text-ink-secondary text-left text-xs" style={{ borderBottom: "var(--rule-dotted)" }}>
               <th scope="col" className="py-2 pr-3 font-normal">Measure</th>
@@ -166,7 +172,7 @@ export default function BornPage() {
           </thead>
           <tbody>
             {rows.map((r) => (
-              <tr key={r.label} className="align-top" style={{ borderBottom: "var(--rule-hair)" }}>
+              <tr key={r.label} className="h-14 align-middle" style={{ borderBottom: "var(--rule-hair)" }}>
                 <th scope="row" className="py-2.5 pr-3 text-left font-normal">
                   {r.label}
                   <span className="text-ink-muted block text-xs">{r.detail}</span>
