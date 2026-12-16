@@ -1,0 +1,2979 @@
+[
+  {
+    "anchors": [
+      "gdp_per_capita_const"
+    ],
+    "date": "1960-02-15",
+    "scope": "ph",
+    "source": "Wikipedia",
+    "tag": "everyday",
+    "text": "The Philippine national census recorded a population of 27,087,685.",
+    "url": "https://en.wikipedia.org/wiki/Census_in_the_Philippines",
+    "year": 1960
+  },
+  {
+    "anchors": [
+      "life_expectancy"
+    ],
+    "date": "1960-03-28",
+    "scope": "ph",
+    "source": "Wikipedia",
+    "tag": "everyday",
+    "text": "Pope John XXIII named Rufino Santos the first Filipino cardinal.",
+    "url": "https://en.wikipedia.org/wiki/Rufino_Santos",
+    "year": 1960
+  },
+  {
+    "anchors": [
+      "rice_kg_per_day_wage",
+      "gdp_per_capita_const"
+    ],
+    "date": "1960-04",
+    "scope": "ph",
+    "source": "Wikipedia",
+    "tag": "economy",
+    "text": "Ford and Rockefeller foundations established the International Rice Research Institute in Los Baños.",
+    "url": "https://en.wikipedia.org/wiki/International_Rice_Research_Institute",
+    "year": 1960
+  },
+  {
+    "anchors": [
+      "inflation"
+    ],
+    "date": "1960-09-14",
+    "scope": "global",
+    "source": "Wikipedia",
+    "tag": "economy",
+    "text": "Five oil-exporting nations founded OPEC at the Baghdad Conference.",
+    "url": "https://en.wikipedia.org/wiki/OPEC",
+    "year": 1960
+  },
+  {
+    "anchors": [],
+    "date": "1961-04-12",
+    "scope": "global",
+    "source": "Wikipedia",
+    "tag": "everyday",
+    "text": "Soviet cosmonaut Yuri Gagarin became the first human to orbit Earth.",
+    "url": "https://en.wikipedia.org/wiki/Yuri_Gagarin",
+    "year": 1961
+  },
+  {
+    "anchors": [],
+    "date": "1961-08-13",
+    "scope": "global",
+    "source": "Wikipedia",
+    "tag": "conflict",
+    "text": "East Germany began constructing the Berlin Wall, dividing Berlin.",
+    "url": "https://en.wikipedia.org/wiki/Berlin_Wall",
+    "year": 1961
+  },
+  {
+    "anchors": [
+      "infant_mortality",
+      "life_expectancy"
+    ],
+    "date": "1961-09-22",
+    "scope": "ph",
+    "source": "Wikipedia",
+    "tag": "health",
+    "text": "Health officials confirmed the first El Tor cholera cases in Manila.",
+    "url": "https://en.wikipedia.org/wiki/Seventh_cholera_pandemic",
+    "year": 1961
+  },
+  {
+    "anchors": [],
+    "date": "1961-11-14",
+    "scope": "ph",
+    "source": "Wikipedia",
+    "tag": "politics",
+    "text": "Vice President Diosdado Macapagal defeated incumbent Carlos Garcia in presidential elections.",
+    "url": "https://en.wikipedia.org/wiki/1961_Philippine_presidential_election",
+    "year": 1961
+  },
+  {
+    "anchors": [
+      "inflation",
+      "gdp_per_capita_const"
+    ],
+    "date": "1962-01-21",
+    "scope": "price",
+    "source": "Wikipedia",
+    "tag": "economy",
+    "text": "Central Bank Circular 133 lifted exchange controls; the peso floated near ₱3.90 per dollar.",
+    "url": "https://en.wikipedia.org/wiki/Economic_history_of_the_Philippines",
+    "year": 1962
+  },
+  {
+    "anchors": [],
+    "date": "1962-05-12",
+    "scope": "ph",
+    "source": "Wikipedia",
+    "tag": "politics",
+    "text": "President Macapagal issued Proclamation 28, declaring June 12 as Independence Day.",
+    "url": "https://en.wikipedia.org/wiki/Independence_Day_(Philippines)",
+    "year": 1962
+  },
+  {
+    "anchors": [],
+    "date": "1962-10-11",
+    "scope": "global",
+    "source": "Wikipedia",
+    "tag": "everyday",
+    "text": "Pope John XXIII opened the Second Vatican Council in Rome.",
+    "url": "https://en.wikipedia.org/wiki/Second_Vatican_Council",
+    "year": 1962
+  },
+  {
+    "anchors": [],
+    "date": "1962-10-16",
+    "scope": "global",
+    "source": "Wikipedia",
+    "tag": "conflict",
+    "text": "The United States and Soviet Union confronted each other in the Cuban Missile Crisis.",
+    "url": "https://en.wikipedia.org/wiki/Cuban_Missile_Crisis",
+    "year": 1962
+  },
+  {
+    "anchors": [],
+    "date": "1963-07-28",
+    "scope": "ph",
+    "source": "Wikipedia",
+    "tag": "disaster",
+    "text": "United Arab Airlines Flight 869 crashed off Bombay, killing 24 Filipino Boy Scouts.",
+    "url": "https://en.wikipedia.org/wiki/United_Arab_Airlines_Flight_869_(1963)",
+    "year": 1963
+  },
+  {
+    "anchors": [
+      "gini",
+      "rice_kg_per_day_wage"
+    ],
+    "date": "1963-08-08",
+    "scope": "ph",
+    "source": "Wikipedia",
+    "tag": "economy",
+    "text": "President Macapagal signed Republic Act 3844, replacing share tenancy with agricultural leasehold.",
+    "url": "https://en.wikipedia.org/wiki/Agricultural_Land_Reform_Code",
+    "year": 1963
+  },
+  {
+    "anchors": [],
+    "date": "1963-09-16",
+    "scope": "global",
+    "source": "Wikipedia",
+    "tag": "politics",
+    "text": "Malaya, Singapore, Sabah, and Sarawak united to form Malaysia.",
+    "url": "https://en.wikipedia.org/wiki/1963_in_Malaysia",
+    "year": 1963
+  },
+  {
+    "anchors": [],
+    "date": "1963-11-22",
+    "scope": "global",
+    "source": "Wikipedia",
+    "tag": "politics",
+    "text": "U.S. President John F. Kennedy was assassinated in Dallas, Texas.",
+    "url": "https://en.wikipedia.org/wiki/Assassination_of_John_F._Kennedy",
+    "year": 1963
+  },
+  {
+    "anchors": [
+      "rice_kg_per_day_wage"
+    ],
+    "date": "1964-06-29",
+    "scope": "ph",
+    "source": "Wikipedia",
+    "tag": "disaster",
+    "text": "Typhoon Dading crossed Luzon and Manila, leaving about 500,000 people homeless.",
+    "url": "https://en.wikipedia.org/wiki/1964_Pacific_typhoon_season",
+    "year": 1964
+  },
+  {
+    "anchors": [],
+    "date": "1964-08-04",
+    "scope": "ph",
+    "source": "Wikipedia",
+    "tag": "politics",
+    "text": "Republic Act 4166 permanently designated June 12 as Philippine Independence Day.",
+    "url": "https://en.wikipedia.org/wiki/Republic_Day_(Philippines)",
+    "year": 1964
+  },
+  {
+    "anchors": [],
+    "date": "1964-08-07",
+    "scope": "global",
+    "source": "Wikipedia",
+    "tag": "conflict",
+    "text": "The U.S. Congress passed the Gulf of Tonkin Resolution on Vietnam military force.",
+    "url": "https://en.wikipedia.org/wiki/Gulf_of_Tonkin_Resolution",
+    "year": 1964
+  },
+  {
+    "anchors": [],
+    "date": "1964-10-10",
+    "scope": "global",
+    "source": "Wikipedia",
+    "tag": "everyday",
+    "text": "Tokyo hosted the first Olympic Games held in Asia.",
+    "url": "https://en.wikipedia.org/wiki/1964_Summer_Olympics",
+    "year": 1964
+  },
+  {
+    "anchors": [
+      "rice_kg_per_day_wage"
+    ],
+    "date": "1965-04-21",
+    "scope": "price",
+    "source": "LawPhil",
+    "tag": "economy",
+    "text": "Republic Act 4180 raised the non-agricultural daily minimum wage to ₱6.00.",
+    "url": "https://lawphil.net/statutes/repacts/ra1965/ra_4180_1965.html",
+    "year": 1965
+  },
+  {
+    "anchors": [
+      "gdp_per_capita_const"
+    ],
+    "date": "1965-08-09",
+    "scope": "global",
+    "source": "Wikipedia",
+    "tag": "politics",
+    "text": "Singapore separated from Malaysia and became an independent republic.",
+    "url": "https://en.wikipedia.org/wiki/Independence_of_Singapore_Agreement_1965",
+    "year": 1965
+  },
+  {
+    "anchors": [
+      "life_expectancy"
+    ],
+    "date": "1965-09-28",
+    "scope": "ph",
+    "source": "Wikipedia",
+    "tag": "disaster",
+    "text": "Taal Volcano erupted on Volcano Island, killing about 200 people.",
+    "url": "https://en.wikipedia.org/wiki/Taal_Volcano",
+    "year": 1965
+  },
+  {
+    "anchors": [
+      "gdp_per_capita_const"
+    ],
+    "date": "1965-11-09",
+    "scope": "ph",
+    "source": "Wikipedia",
+    "tag": "politics",
+    "text": "Ferdinand Marcos won the 1965 presidential election.",
+    "url": "https://en.wikipedia.org/wiki/1965_Philippine_presidential_election",
+    "year": 1965
+  },
+  {
+    "anchors": [],
+    "date": "1966-05-16",
+    "scope": "global",
+    "source": "Wikipedia",
+    "tag": "politics",
+    "text": "China's Communist Party issued the May 16 Notification, launching the Cultural Revolution.",
+    "url": "https://en.wikipedia.org/wiki/Cultural_Revolution",
+    "year": 1966
+  },
+  {
+    "anchors": [],
+    "date": "1966-10-24",
+    "scope": "ph",
+    "source": "Wikipedia",
+    "tag": "politics",
+    "text": "Leaders of seven nations met in Manila to discuss the Vietnam War.",
+    "url": "https://en.wikipedia.org/wiki/Manila_Summit_Conference",
+    "year": 1966
+  },
+  {
+    "anchors": [
+      "rice_kg_per_day_wage"
+    ],
+    "date": "1966-11-28",
+    "scope": "ph",
+    "source": "Wikipedia",
+    "tag": "economy",
+    "text": "The International Rice Research Institute released high-yielding IR8 rice in Los Baños.",
+    "url": "https://en.wikipedia.org/wiki/IR8",
+    "year": 1966
+  },
+  {
+    "anchors": [
+      "gdp_per_capita_const"
+    ],
+    "date": "1966-12-19",
+    "scope": "ph",
+    "source": "Wikipedia",
+    "tag": "economy",
+    "text": "Founding members established the Asian Development Bank in Manila.",
+    "url": "https://en.wikipedia.org/wiki/Asian_Development_Bank",
+    "year": 1966
+  },
+  {
+    "anchors": [],
+    "date": "1967-06-05",
+    "scope": "global",
+    "source": "Wikipedia",
+    "tag": "conflict",
+    "text": "Israel and neighboring Arab states fought the Six-Day War.",
+    "url": "https://en.wikipedia.org/wiki/Six-Day_War",
+    "year": 1967
+  },
+  {
+    "anchors": [
+      "gdp_per_capita_const"
+    ],
+    "date": "1967-08-08",
+    "scope": "global",
+    "source": "Wikipedia",
+    "tag": "politics",
+    "text": "Indonesia, Malaysia, the Philippines, Singapore, and Thailand founded ASEAN in Bangkok.",
+    "url": "https://en.wikipedia.org/wiki/ASEAN_Declaration",
+    "year": 1967
+  },
+  {
+    "anchors": [
+      "life_expectancy"
+    ],
+    "date": "1967-11-03",
+    "scope": "ph",
+    "source": "Wikipedia",
+    "tag": "disaster",
+    "text": "Super Typhoon Welming made landfall in southern Luzon, killing over 300 people.",
+    "url": "https://en.wikipedia.org/wiki/Typhoon_Emma_(1967)",
+    "year": 1967
+  },
+  {
+    "anchors": [
+      "life_expectancy"
+    ],
+    "date": "1967-12-03",
+    "scope": "global",
+    "source": "Wikipedia",
+    "tag": "health",
+    "text": "Christiaan Barnard performed the first human heart transplant in Cape Town.",
+    "url": "https://en.wikipedia.org/wiki/Christiaan_Barnard",
+    "year": 1967
+  },
+  {
+    "anchors": [],
+    "date": "1968-01-30",
+    "scope": "global",
+    "source": "Wikipedia",
+    "tag": "conflict",
+    "text": "North Vietnamese and Viet Cong forces launched the Tet Offensive in South Vietnam.",
+    "url": "https://en.wikipedia.org/wiki/Tet_Offensive",
+    "year": 1968
+  },
+  {
+    "anchors": [],
+    "date": "1968-03-18",
+    "scope": "ph",
+    "source": "Wikipedia",
+    "tag": "conflict",
+    "text": "Military personnel shot Moro recruits on Corregidor Island in the Jabidah massacre.",
+    "url": "https://en.wikipedia.org/wiki/Jabidah_massacre",
+    "year": 1968
+  },
+  {
+    "anchors": [
+      "life_expectancy"
+    ],
+    "date": "1968-08-02",
+    "scope": "ph",
+    "source": "Wikipedia",
+    "tag": "disaster",
+    "text": "The magnitude 7.3 Casiguran earthquake collapsed Manila's Ruby Tower, killing 268 people.",
+    "url": "https://en.wikipedia.org/wiki/1968_Casiguran_earthquake",
+    "year": 1968
+  },
+  {
+    "anchors": [],
+    "date": "1968-12-26",
+    "scope": "ph",
+    "source": "Wikipedia",
+    "tag": "politics",
+    "text": "Jose Maria Sison reestablished the Communist Party of the Philippines.",
+    "url": "https://en.wikipedia.org/wiki/Communist_Party_of_the_Philippines",
+    "year": 1968
+  },
+  {
+    "anchors": [],
+    "date": "1969-03-29",
+    "scope": "ph",
+    "source": "Wikipedia",
+    "tag": "conflict",
+    "text": "Communist insurgents established the New People's Army in Tarlac.",
+    "url": "https://en.wikipedia.org/wiki/New_People%27s_Army",
+    "year": 1969
+  },
+  {
+    "anchors": [],
+    "date": "1969-07-19",
+    "scope": "ph",
+    "source": "Wikipedia",
+    "tag": "everyday",
+    "text": "Gloria Diaz became the first Filipina to win Miss Universe.",
+    "url": "https://en.wikipedia.org/wiki/Miss_Universe_1969",
+    "year": 1969
+  },
+  {
+    "anchors": [],
+    "date": "1969-07-20",
+    "scope": "global",
+    "source": "Wikipedia",
+    "tag": "everyday",
+    "text": "NASA's Apollo 11 mission landed the first humans on the Moon.",
+    "url": "https://en.wikipedia.org/wiki/Apollo_11",
+    "year": 1969
+  },
+  {
+    "anchors": [
+      "inflation",
+      "gdp_per_capita_const"
+    ],
+    "date": "1969-11-11",
+    "scope": "ph",
+    "source": "Wikipedia",
+    "tag": "politics",
+    "text": "Ferdinand Marcos won a second presidential term.",
+    "url": "https://en.wikipedia.org/wiki/1969_Philippine_presidential_election",
+    "year": 1969
+  },
+  {
+    "anchors": [],
+    "date": "1970-01",
+    "scope": "ph",
+    "source": "Wikipedia",
+    "tag": "politics",
+    "text": "Students and workers staged First Quarter Storm protests across Metro Manila.",
+    "url": "https://en.wikipedia.org/wiki/First_Quarter_Storm",
+    "year": 1970
+  },
+  {
+    "anchors": [
+      "inflation",
+      "gdp_per_capita_const"
+    ],
+    "date": "1970-02-21",
+    "scope": "price",
+    "source": "Wikipedia",
+    "tag": "economy",
+    "text": "The Central Bank floated the peso, ending the ₱3.90-per-dollar peg.",
+    "url": "https://en.wikipedia.org/wiki/Economic_history_of_the_Philippines_(1965%E2%80%931986)",
+    "year": 1970
+  },
+  {
+    "anchors": [],
+    "date": "1970-04-30",
+    "scope": "global",
+    "source": "Wikipedia",
+    "tag": "conflict",
+    "text": "United States and South Vietnamese forces invaded Cambodia.",
+    "url": "https://en.wikipedia.org/wiki/Cambodian_campaign",
+    "year": 1970
+  },
+  {
+    "anchors": [],
+    "date": "1970-11-12",
+    "scope": "global",
+    "source": "Wikipedia",
+    "tag": "disaster",
+    "text": "Bhola cyclone struck East Pakistan and India, killing over 300,000 people.",
+    "url": "https://en.wikipedia.org/wiki/1970_Bhola_cyclone",
+    "year": 1970
+  },
+  {
+    "anchors": [],
+    "date": "1971-06-01",
+    "scope": "ph",
+    "source": "LawPhil",
+    "tag": "politics",
+    "text": "The 1971 Constitutional Convention opened at the Manila Hotel.",
+    "url": "https://lawphil.net/executive/proc/proc1971/proc_859_1971.html",
+    "year": 1971
+  },
+  {
+    "anchors": [
+      "inflation",
+      "gdp_per_capita_const"
+    ],
+    "date": "1971-08-15",
+    "scope": "global",
+    "source": "Wikipedia",
+    "tag": "economy",
+    "text": "The United States ended dollar convertibility into gold under the Nixon shock.",
+    "url": "https://en.wikipedia.org/wiki/Nixon_shock",
+    "year": 1971
+  },
+  {
+    "anchors": [],
+    "date": "1971-08-21",
+    "scope": "ph",
+    "source": "Wikipedia",
+    "tag": "politics",
+    "text": "A grenade attack at a Liberal Party rally in Manila killed nine.",
+    "url": "https://en.wikipedia.org/wiki/Plaza_Miranda_bombing",
+    "year": 1971
+  },
+  {
+    "anchors": [],
+    "date": "1971-12-03",
+    "scope": "global",
+    "source": "Wikipedia",
+    "tag": "conflict",
+    "text": "India and Pakistan fought a 13-day war; Bangladesh emerged independent.",
+    "url": "https://en.wikipedia.org/wiki/Indo-Pakistani_War_of_1971",
+    "year": 1971
+  },
+  {
+    "anchors": [],
+    "date": "1972-06-17",
+    "scope": "global",
+    "source": "Wikipedia",
+    "tag": "politics",
+    "text": "Five men broke into the Democratic National Committee headquarters at Watergate.",
+    "url": "https://en.wikipedia.org/wiki/Watergate_scandal",
+    "year": 1972
+  },
+  {
+    "anchors": [
+      "inflation"
+    ],
+    "date": "1972-07",
+    "scope": "global",
+    "source": "Wikipedia",
+    "tag": "economy",
+    "text": "The Soviet Union agreed to buy 440 million bushels of US wheat.",
+    "url": "https://en.wikipedia.org/wiki/1973_United_States%E2%80%93Soviet_Union_wheat_deal",
+    "year": 1972
+  },
+  {
+    "anchors": [
+      "inflation"
+    ],
+    "date": "1972-07",
+    "scope": "ph",
+    "source": "Wikipedia",
+    "tag": "disaster",
+    "text": "Typhoon Gloring and monsoon rains flooded Central Luzon and Metro Manila.",
+    "url": "https://en.wikipedia.org/wiki/Typhoon_Rita_(1972)",
+    "year": 1972
+  },
+  {
+    "anchors": [
+      "gdp_per_capita_const"
+    ],
+    "date": "1972-09-21",
+    "scope": "ph",
+    "source": "Wikipedia",
+    "tag": "politics",
+    "text": "Proclamation No. 1081 placed the Philippines under martial law.",
+    "url": "https://en.wikipedia.org/wiki/Proclamation_No._1081",
+    "year": 1972
+  },
+  {
+    "anchors": [],
+    "date": "1973-01-27",
+    "scope": "global",
+    "source": "Wikipedia",
+    "tag": "conflict",
+    "text": "The United States and North Vietnam signed the Paris Peace Accords.",
+    "url": "https://en.wikipedia.org/wiki/Paris_Peace_Accords",
+    "year": 1973
+  },
+  {
+    "anchors": [
+      "inflation"
+    ],
+    "date": "1973-03",
+    "scope": "global",
+    "source": "Wikipedia",
+    "tag": "economy",
+    "text": "Major currencies began floating as the Bretton Woods system collapsed.",
+    "url": "https://en.wikipedia.org/wiki/Bretton_Woods_system",
+    "year": 1973
+  },
+  {
+    "anchors": [
+      "rice_kg_per_day_wage",
+      "inflation"
+    ],
+    "date": "1973-05-21",
+    "scope": "ph",
+    "source": "Wikipedia",
+    "tag": "economy",
+    "text": "The government launched Masagana 99, a subsidized rice credit program.",
+    "url": "https://en.wikipedia.org/wiki/Masagana_99",
+    "year": 1973
+  },
+  {
+    "anchors": [
+      "inflation",
+      "gdp_per_capita_const"
+    ],
+    "date": "1973-10-17",
+    "scope": "global",
+    "source": "Wikipedia",
+    "tag": "economy",
+    "text": "Arab OPEC members imposed an oil embargo; crude oil prices quadrupled.",
+    "url": "https://en.wikipedia.org/wiki/1973_oil_crisis",
+    "year": 1973
+  },
+  {
+    "anchors": [
+      "infant_mortality",
+      "life_expectancy"
+    ],
+    "date": "1974-05",
+    "scope": "global",
+    "source": "WHO",
+    "tag": "health",
+    "text": "The World Health Organization launched the Expanded Programme on Immunization.",
+    "url": "https://www.who.int/teams/immunization-vaccines-and-biologicals/essential-programme-on-immunization",
+    "year": 1974
+  },
+  {
+    "anchors": [
+      "remittances",
+      "rice_kg_per_day_wage"
+    ],
+    "date": "1974-05-01",
+    "scope": "ph",
+    "source": "Wikipedia",
+    "tag": "economy",
+    "text": "Presidential Decree No. 442 enacted the Labor Code and created overseas employment agencies.",
+    "url": "https://en.wikipedia.org/wiki/Labor_Code_of_the_Philippines",
+    "year": 1974
+  },
+  {
+    "anchors": [],
+    "date": "1974-07-21",
+    "scope": "ph",
+    "source": "Wikipedia",
+    "tag": "everyday",
+    "text": "Manila hosted the Miss Universe pageant at the Folk Arts Theater.",
+    "url": "https://en.wikipedia.org/wiki/Miss_Universe_1974",
+    "year": 1974
+  },
+  {
+    "anchors": [
+      "inflation"
+    ],
+    "date": "1974-11-05",
+    "scope": "global",
+    "source": "Wikipedia",
+    "tag": "economy",
+    "text": "The United Nations opened the first World Food Conference in Rome.",
+    "url": "https://en.wikipedia.org/wiki/World_Food_Conference",
+    "year": 1974
+  },
+  {
+    "anchors": [],
+    "date": "1975-04-30",
+    "scope": "global",
+    "source": "Wikipedia",
+    "tag": "conflict",
+    "text": "North Vietnamese forces captured Saigon, ending the Vietnam War.",
+    "url": "https://en.wikipedia.org/wiki/Fall_of_Saigon",
+    "year": 1975
+  },
+  {
+    "anchors": [],
+    "date": "1975-10-01",
+    "scope": "ph",
+    "source": "Wikipedia",
+    "tag": "everyday",
+    "text": "Muhammad Ali defeated Joe Frazier in the Thrilla in Manila.",
+    "url": "https://en.wikipedia.org/wiki/Thrilla_in_Manila",
+    "year": 1975
+  },
+  {
+    "anchors": [
+      "gdp_per_capita_const"
+    ],
+    "date": "1975-11-07",
+    "scope": "ph",
+    "source": "Wikipedia",
+    "tag": "politics",
+    "text": "Presidential Decree No. 824 established Metropolitan Manila under one commission.",
+    "url": "https://en.wikipedia.org/wiki/Metro_Manila",
+    "year": 1975
+  },
+  {
+    "anchors": [
+      "rice_kg_per_day_wage",
+      "inflation"
+    ],
+    "date": "1975-12-16",
+    "scope": "ph",
+    "source": "Wikipedia",
+    "tag": "everyday",
+    "text": "Presidential Decree No. 851 mandated 13th-month pay for eligible workers.",
+    "url": "https://en.wikipedia.org/wiki/Thirteenth_salary",
+    "year": 1975
+  },
+  {
+    "anchors": [
+      "gdp_per_capita_const"
+    ],
+    "date": "1976-02-24",
+    "scope": "global",
+    "source": "Wikipedia",
+    "tag": "politics",
+    "text": "Five ASEAN leaders signed the Declaration of ASEAN Concord in Bali.",
+    "url": "https://en.wikipedia.org/wiki/Treaty_of_Amity_and_Cooperation_in_Southeast_Asia",
+    "year": 1976
+  },
+  {
+    "anchors": [
+      "gdp_per_capita_const"
+    ],
+    "date": "1976-06-09",
+    "scope": "ph",
+    "source": "Wikipedia",
+    "tag": "politics",
+    "text": "The Philippines and China established formal diplomatic relations.",
+    "url": "https://en.wikipedia.org/wiki/China%E2%80%93Philippines_relations",
+    "year": 1976
+  },
+  {
+    "anchors": [],
+    "date": "1976-07-27",
+    "scope": "global",
+    "source": "USGS",
+    "tag": "disaster",
+    "text": "A magnitude 7.5 earthquake struck Tangshan in northeastern China.",
+    "url": "https://earthquake.usgs.gov/earthquakes/eventpage/usp0000hjg/executive",
+    "year": 1976
+  },
+  {
+    "anchors": [
+      "life_expectancy"
+    ],
+    "date": "1976-08-17",
+    "scope": "ph",
+    "source": "Wikipedia",
+    "tag": "disaster",
+    "text": "A magnitude 8.0 earthquake and tsunami killed thousands in Mindanao.",
+    "url": "https://en.wikipedia.org/wiki/1976_Moro_Gulf_earthquake",
+    "year": 1976
+  },
+  {
+    "anchors": [
+      "gdp_per_capita_const"
+    ],
+    "date": "1977-02-24",
+    "scope": "global",
+    "source": "Wikipedia",
+    "tag": "economy",
+    "text": "Five ASEAN nations signed the Preferential Trading Arrangements in Manila.",
+    "url": "https://en.wikipedia.org/wiki/ASEAN_Free_Trade_Area",
+    "year": 1977
+  },
+  {
+    "anchors": [
+      "infant_mortality",
+      "life_expectancy"
+    ],
+    "date": "1977-10",
+    "scope": "global",
+    "source": "WHO",
+    "tag": "health",
+    "text": "Health workers recorded the last natural smallpox case in Somalia.",
+    "url": "https://www.who.int/health-topics/smallpox",
+    "year": 1977
+  },
+  {
+    "anchors": [],
+    "date": "1977-11",
+    "scope": "ph",
+    "source": "Wikipedia",
+    "tag": "disaster",
+    "text": "Typhoon Unding struck northern Luzon, killing over 100 people.",
+    "url": "https://en.wikipedia.org/wiki/Typhoon_Kim_(1977)",
+    "year": 1977
+  },
+  {
+    "anchors": [],
+    "date": "1978-04-07",
+    "scope": "ph",
+    "source": "Wikipedia",
+    "tag": "politics",
+    "text": "The Philippines held elections for the Interim Batasang Pambansa.",
+    "url": "https://en.wikipedia.org/wiki/1978_Philippine_parliamentary_election",
+    "year": 1978
+  },
+  {
+    "anchors": [
+      "gini"
+    ],
+    "date": "1978-06-11",
+    "scope": "ph",
+    "source": "Wikipedia",
+    "tag": "economy",
+    "text": "Presidential Decree No. 1530 created the Pag-IBIG worker housing savings fund.",
+    "url": "https://en.wikipedia.org/wiki/Pag-IBIG_Fund",
+    "year": 1978
+  },
+  {
+    "anchors": [
+      "infant_mortality",
+      "life_expectancy"
+    ],
+    "date": "1978-09-12",
+    "scope": "global",
+    "source": "Wikipedia",
+    "tag": "health",
+    "text": "WHO and UNICEF adopted the Alma-Ata Declaration on primary health care.",
+    "url": "https://en.wikipedia.org/wiki/Declaration_of_Alma-Ata",
+    "year": 1978
+  },
+  {
+    "anchors": [
+      "gdp_per_capita_const"
+    ],
+    "date": "1978-12-18",
+    "scope": "global",
+    "source": "Wikipedia",
+    "tag": "economy",
+    "text": "China's Communist Party endorsed market-oriented economic reforms at its Third Plenum.",
+    "url": "https://en.wikipedia.org/wiki/Chinese_economic_reform",
+    "year": 1978
+  },
+  {
+    "anchors": [
+      "inflation",
+      "gdp_per_capita_const"
+    ],
+    "date": null,
+    "scope": "global",
+    "source": "Wikipedia",
+    "tag": "economy",
+    "text": "Iranian Revolution disrupted oil output; global crude prices doubled.",
+    "url": "https://en.wikipedia.org/wiki/1979_oil_crisis",
+    "year": 1979
+  },
+  {
+    "anchors": [
+      "gdp_per_capita_const"
+    ],
+    "date": null,
+    "scope": "ph",
+    "source": "Wikipedia",
+    "tag": "politics",
+    "text": "Marcos suspended Bataan Nuclear Power Plant construction for a safety review.",
+    "url": "https://en.wikipedia.org/wiki/Bataan_Nuclear_Power_Plant",
+    "year": 1979
+  },
+  {
+    "anchors": [],
+    "date": "1979-03-28",
+    "scope": "global",
+    "source": "Wikipedia",
+    "tag": "disaster",
+    "text": "A partial meltdown occurred at the Three Mile Island nuclear plant.",
+    "url": "https://en.wikipedia.org/wiki/Three_Mile_Island_accident",
+    "year": 1979
+  },
+  {
+    "anchors": [],
+    "date": "1979-07-30",
+    "scope": "ph",
+    "source": "Wikipedia",
+    "tag": "everyday",
+    "text": "Noontime variety show Eat Bulaga! premiered on Philippine television.",
+    "url": "https://en.wikipedia.org/wiki/1979_in_the_Philippines",
+    "year": 1979
+  },
+  {
+    "anchors": [],
+    "date": "1980-01-30",
+    "scope": "ph",
+    "source": "Wikipedia",
+    "tag": "politics",
+    "text": "Ferdinand Marcos's KBL swept the Philippines' first martial-law local elections.",
+    "url": "https://en.wikipedia.org/wiki/1980_Philippine_local_elections",
+    "year": 1980
+  },
+  {
+    "anchors": [],
+    "date": "1980-04-22",
+    "scope": "ph",
+    "source": "Wikipedia",
+    "tag": "disaster",
+    "text": "Passenger liner MV Don Juan sank in Tablas Strait; 176 people died.",
+    "url": "https://en.wikipedia.org/wiki/List_of_maritime_disasters_in_the_Philippines",
+    "year": 1980
+  },
+  {
+    "anchors": [
+      "life_expectancy",
+      "infant_mortality"
+    ],
+    "date": "1980-05-08",
+    "scope": "global",
+    "source": "Wikipedia",
+    "tag": "health",
+    "text": "The World Health Organization declared smallpox eradicated worldwide.",
+    "url": "https://en.wikipedia.org/wiki/Smallpox",
+    "year": 1980
+  },
+  {
+    "anchors": [
+      "inflation",
+      "remittances"
+    ],
+    "date": "1980-09-22",
+    "scope": "global",
+    "source": "Britannica",
+    "tag": "conflict",
+    "text": "Iraqi armed forces invaded western Iran, beginning the Iran-Iraq War.",
+    "url": "https://www.britannica.com/event/Iran-Iraq-War",
+    "year": 1980
+  },
+  {
+    "anchors": [
+      "gdp_per_capita_const"
+    ],
+    "date": "1981-01-09",
+    "scope": "ph",
+    "source": "Wikipedia",
+    "tag": "economy",
+    "text": "Textile magnate Dewey Dee fled the Philippines, leaving ₱700 million in unpaid debts.",
+    "url": "https://en.wikipedia.org/wiki/Dewey_Dee",
+    "year": 1981
+  },
+  {
+    "anchors": [],
+    "date": "1981-01-17",
+    "scope": "ph",
+    "source": "Wikipedia",
+    "tag": "politics",
+    "text": "President Ferdinand Marcos issued Proclamation No. 2045, formally lifting martial law.",
+    "url": "https://en.wikipedia.org/wiki/Martial_law_under_Ferdinand_Marcos",
+    "year": 1981
+  },
+  {
+    "anchors": [
+      "inflation",
+      "gdp_per_capita_const"
+    ],
+    "date": "1981-06",
+    "scope": "global",
+    "source": "Wikipedia",
+    "tag": "economy",
+    "text": "The U.S. federal funds rate peaked at 20 percent under Paul Volcker.",
+    "url": "https://en.wikipedia.org/wiki/Paul_Volcker",
+    "year": 1981
+  },
+  {
+    "anchors": [],
+    "date": "1981-09",
+    "scope": "ph",
+    "source": "LRTA",
+    "tag": "everyday",
+    "text": "Construction began on Manila's LRT Line 1 along Taft Avenue.",
+    "url": "https://www.lrta.gov.ph/lrta-history/",
+    "year": 1981
+  },
+  {
+    "anchors": [
+      "remittances"
+    ],
+    "date": "1982-05-01",
+    "scope": "ph",
+    "source": "Official Gazette",
+    "tag": "economy",
+    "text": "Executive Order No. 797 established the Philippine Overseas Employment Administration.",
+    "url": "https://www.officialgazette.gov.ph/1982/05/01/executive-order-no-797-s-1982/",
+    "year": 1982
+  },
+  {
+    "anchors": [],
+    "date": "1982-05-17",
+    "scope": "ph",
+    "source": "Wikipedia",
+    "tag": "politics",
+    "text": "The Philippines held its first nationwide barangay elections across 42,000 barangays.",
+    "url": "https://en.wikipedia.org/wiki/1982_in_the_Philippines",
+    "year": 1982
+  },
+  {
+    "anchors": [
+      "gdp_per_capita_const"
+    ],
+    "date": "1982-08-20",
+    "scope": "global",
+    "source": "Wikipedia",
+    "tag": "economy",
+    "text": "Mexico declared a 90-day moratorium on foreign debt principal payments.",
+    "url": "https://en.wikipedia.org/wiki/Mexican_Weekend",
+    "year": 1982
+  },
+  {
+    "anchors": [
+      "inflation",
+      "remittances"
+    ],
+    "date": "1983-03-14",
+    "scope": "global",
+    "source": "Wikipedia",
+    "tag": "economy",
+    "text": "OPEC cut its benchmark crude oil price by $5 to $29 per barrel.",
+    "url": "https://en.wikipedia.org/wiki/Chronology_of_world_oil_market_events",
+    "year": 1983
+  },
+  {
+    "anchors": [
+      "gdp_per_capita_const"
+    ],
+    "date": "1983-08-21",
+    "scope": "ph",
+    "source": "Wikipedia",
+    "tag": "politics",
+    "text": "Gunmen assassinated opposition leader Benigno Aquino Jr. at Manila International Airport.",
+    "url": "https://en.wikipedia.org/wiki/Assassination_of_Ninoy_Aquino",
+    "year": 1983
+  },
+  {
+    "anchors": [
+      "gdp_per_capita_const",
+      "inflation"
+    ],
+    "date": "1983-10-14",
+    "scope": "ph",
+    "source": "Wikipedia",
+    "tag": "economy",
+    "text": "The Philippines declared a 90-day moratorium on foreign debt principal payments.",
+    "url": "https://en.wikipedia.org/wiki/Economic_history_of_the_Philippines",
+    "year": 1983
+  },
+  {
+    "anchors": [
+      "inflation",
+      "rice_kg_per_day_wage"
+    ],
+    "date": null,
+    "scope": "ph",
+    "source": "World Bank",
+    "tag": "economy",
+    "text": "Philippine annual consumer price inflation reached 50.34 percent in 1984.",
+    "url": "https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG?locations=PH",
+    "year": 1984
+  },
+  {
+    "anchors": [],
+    "date": "1984-01-07",
+    "scope": "global",
+    "source": "Wikipedia",
+    "tag": "politics",
+    "text": "Brunei joined ASEAN as the regional bloc's sixth member state.",
+    "url": "https://en.wikipedia.org/wiki/ASEAN",
+    "year": 1984
+  },
+  {
+    "anchors": [
+      "gdp_per_capita_const"
+    ],
+    "date": "1984-09-01",
+    "scope": "ph",
+    "source": "Wikipedia",
+    "tag": "disaster",
+    "text": "Typhoon Nitang struck Mindanao and the Visayas, killing at least 1,474 people.",
+    "url": "https://en.wikipedia.org/wiki/Typhoon_Ike",
+    "year": 1984
+  },
+  {
+    "anchors": [],
+    "date": "1984-12-01",
+    "scope": "ph",
+    "source": "LRTA",
+    "tag": "everyday",
+    "text": "Manila's LRT-1 began commercial service along Taft Avenue.",
+    "url": "https://www.lrta.gov.ph/lrta-history/",
+    "year": 1984
+  },
+  {
+    "anchors": [
+      "gdp_per_capita_const"
+    ],
+    "date": null,
+    "scope": "ph",
+    "source": "Wikipedia",
+    "tag": "economy",
+    "text": "Philippine real GDP contracted 7.3 percent for the second consecutive year.",
+    "url": "https://en.wikipedia.org/wiki/Economic_history_of_the_Philippines",
+    "year": 1985
+  },
+  {
+    "anchors": [
+      "gdp_per_capita_const"
+    ],
+    "date": "1985-05-12",
+    "scope": "ph",
+    "source": "Wikipedia",
+    "tag": "everyday",
+    "text": "Manila's LRT Line 1 opened its final section to Monumento.",
+    "url": "https://en.wikipedia.org/wiki/Manila_Light_Rail_Transit_System",
+    "year": 1985
+  },
+  {
+    "anchors": [],
+    "date": "1985-09-20",
+    "scope": "ph",
+    "source": "Wikipedia",
+    "tag": "politics",
+    "text": "Security forces fired on Escalante protesters, killing at least 20 civilians.",
+    "url": "https://en.wikipedia.org/wiki/Escalante_massacre",
+    "year": 1985
+  },
+  {
+    "anchors": [
+      "inflation",
+      "gdp_per_capita_const"
+    ],
+    "date": "1985-09-22",
+    "scope": "global",
+    "source": "Wikipedia",
+    "tag": "economy",
+    "text": "Five major economies signed the Plaza Accord to depreciate the U.S. dollar.",
+    "url": "https://en.wikipedia.org/wiki/Plaza_Accord",
+    "year": 1985
+  },
+  {
+    "anchors": [
+      "gdp_per_capita_const"
+    ],
+    "date": "1986-02-07",
+    "scope": "ph",
+    "source": "Wikipedia",
+    "tag": "politics",
+    "text": "Filipinos voted in a snap presidential election; Marcos and Aquino both claimed victory.",
+    "url": "https://en.wikipedia.org/wiki/1986_Philippine_presidential_election",
+    "year": 1986
+  },
+  {
+    "anchors": [
+      "gdp_per_capita_const"
+    ],
+    "date": "1986-02-25",
+    "scope": "ph",
+    "source": "Wikipedia",
+    "tag": "politics",
+    "text": "The People Power Revolution ousted Ferdinand Marcos and installed Corazon Aquino.",
+    "url": "https://en.wikipedia.org/wiki/People_Power_Revolution",
+    "year": 1986
+  },
+  {
+    "anchors": [
+      "inflation",
+      "remittances"
+    ],
+    "date": "1986-04",
+    "scope": "global",
+    "source": "Wikipedia",
+    "tag": "economy",
+    "text": "Global crude oil futures fell below $10 per barrel in April 1986.",
+    "url": "https://en.wikipedia.org/wiki/1980s_oil_glut",
+    "year": 1986
+  },
+  {
+    "anchors": [
+      "gdp_per_capita_const"
+    ],
+    "date": "1986-12",
+    "scope": "global",
+    "source": "Wikipedia",
+    "tag": "economy",
+    "text": "Vietnam launched Doi Moi market reforms at its Sixth Communist Party Congress.",
+    "url": "https://en.wikipedia.org/wiki/%C4%90%E1%BB%95i_M%E1%BB%9Bi",
+    "year": 1986
+  },
+  {
+    "anchors": [
+      "gini"
+    ],
+    "date": "1987-01-22",
+    "scope": "ph",
+    "source": "Wikipedia",
+    "tag": "politics",
+    "text": "Police fired on protesting farmers near Malacañang, killing 13.",
+    "url": "https://en.wikipedia.org/wiki/Mendiola_massacre",
+    "year": 1987
+  },
+  {
+    "anchors": [],
+    "date": "1987-02-02",
+    "scope": "ph",
+    "source": "Wikipedia",
+    "tag": "politics",
+    "text": "Filipino voters ratified the 1987 Constitution in a nationwide plebiscite.",
+    "url": "https://en.wikipedia.org/wiki/Constitution_of_the_Philippines",
+    "year": 1987
+  },
+  {
+    "anchors": [
+      "gdp_per_capita_const"
+    ],
+    "date": "1987-10-19",
+    "scope": "global",
+    "source": "Britannica",
+    "tag": "economy",
+    "text": "Global stock markets crashed on Black Monday; the Dow Jones dropped 22.6 percent.",
+    "url": "https://www.britannica.com/event/Black-Monday-1987",
+    "year": 1987
+  },
+  {
+    "anchors": [],
+    "date": "1987-12-20",
+    "scope": "ph",
+    "source": "Wikipedia",
+    "tag": "disaster",
+    "text": "Ferry MV Doña Paz collided with tanker MT Vector, killing an estimated 4,385 people.",
+    "url": "https://en.wikipedia.org/wiki/Do%C3%B1a_Paz",
+    "year": 1987
+  },
+  {
+    "anchors": [
+      "gdp_per_capita_const"
+    ],
+    "date": null,
+    "scope": "ph",
+    "source": "World Bank",
+    "tag": "economy",
+    "text": "Philippine real GDP grew 6.8 percent in 1988.",
+    "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG?locations=PH",
+    "year": 1988
+  },
+  {
+    "anchors": [
+      "gini"
+    ],
+    "date": "1988-06-10",
+    "scope": "ph",
+    "source": "Official Gazette of the Philippines",
+    "tag": "economy",
+    "text": "President Corazon Aquino signed the Comprehensive Agrarian Reform Law, Republic Act No. 6657.",
+    "url": "https://www.officialgazette.gov.ph/1988/06/10/republic-act-no-6657/",
+    "year": 1988
+  },
+  {
+    "anchors": [
+      "remittances",
+      "inflation"
+    ],
+    "date": "1988-08-20",
+    "scope": "global",
+    "source": "Britannica",
+    "tag": "conflict",
+    "text": "A UN-brokered ceasefire took effect between Iran and Iraq, ending their eight-year war.",
+    "url": "https://www.britannica.com/event/Iran-Iraq-War",
+    "year": 1988
+  },
+  {
+    "anchors": [
+      "life_expectancy"
+    ],
+    "date": "1988-09-13",
+    "scope": "ph",
+    "source": "Official Gazette of the Philippines",
+    "tag": "health",
+    "text": "President Aquino signed the Generics Act, requiring generic names on drug prescriptions.",
+    "url": "https://www.officialgazette.gov.ph/1988/09/13/republic-act-no-6675/",
+    "year": 1988
+  },
+  {
+    "anchors": [
+      "rice_kg_per_day_wage",
+      "gini"
+    ],
+    "date": "1989-06-09",
+    "scope": "price",
+    "source": "NWPC",
+    "tag": "economy",
+    "text": "The Wage Rationalization Act created regional wage boards and raised minimum wages by ₱25 daily.",
+    "url": "https://nwpc.dole.gov.ph/wp-content/uploads/2023/12/RA-6727-Wage_Rationalization_Act.pdf",
+    "year": 1989
+  },
+  {
+    "anchors": [
+      "gdp_per_capita_const"
+    ],
+    "date": "1989-11",
+    "scope": "global",
+    "source": "Wikipedia",
+    "tag": "economy",
+    "text": "Twelve Asia-Pacific economies established APEC at a ministerial meeting in Canberra, Australia.",
+    "url": "https://en.wikipedia.org/wiki/Asia-Pacific_Economic_Cooperation",
+    "year": 1989
+  },
+  {
+    "anchors": [],
+    "date": "1989-11-09",
+    "scope": "global",
+    "source": "Wikipedia",
+    "tag": "politics",
+    "text": "The Berlin Wall fell on November 9, opening East Germany's borders.",
+    "url": "https://en.wikipedia.org/wiki/Fall_of_the_Berlin_Wall",
+    "year": 1989
+  },
+  {
+    "anchors": [
+      "gdp_per_capita_const"
+    ],
+    "date": "1989-12-01",
+    "scope": "ph",
+    "source": "Wikipedia",
+    "tag": "conflict",
+    "text": "Rebel soldiers launched a nine-day coup attempt against Corazon Aquino, killing 99 people.",
+    "url": "https://en.wikipedia.org/wiki/1989_Philippine_coup_attempt",
+    "year": 1989
+  },
+  {
+    "anchors": [
+      "gdp_per_capita_const"
+    ],
+    "date": "1990-07-16",
+    "scope": "ph",
+    "source": "Wikipedia",
+    "tag": "disaster",
+    "text": "A magnitude 7.7 earthquake struck Luzon, killing an estimated 1,621 people.",
+    "url": "https://en.wikipedia.org/wiki/1990_Luzon_earthquake",
+    "year": 1990
+  },
+  {
+    "anchors": [
+      "inflation",
+      "remittances"
+    ],
+    "date": "1990-08-02",
+    "scope": "global",
+    "source": "Wikipedia",
+    "tag": "conflict",
+    "text": "Iraq invaded Kuwait; global crude oil prices more than doubled by October.",
+    "url": "https://en.wikipedia.org/wiki/1990_oil_price_shock",
+    "year": 1990
+  },
+  {
+    "anchors": [],
+    "date": "1990-10-03",
+    "scope": "global",
+    "source": "Wikipedia",
+    "tag": "politics",
+    "text": "East and West Germany reunited on October 3, 1990.",
+    "url": "https://en.wikipedia.org/wiki/German_reunification",
+    "year": 1990
+  },
+  {
+    "anchors": [
+      "rice_kg_per_day_wage",
+      "inflation"
+    ],
+    "date": "1990-11-01",
+    "scope": "price",
+    "source": "NWPC",
+    "tag": "economy",
+    "text": "Wage Order NCR-01 set Metro Manila's daily non-agricultural minimum wage at ₱106.00.",
+    "url": "https://nwpc.dole.gov.ph/",
+    "year": 1990
+  },
+  {
+    "anchors": [
+      "gdp_per_capita_const"
+    ],
+    "date": "1991-06-15",
+    "scope": "ph",
+    "source": "USGS",
+    "tag": "disaster",
+    "text": "Mount Pinatubo erupted climactically in Zambales in Central Luzon.",
+    "url": "https://pubs.usgs.gov/fs/1997/fs113-97/",
+    "year": 1991
+  },
+  {
+    "anchors": [
+      "gdp_per_capita_const"
+    ],
+    "date": "1991-09-16",
+    "scope": "ph",
+    "source": "Wikipedia",
+    "tag": "politics",
+    "text": "The Philippine Senate rejected the U.S. bases treaty, 12 to 11.",
+    "url": "https://en.wikipedia.org/wiki/Philippine_Senate_vote_on_the_U.S._military_bases",
+    "year": 1991
+  },
+  {
+    "anchors": [
+      "life_expectancy"
+    ],
+    "date": "1991-11-05",
+    "scope": "ph",
+    "source": "Wikipedia",
+    "tag": "disaster",
+    "text": "Tropical Storm Thelma hit Leyte, and flash floods killed over 5,000 people in Ormoc.",
+    "url": "https://en.wikipedia.org/wiki/Tropical_Storm_Thelma",
+    "year": 1991
+  },
+  {
+    "anchors": [],
+    "date": "1991-12-26",
+    "scope": "global",
+    "source": "Wikipedia",
+    "tag": "politics",
+    "text": "The Supreme Soviet dissolved the Soviet Union into independent republics.",
+    "url": "https://en.wikipedia.org/wiki/Dissolution_of_the_Soviet_Union",
+    "year": 1991
+  },
+  {
+    "anchors": [
+      "gdp_per_capita_const"
+    ],
+    "date": "1992-01-28",
+    "scope": "global",
+    "source": "Wikipedia",
+    "tag": "economy",
+    "text": "Six ASEAN members signed the ASEAN Free Trade Area agreement in Singapore.",
+    "url": "https://en.wikipedia.org/wiki/ASEAN_Free_Trade_Area",
+    "year": 1992
+  },
+  {
+    "anchors": [
+      "gdp_per_capita_const"
+    ],
+    "date": "1992-06-30",
+    "scope": "ph",
+    "source": "Wikipedia",
+    "tag": "politics",
+    "text": "Fidel V. Ramos took office as the twelfth Philippine president.",
+    "url": "https://en.wikipedia.org/wiki/Fidel_V._Ramos",
+    "year": 1992
+  },
+  {
+    "anchors": [
+      "gdp_per_capita_const"
+    ],
+    "date": "1992-11-24",
+    "scope": "ph",
+    "source": "Wikipedia",
+    "tag": "politics",
+    "text": "The United States Navy completed its withdrawal from Subic Bay Naval Base.",
+    "url": "https://en.wikipedia.org/wiki/U.S._Naval_Base_Subic_Bay",
+    "year": 1992
+  },
+  {
+    "anchors": [
+      "gdp_per_capita_const"
+    ],
+    "date": "1993-04-05",
+    "scope": "ph",
+    "source": "Official Gazette of the Philippines",
+    "tag": "economy",
+    "text": "The Philippines enacted Republic Act No. 7648, the Electric Power Crisis Act.",
+    "url": "https://www.officialgazette.gov.ph/1993/04/05/republic-act-no-7648/",
+    "year": 1993
+  },
+  {
+    "anchors": [
+      "inflation",
+      "gdp_per_capita_const"
+    ],
+    "date": "1993-07-03",
+    "scope": "ph",
+    "source": "Wikipedia",
+    "tag": "economy",
+    "text": "Bangko Sentral ng Pilipinas began operations under Republic Act No. 7653.",
+    "url": "https://en.wikipedia.org/wiki/Bangko_Sentral_ng_Pilipinas",
+    "year": 1993
+  },
+  {
+    "anchors": [
+      "gdp_per_capita_const"
+    ],
+    "date": "1993-11-01",
+    "scope": "global",
+    "source": "Wikipedia",
+    "tag": "politics",
+    "text": "The Maastricht Treaty entered into force, establishing the European Union.",
+    "url": "https://en.wikipedia.org/wiki/Maastricht_Treaty",
+    "year": 1993
+  },
+  {
+    "anchors": [
+      "gdp_per_capita_const"
+    ],
+    "date": "1994-01-01",
+    "scope": "global",
+    "source": "Wikipedia",
+    "tag": "economy",
+    "text": "The North American Free Trade Agreement took effect across Canada, Mexico, and the U.S.",
+    "url": "https://en.wikipedia.org/wiki/North_American_Free_Trade_Agreement",
+    "year": 1994
+  },
+  {
+    "anchors": [],
+    "date": "1994-05",
+    "scope": "ph",
+    "source": "Wikipedia",
+    "tag": "everyday",
+    "text": "Manila hosted the 1994 Miss Universe pageant; Sushmita Sen of India won.",
+    "url": "https://en.wikipedia.org/wiki/Miss_Universe_1994",
+    "year": 1994
+  },
+  {
+    "anchors": [],
+    "date": "1994-11-15",
+    "scope": "ph",
+    "source": "Wikipedia",
+    "tag": "disaster",
+    "text": "A magnitude 7.1 earthquake and local tsunami struck Mindoro, killing 78 people.",
+    "url": "https://en.wikipedia.org/wiki/1994_Mindoro_earthquake",
+    "year": 1994
+  },
+  {
+    "anchors": [
+      "gdp_per_capita_const"
+    ],
+    "date": "1994-12-14",
+    "scope": "ph",
+    "source": "Wikipedia",
+    "tag": "economy",
+    "text": "The Philippine Senate ratified the GATT Uruguay Round trade agreement, 18 to 5.",
+    "url": "https://en.wikipedia.org/wiki/1994_in_the_Philippines",
+    "year": 1994
+  },
+  {
+    "anchors": [
+      "gdp_per_capita_const"
+    ],
+    "date": "1995-01-01",
+    "scope": "global",
+    "source": "Wikipedia",
+    "tag": "economy",
+    "text": "The World Trade Organization began operations, succeeding the General Agreement on Tariffs and Trade.",
+    "url": "https://en.wikipedia.org/wiki/World_Trade_Organization",
+    "year": 1995
+  },
+  {
+    "anchors": [
+      "remittances"
+    ],
+    "date": "1995-03-17",
+    "scope": "ph",
+    "source": "Wikipedia",
+    "tag": "politics",
+    "text": "Singapore executed Filipina domestic worker Flor Contemplacion by hanging.",
+    "url": "https://en.wikipedia.org/wiki/Flor_Contemplacion",
+    "year": 1995
+  },
+  {
+    "anchors": [
+      "remittances"
+    ],
+    "date": "1995-06-07",
+    "scope": "ph",
+    "source": "Official Gazette of the Philippines",
+    "tag": "politics",
+    "text": "The Philippines enacted the Migrant Workers and Overseas Filipinos Act, Republic Act No. 8042.",
+    "url": "https://www.officialgazette.gov.ph/1995/06/07/republic-act-no-8042/",
+    "year": 1995
+  },
+  {
+    "anchors": [
+      "inflation",
+      "rice_kg_per_day_wage"
+    ],
+    "date": "1995-09",
+    "scope": "price",
+    "source": "Wikipedia",
+    "tag": "economy",
+    "text": "Philippine inflation reached 11.8 percent in September during rice and sugar shortages.",
+    "url": "https://en.wikipedia.org/wiki/1995_in_the_Philippines",
+    "year": 1995
+  },
+  {
+    "anchors": [],
+    "date": "1996-03-18",
+    "scope": "ph",
+    "source": "Wikipedia",
+    "tag": "disaster",
+    "text": "A fire at the Ozone Disco in Quezon City killed more than 150 people.",
+    "url": "https://en.wikipedia.org/wiki/Ozone_Disco_fire",
+    "year": 1996
+  },
+  {
+    "anchors": [],
+    "date": "1996-03-24",
+    "scope": "ph",
+    "source": "Wikipedia",
+    "tag": "disaster",
+    "text": "Mine tailings from Marcopper spilled into Marinduque rivers and the sea.",
+    "url": "https://en.wikipedia.org/wiki/Marcopper_mining_disaster",
+    "year": 1996
+  },
+  {
+    "anchors": [
+      "gdp_per_capita_const"
+    ],
+    "date": "1996-09-02",
+    "scope": "ph",
+    "source": "Wikipedia",
+    "tag": "conflict",
+    "text": "The government and the Moro National Liberation Front signed a final peace agreement.",
+    "url": "https://en.wikipedia.org/wiki/Moro_National_Liberation_Front",
+    "year": 1996
+  },
+  {
+    "anchors": [
+      "gdp_per_capita_const"
+    ],
+    "date": "1996-11-24",
+    "scope": "ph",
+    "source": "Wikipedia",
+    "tag": "economy",
+    "text": "The Philippines hosted the fourth APEC Economic Leaders' Meeting in Subic Bay.",
+    "url": "https://en.wikipedia.org/wiki/APEC_Philippines_1996",
+    "year": 1996
+  },
+  {
+    "anchors": [],
+    "date": "1997-07-01",
+    "scope": "global",
+    "source": "Wikipedia",
+    "tag": "politics",
+    "text": "Hong Kong returned to Chinese sovereignty on July 1.",
+    "url": "https://en.wikipedia.org/wiki/Handover_of_Hong_Kong",
+    "year": 1997
+  },
+  {
+    "anchors": [
+      "gdp_per_capita_const",
+      "inflation"
+    ],
+    "date": "1997-07-02",
+    "scope": "global",
+    "source": "Britannica",
+    "tag": "economy",
+    "text": "Thailand floated the baht, opening the 1997 Asian financial crisis.",
+    "url": "https://www.britannica.com/money/Asian-financial-crisis",
+    "year": 1997
+  },
+  {
+    "anchors": [
+      "inflation",
+      "remittances"
+    ],
+    "date": "1997-07-11",
+    "scope": "price",
+    "source": "Wikipedia",
+    "tag": "economy",
+    "text": "The Philippine peso fell 11.5 percent to ₱29.45 per dollar on July 11.",
+    "url": "https://en.wikipedia.org/wiki/1997_in_the_Philippines",
+    "year": 1997
+  },
+  {
+    "anchors": [
+      "gini"
+    ],
+    "date": "1997-10-29",
+    "scope": "ph",
+    "source": "Official Gazette of the Philippines",
+    "tag": "politics",
+    "text": "The Philippines enacted the Indigenous Peoples' Rights Act, Republic Act No. 8371.",
+    "url": "https://www.officialgazette.gov.ph/1997/10/29/republic-act-no-8371/",
+    "year": 1997
+  },
+  {
+    "anchors": [
+      "inflation"
+    ],
+    "date": "1998-02-10",
+    "scope": "ph",
+    "source": "Official Gazette of the Philippines",
+    "tag": "economy",
+    "text": "The Philippines enacted Republic Act No. 8479, deregulating the downstream oil industry.",
+    "url": "https://www.officialgazette.gov.ph/1998/02/10/republic-act-no-8479/",
+    "year": 1998
+  },
+  {
+    "anchors": [
+      "gdp_per_capita_const"
+    ],
+    "date": "1998-05-21",
+    "scope": "global",
+    "source": "Wikipedia",
+    "tag": "politics",
+    "text": "Indonesian President Suharto resigned after three decades in power.",
+    "url": "https://en.wikipedia.org/wiki/Fall_of_Suharto",
+    "year": 1998
+  },
+  {
+    "anchors": [],
+    "date": "1998-06-12",
+    "scope": "ph",
+    "source": "Wikipedia",
+    "tag": "politics",
+    "text": "The Philippines celebrated the centennial of its independence on June 12.",
+    "url": "https://en.wikipedia.org/wiki/Philippine_Centennial",
+    "year": 1998
+  },
+  {
+    "anchors": [
+      "gdp_per_capita_const"
+    ],
+    "date": "1998-06-30",
+    "scope": "ph",
+    "source": "Wikipedia",
+    "tag": "politics",
+    "text": "Joseph Estrada took office as the thirteenth Philippine president in Malolos, Bulacan.",
+    "url": "https://en.wikipedia.org/wiki/Joseph_Estrada",
+    "year": 1998
+  },
+  {
+    "anchors": [
+      "inflation",
+      "gdp_per_capita_const"
+    ],
+    "date": "1999-01-01",
+    "scope": "global",
+    "source": "Wikipedia",
+    "tag": "economy",
+    "text": "Eleven European Union countries launched the euro as an accounting currency.",
+    "url": "https://en.wikipedia.org/wiki/Euro",
+    "year": 1999
+  },
+  {
+    "anchors": [],
+    "date": "1999-05-27",
+    "scope": "ph",
+    "source": "Wikipedia",
+    "tag": "politics",
+    "text": "The Philippine Senate ratified the Visiting Forces Agreement with the United States.",
+    "url": "https://en.wikipedia.org/wiki/Philippines%E2%80%93United_States_Visiting_Forces_Agreement",
+    "year": 1999
+  },
+  {
+    "anchors": [],
+    "date": "1999-08-03",
+    "scope": "ph",
+    "source": "Wikipedia",
+    "tag": "disaster",
+    "text": "A landslide in Cherry Hills subdivision, Antipolo, killed 58 people.",
+    "url": "https://en.wikipedia.org/wiki/Cherry_Hills_subdivision_landslide",
+    "year": 1999
+  },
+  {
+    "anchors": [],
+    "date": "1999-12-15",
+    "scope": "ph",
+    "source": "Wikipedia",
+    "tag": "everyday",
+    "text": "The Metro Rail Transit Line 3 opened along EDSA from North Avenue to Taft Avenue.",
+    "url": "https://en.wikipedia.org/wiki/MRT_Line_3_(Metro_Manila)",
+    "year": 1999
+  },
+  {
+    "anchors": [
+      "gdp_per_capita_const",
+      "remittances"
+    ],
+    "date": "2000-03-10",
+    "scope": "global",
+    "source": "Britannica",
+    "tag": "economy",
+    "text": "The Nasdaq Composite peaked at 5,048.62 before the dot-com bubble burst.",
+    "url": "https://www.britannica.com/money/Dot-com-bubble",
+    "year": 2000
+  },
+  {
+    "anchors": [
+      "gdp_per_capita_const"
+    ],
+    "date": "2000-07-09",
+    "scope": "ph",
+    "source": "Wikipedia",
+    "tag": "conflict",
+    "text": "Government forces captured the Moro Islamic Liberation Front's Camp Abubakar.",
+    "url": "https://en.wikipedia.org/wiki/Moro_Islamic_Liberation_Front",
+    "year": 2000
+  },
+  {
+    "anchors": [],
+    "date": "2000-07-10",
+    "scope": "ph",
+    "source": "Wikipedia",
+    "tag": "disaster",
+    "text": "A garbage slide in Payatas, Quezon City, killed over 200 people.",
+    "url": "https://en.wikipedia.org/wiki/Payatas_landslide",
+    "year": 2000
+  },
+  {
+    "anchors": [
+      "gdp_per_capita_const"
+    ],
+    "date": "2000-11-13",
+    "scope": "ph",
+    "source": "Wikipedia",
+    "tag": "politics",
+    "text": "The House of Representatives voted to impeach President Joseph Estrada.",
+    "url": "https://en.wikipedia.org/wiki/Impeachment_of_Joseph_Estrada",
+    "year": 2000
+  },
+  {
+    "anchors": [
+      "gdp_per_capita_const",
+      "remittances"
+    ],
+    "date": "2001-01-20",
+    "scope": "ph",
+    "source": "Wikipedia",
+    "tag": "politics",
+    "text": "Gloria Macapagal Arroyo took the oath as Philippine president during EDSA II.",
+    "url": "https://en.wikipedia.org/wiki/Second_EDSA_Revolution",
+    "year": 2001
+  },
+  {
+    "anchors": [
+      "gdp_per_capita_const"
+    ],
+    "date": "2001-05-01",
+    "scope": "ph",
+    "source": "Wikipedia",
+    "tag": "politics",
+    "text": "Pro-Estrada protesters stormed Malacañang and police fired on the crowd.",
+    "url": "https://en.wikipedia.org/wiki/EDSA_III",
+    "year": 2001
+  },
+  {
+    "anchors": [
+      "gdp_per_capita_const",
+      "remittances"
+    ],
+    "date": "2001-09-11",
+    "scope": "global",
+    "source": "Britannica",
+    "tag": "conflict",
+    "text": "Coordinated hijackings struck New York and Washington in the September 11 attacks.",
+    "url": "https://www.britannica.com/event/September-11-attacks",
+    "year": 2001
+  },
+  {
+    "anchors": [
+      "gdp_per_capita_const"
+    ],
+    "date": "2001-12-11",
+    "scope": "global",
+    "source": "Wikipedia",
+    "tag": "economy",
+    "text": "China formally joined the World Trade Organization as a full member.",
+    "url": "https://en.wikipedia.org/wiki/China_and_the_World_Trade_Organization",
+    "year": 2001
+  },
+  {
+    "anchors": [
+      "remittances",
+      "inflation"
+    ],
+    "date": "2002-01-01",
+    "scope": "global",
+    "source": "Wikipedia",
+    "tag": "economy",
+    "text": "Twelve European Union countries introduced euro banknotes and coins into circulation.",
+    "url": "https://en.wikipedia.org/wiki/Euro_banknotes",
+    "year": 2002
+  },
+  {
+    "anchors": [],
+    "date": "2002-01-31",
+    "scope": "ph",
+    "source": "Wikipedia",
+    "tag": "conflict",
+    "text": "Philippine and US forces launched the Balikatan 02-1 joint military exercises in Mindanao.",
+    "url": "https://en.wikipedia.org/wiki/Balikatan",
+    "year": 2002
+  },
+  {
+    "anchors": [],
+    "date": "2002-06-07",
+    "scope": "ph",
+    "source": "Wikipedia",
+    "tag": "conflict",
+    "text": "Philippine troops rescued hostage Gracia Burnham in a Mindanao clash with Abu Sayyaf.",
+    "url": "https://en.wikipedia.org/wiki/Dos_Palmas_kidnappings",
+    "year": 2002
+  },
+  {
+    "anchors": [],
+    "date": "2002-10-12",
+    "scope": "global",
+    "source": "Wikipedia",
+    "tag": "conflict",
+    "text": "Bombs in Bali killed 202 people and injured hundreds more.",
+    "url": "https://en.wikipedia.org/wiki/2002_Bali_bombings",
+    "year": 2002
+  },
+  {
+    "anchors": [
+      "inflation",
+      "remittances"
+    ],
+    "date": "2003-03-20",
+    "scope": "global",
+    "source": "Britannica",
+    "tag": "conflict",
+    "text": "A US-led military coalition began the invasion of Iraq.",
+    "url": "https://www.britannica.com/event/Iraq-War",
+    "year": 2003
+  },
+  {
+    "anchors": [
+      "gdp_per_capita_const"
+    ],
+    "date": "2003-04-05",
+    "scope": "ph",
+    "source": "Wikipedia",
+    "tag": "everyday",
+    "text": "The Light Rail Transit Line 2 opened in Metro Manila.",
+    "url": "https://en.wikipedia.org/wiki/LRT_Line_2",
+    "year": 2003
+  },
+  {
+    "anchors": [
+      "life_expectancy"
+    ],
+    "date": "2003-05-20",
+    "scope": "ph",
+    "source": "Wikipedia",
+    "tag": "health",
+    "text": "WHO removed the Philippines from its list of SARS local transmission areas.",
+    "url": "https://en.wikipedia.org/wiki/2002%E2%80%932004_SARS_outbreak",
+    "year": 2003
+  },
+  {
+    "anchors": [
+      "gdp_per_capita_const"
+    ],
+    "date": "2003-07-27",
+    "scope": "ph",
+    "source": "Wikipedia",
+    "tag": "politics",
+    "text": "Mutinous Magdalo soldiers occupied the Oakwood Premier in Makati for nearly 20 hours.",
+    "url": "https://en.wikipedia.org/wiki/Oakwood_mutiny",
+    "year": 2003
+  },
+  {
+    "anchors": [],
+    "date": "2004-02-27",
+    "scope": "ph",
+    "source": "Wikipedia",
+    "tag": "conflict",
+    "text": "An Abu Sayyaf bomb sank SuperFerry 14 in Manila Bay, killing over 100 people.",
+    "url": "https://en.wikipedia.org/wiki/2004_SuperFerry_14_bombing",
+    "year": 2004
+  },
+  {
+    "anchors": [
+      "inflation",
+      "remittances"
+    ],
+    "date": "2004-10-14",
+    "scope": "price",
+    "source": "Philstar",
+    "tag": "economy",
+    "text": "The Philippine peso fell to a record low of ₱56.45 per US dollar.",
+    "url": "https://www.philstar.com/business/2004/10/14/267885/peso-matches-record-closing-low-56.451",
+    "year": 2004
+  },
+  {
+    "anchors": [
+      "life_expectancy"
+    ],
+    "date": "2004-11-29",
+    "scope": "ph",
+    "source": "Wikipedia",
+    "tag": "disaster",
+    "text": "Tropical Depression Winnie triggered landslides in Quezon Province, killing over 1,000 people.",
+    "url": "https://en.wikipedia.org/wiki/Tropical_Depression_Winnie",
+    "year": 2004
+  },
+  {
+    "anchors": [
+      "life_expectancy"
+    ],
+    "date": "2004-12-26",
+    "scope": "global",
+    "source": "Britannica",
+    "tag": "disaster",
+    "text": "The 2004 Indian Ocean tsunami struck coastal nations after a Sumatra earthquake.",
+    "url": "https://www.britannica.com/event/Indian-Ocean-tsunami-of-2004",
+    "year": 2004
+  },
+  {
+    "anchors": [],
+    "date": "2005-02-16",
+    "scope": "global",
+    "source": "Britannica",
+    "tag": "politics",
+    "text": "The Kyoto Protocol climate treaty entered into force globally.",
+    "url": "https://www.britannica.com/event/Kyoto-Protocol",
+    "year": 2005
+  },
+  {
+    "anchors": [
+      "inflation",
+      "rice_kg_per_day_wage"
+    ],
+    "date": "2005-05",
+    "scope": "price",
+    "source": "Philstar",
+    "tag": "everyday",
+    "text": "LTFRB raised the Metro Manila minimum jeepney fare from ₱5.50 to ₱7.50.",
+    "url": "https://www.philstar.com/headlines/2005/05/10/277259/ltfrb-approves-p2-hike-jeepney-non-aircon-bus-fares",
+    "year": 2005
+  },
+  {
+    "anchors": [],
+    "date": "2005-06",
+    "scope": "ph",
+    "source": "Wikipedia",
+    "tag": "politics",
+    "text": "The Hello Garci scandal erupted over alleged rigging of the 2004 election.",
+    "url": "https://en.wikipedia.org/wiki/Hello_Garci_scandal",
+    "year": 2005
+  },
+  {
+    "anchors": [
+      "inflation",
+      "gdp_per_capita_const"
+    ],
+    "date": "2005-11-01",
+    "scope": "ph",
+    "source": "Philstar",
+    "tag": "economy",
+    "text": "The Expanded Value-Added Tax law took effect across the Philippines.",
+    "url": "https://www.philstar.com/headlines/2005/11/01/305436/evat-takes-effect-today",
+    "year": 2005
+  },
+  {
+    "anchors": [
+      "inflation"
+    ],
+    "date": "2006-02-01",
+    "scope": "price",
+    "source": "Philstar",
+    "tag": "economy",
+    "text": "The Philippine value-added tax rate rose from 10 percent to 12 percent.",
+    "url": "https://www.philstar.com/headlines/2006/02/01/320153/12-evat-time-bite-bullet",
+    "year": 2006
+  },
+  {
+    "anchors": [],
+    "date": "2006-02-04",
+    "scope": "ph",
+    "source": "Wikipedia",
+    "tag": "disaster",
+    "text": "A crowd crush at the Wowowee anniversary event killed 73 people in Pasig.",
+    "url": "https://en.wikipedia.org/wiki/PhilSports_Stadium_stampede",
+    "year": 2006
+  },
+  {
+    "anchors": [
+      "life_expectancy"
+    ],
+    "date": "2006-02-17",
+    "scope": "ph",
+    "source": "Wikipedia",
+    "tag": "disaster",
+    "text": "A catastrophic landslide buried Guinsaugon village in Saint Bernard, Southern Leyte.",
+    "url": "https://en.wikipedia.org/wiki/2006_Southern_Leyte_mudslide",
+    "year": 2006
+  },
+  {
+    "anchors": [
+      "gdp_per_capita_const"
+    ],
+    "date": "2006-09-19",
+    "scope": "global",
+    "source": "Wikipedia",
+    "tag": "politics",
+    "text": "The Royal Thai Army overthrew Prime Minister Thaksin Shinawatra in a military coup.",
+    "url": "https://en.wikipedia.org/wiki/2006_Thai_coup_d%27%C3%A9tat",
+    "year": 2006
+  },
+  {
+    "anchors": [],
+    "date": "2007-10-19",
+    "scope": "ph",
+    "source": "Wikipedia",
+    "tag": "disaster",
+    "text": "An explosion at Glorietta 2 mall in Makati killed 11 people.",
+    "url": "https://en.wikipedia.org/wiki/2007_Glorietta_explosion",
+    "year": 2007
+  },
+  {
+    "anchors": [
+      "gdp_per_capita_const"
+    ],
+    "date": "2007-11-20",
+    "scope": "global",
+    "source": "Wikipedia",
+    "tag": "politics",
+    "text": "Ten Southeast Asian leaders signed the ASEAN Charter in Singapore.",
+    "url": "https://en.wikipedia.org/wiki/ASEAN_Charter",
+    "year": 2007
+  },
+  {
+    "anchors": [],
+    "date": "2007-11-29",
+    "scope": "ph",
+    "source": "Wikipedia",
+    "tag": "politics",
+    "text": "Detained Magdalo officers walked out of court and seized The Peninsula Manila.",
+    "url": "https://en.wikipedia.org/wiki/Manila_Peninsula_siege",
+    "year": 2007
+  },
+  {
+    "anchors": [
+      "inflation",
+      "rice_kg_per_day_wage"
+    ],
+    "date": "2008-04",
+    "scope": "global",
+    "source": "Wikipedia",
+    "tag": "economy",
+    "text": "World food prices surged to record highs amid rice shortages and unrest.",
+    "url": "https://en.wikipedia.org/wiki/2007%E2%80%932008_world_food_price_crisis",
+    "year": 2008
+  },
+  {
+    "anchors": [
+      "inflation",
+      "rice_kg_per_day_wage"
+    ],
+    "date": "2008-06-21",
+    "scope": "ph",
+    "source": "Wikipedia",
+    "tag": "disaster",
+    "text": "Typhoon Frank struck the Philippines and capsized the ferry MV Princess of the Stars.",
+    "url": "https://en.wikipedia.org/wiki/Typhoon_Fengshen",
+    "year": 2008
+  },
+  {
+    "anchors": [
+      "inflation",
+      "rice_kg_per_day_wage"
+    ],
+    "date": "2008-07",
+    "scope": "price",
+    "source": "Philstar",
+    "tag": "everyday",
+    "text": "LTFRB raised the Metro Manila minimum jeepney fare to ₱8.50.",
+    "url": "https://www.philstar.com/business/2008/07/09/73740/all-puv-fares-going-up",
+    "year": 2008
+  },
+  {
+    "anchors": [
+      "gdp_per_capita_const",
+      "remittances"
+    ],
+    "date": "2008-09-15",
+    "scope": "global",
+    "source": "Britannica",
+    "tag": "economy",
+    "text": "Investment bank Lehman Brothers filed for Chapter 11 bankruptcy protection.",
+    "url": "https://www.britannica.com/topic/bankruptcy-of-Lehman-Brothers",
+    "year": 2008
+  },
+  {
+    "anchors": [
+      "life_expectancy"
+    ],
+    "date": "2009-06-11",
+    "scope": "global",
+    "source": "Britannica",
+    "tag": "health",
+    "text": "WHO declared the 2009 H1N1 influenza outbreak a global pandemic.",
+    "url": "https://www.britannica.com/event/Influenza-pandemic-H1N1-of-2009",
+    "year": 2009
+  },
+  {
+    "anchors": [],
+    "date": "2009-08-01",
+    "scope": "ph",
+    "source": "Wikipedia",
+    "tag": "politics",
+    "text": "Former president Corazon Aquino died of cardiorespiratory arrest at age 76.",
+    "url": "https://en.wikipedia.org/wiki/Death_and_funeral_of_Corazon_Aquino",
+    "year": 2009
+  },
+  {
+    "anchors": [
+      "gdp_per_capita_const",
+      "inflation"
+    ],
+    "date": "2009-09-26",
+    "scope": "ph",
+    "source": "Wikipedia",
+    "tag": "disaster",
+    "text": "Typhoon Ondoy brought record rainfall and severe flooding across Metro Manila.",
+    "url": "https://en.wikipedia.org/wiki/Typhoon_Ketsana",
+    "year": 2009
+  },
+  {
+    "anchors": [],
+    "date": "2009-11-23",
+    "scope": "ph",
+    "source": "Wikipedia",
+    "tag": "politics",
+    "text": "Gunmen killed 58 people, including journalists and aides, in the Maguindanao massacre.",
+    "url": "https://en.wikipedia.org/wiki/Maguindanao_massacre",
+    "year": 2009
+  },
+  {
+    "anchors": [
+      "gdp_per_capita_const"
+    ],
+    "date": "2010-05-02",
+    "scope": "global",
+    "source": "Wikipedia",
+    "tag": "economy",
+    "text": "Eurozone lenders and the IMF approved a 110-billion-euro bailout for Greece.",
+    "url": "https://en.wikipedia.org/wiki/Greek_government-debt_crisis",
+    "year": 2010
+  },
+  {
+    "anchors": [],
+    "date": "2010-05-10",
+    "scope": "ph",
+    "source": "Wikipedia",
+    "tag": "politics",
+    "text": "The Philippines held its first nationwide automated elections.",
+    "url": "https://en.wikipedia.org/wiki/2010_Philippine_general_election",
+    "year": 2010
+  },
+  {
+    "anchors": [],
+    "date": "2010-06-30",
+    "scope": "ph",
+    "source": "Wikipedia",
+    "tag": "politics",
+    "text": "Benigno Aquino III took office as the fifteenth Philippine president.",
+    "url": "https://en.wikipedia.org/wiki/Inauguration_of_Benigno_Aquino_III",
+    "year": 2010
+  },
+  {
+    "anchors": [],
+    "date": "2010-08-23",
+    "scope": "ph",
+    "source": "Wikipedia",
+    "tag": "conflict",
+    "text": "A dismissed policeman hijacked a tourist bus in Manila, killing eight Hong Kong tourists.",
+    "url": "https://en.wikipedia.org/wiki/Manila_hostage_crisis",
+    "year": 2010
+  },
+  {
+    "anchors": [
+      "gdp_per_capita_const"
+    ],
+    "date": "2011-03-11",
+    "scope": "global",
+    "source": "Wikipedia",
+    "tag": "disaster",
+    "text": "A magnitude 9.0 earthquake and tsunami struck northeastern Japan.",
+    "url": "https://en.wikipedia.org/wiki/2011_T%C5%8Dhoku_earthquake_and_tsunami",
+    "year": 2011
+  },
+  {
+    "anchors": [
+      "gdp_per_capita_const",
+      "inflation"
+    ],
+    "date": "2011-07-25",
+    "scope": "global",
+    "source": "Wikipedia",
+    "tag": "disaster",
+    "text": "Severe monsoon flooding began across Thailand and lasted 175 days.",
+    "url": "https://en.wikipedia.org/wiki/2011_Thailand_floods",
+    "year": 2011
+  },
+  {
+    "anchors": [],
+    "date": "2011-11-18",
+    "scope": "ph",
+    "source": "Wikipedia",
+    "tag": "politics",
+    "text": "Police arrested former President Gloria Macapagal Arroyo on electoral sabotage charges.",
+    "url": "https://en.wikipedia.org/wiki/Gloria_Macapagal_Arroyo",
+    "year": 2011
+  },
+  {
+    "anchors": [
+      "life_expectancy"
+    ],
+    "date": "2011-12-16",
+    "scope": "ph",
+    "source": "Wikipedia",
+    "tag": "disaster",
+    "text": "Tropical Storm Sendong struck Mindanao, killing over 1,200 people in flash floods.",
+    "url": "https://en.wikipedia.org/wiki/Tropical_Storm_Washi",
+    "year": 2011
+  },
+  {
+    "anchors": [
+      "gdp_per_capita_const",
+      "remittances"
+    ],
+    "date": "2012-10-08",
+    "scope": "global",
+    "source": "Wikipedia",
+    "tag": "economy",
+    "text": "Eurozone states launched the permanent European Stability Mechanism bailout fund.",
+    "url": "https://en.wikipedia.org/wiki/European_Stability_Mechanism",
+    "year": 2012
+  },
+  {
+    "anchors": [],
+    "date": "2012-10-15",
+    "scope": "ph",
+    "source": "Wikipedia",
+    "tag": "politics",
+    "text": "The government and MILF signed the Framework Agreement on the Bangsamoro.",
+    "url": "https://en.wikipedia.org/wiki/Framework_Agreement_on_the_Bangsamoro",
+    "year": 2012
+  },
+  {
+    "anchors": [
+      "life_expectancy"
+    ],
+    "date": "2012-12-04",
+    "scope": "ph",
+    "source": "Wikipedia",
+    "tag": "disaster",
+    "text": "Typhoon Pablo struck Mindanao, killing 1,901 people.",
+    "url": "https://en.wikipedia.org/wiki/Typhoon_Bopha",
+    "year": 2012
+  },
+  {
+    "anchors": [
+      "inflation",
+      "life_expectancy"
+    ],
+    "date": "2012-12-20",
+    "scope": "ph",
+    "source": "LawPhil",
+    "tag": "health",
+    "text": "The Philippines enacted the Sin Tax Reform Act on alcohol and tobacco.",
+    "url": "https://lawphil.net/statutes/repacts/ra2012/ra_10351_2012.html",
+    "year": 2012
+  },
+  {
+    "anchors": [
+      "inflation",
+      "gdp_per_capita_const"
+    ],
+    "date": "2013-05-22",
+    "scope": "global",
+    "source": "Wikipedia",
+    "tag": "economy",
+    "text": "Federal Reserve Chair Ben Bernanke signaled tapering of US bond purchases.",
+    "url": "https://en.wikipedia.org/wiki/Taper_tantrum",
+    "year": 2013
+  },
+  {
+    "anchors": [],
+    "date": "2013-08-26",
+    "scope": "ph",
+    "source": "Wikipedia",
+    "tag": "politics",
+    "text": "The pork barrel fund scam sparked protests across the Philippines.",
+    "url": "https://en.wikipedia.org/wiki/Priority_Development_Assistance_Fund_scam",
+    "year": 2013
+  },
+  {
+    "anchors": [
+      "life_expectancy"
+    ],
+    "date": "2013-10-15",
+    "scope": "ph",
+    "source": "Wikipedia",
+    "tag": "disaster",
+    "text": "A magnitude 7.2 earthquake struck Bohol, killing 222 people.",
+    "url": "https://en.wikipedia.org/wiki/2013_Bohol_earthquake",
+    "year": 2013
+  },
+  {
+    "anchors": [
+      "gdp_per_capita_const",
+      "life_expectancy"
+    ],
+    "date": "2013-11-08",
+    "scope": "ph",
+    "source": "Wikipedia",
+    "tag": "disaster",
+    "text": "Super Typhoon Yolanda struck the central Philippines, killing over 6,300 people.",
+    "url": "https://en.wikipedia.org/wiki/Typhoon_Haiyan",
+    "year": 2013
+  },
+  {
+    "anchors": [
+      "inflation",
+      "remittances"
+    ],
+    "date": null,
+    "scope": "global",
+    "source": "Wikipedia",
+    "tag": "economy",
+    "text": "Brent crude oil prices fell from $115 to around $60 per barrel.",
+    "url": "https://en.wikipedia.org/wiki/2010s_oil_glut",
+    "year": 2014
+  },
+  {
+    "anchors": [],
+    "date": "2014-03-27",
+    "scope": "ph",
+    "source": "Wikipedia",
+    "tag": "politics",
+    "text": "The government and MILF signed the Comprehensive Agreement on the Bangsamoro.",
+    "url": "https://en.wikipedia.org/wiki/Comprehensive_Agreement_on_the_Bangsamoro",
+    "year": 2014
+  },
+  {
+    "anchors": [],
+    "date": "2014-04-28",
+    "scope": "ph",
+    "source": "Wikipedia",
+    "tag": "politics",
+    "text": "The Philippines and the United States signed the Enhanced Defense Cooperation Agreement.",
+    "url": "https://en.wikipedia.org/wiki/Enhanced_Defense_Cooperation_Agreement",
+    "year": 2014
+  },
+  {
+    "anchors": [
+      "inflation",
+      "rice_kg_per_day_wage"
+    ],
+    "date": "2014-06-14",
+    "scope": "price",
+    "source": "Philstar",
+    "tag": "everyday",
+    "text": "LTFRB raised the Metro Manila minimum jeepney fare to ₱8.50.",
+    "url": "https://www.philstar.com/headlines/2014/05/31/1328905/jeepney-fares-go-up-50-june-14-ltfrb",
+    "year": 2014
+  },
+  {
+    "anchors": [],
+    "date": "2015-01-18",
+    "scope": "ph",
+    "source": "Wikipedia",
+    "tag": "everyday",
+    "text": "Pope Francis visited the Philippines; millions attended his mass in Manila.",
+    "url": "https://en.wikipedia.org/wiki/2015_visit_by_Pope_Francis_to_the_Philippines",
+    "year": 2015
+  },
+  {
+    "anchors": [],
+    "date": "2015-01-25",
+    "scope": "ph",
+    "source": "Wikipedia",
+    "tag": "conflict",
+    "text": "Police commandos clashed with Moro fighters in Mamasapano, killing 44 officers.",
+    "url": "https://en.wikipedia.org/wiki/Mamasapano_clash",
+    "year": 2015
+  },
+  {
+    "anchors": [
+      "gdp_per_capita_const"
+    ],
+    "date": "2015-11",
+    "scope": "ph",
+    "source": "Wikipedia",
+    "tag": "economy",
+    "text": "The Philippines hosted the APEC Economic Leaders' Meeting in Manila.",
+    "url": "https://en.wikipedia.org/wiki/APEC_Philippines_2015",
+    "year": 2015
+  },
+  {
+    "anchors": [
+      "gdp_per_capita_const",
+      "remittances"
+    ],
+    "date": "2015-12-31",
+    "scope": "global",
+    "source": "Wikipedia",
+    "tag": "economy",
+    "text": "Ten Southeast Asian nations established the ASEAN Economic Community.",
+    "url": "https://en.wikipedia.org/wiki/ASEAN_Economic_Community",
+    "year": 2015
+  },
+  {
+    "anchors": [
+      "gdp_per_capita_const",
+      "remittances"
+    ],
+    "date": "2016-06-23",
+    "scope": "global",
+    "source": "Wikipedia",
+    "tag": "politics",
+    "text": "United Kingdom voters backed leaving the European Union by 51.9 percent.",
+    "url": "https://en.wikipedia.org/wiki/2016_United_Kingdom_European_Union_membership_referendum",
+    "year": 2016
+  },
+  {
+    "anchors": [],
+    "date": "2016-06-30",
+    "scope": "ph",
+    "source": "Wikipedia",
+    "tag": "politics",
+    "text": "Rodrigo Duterte took office as the sixteenth Philippine president.",
+    "url": "https://en.wikipedia.org/wiki/Inauguration_of_Rodrigo_Duterte",
+    "year": 2016
+  },
+  {
+    "anchors": [],
+    "date": "2016-07-01",
+    "scope": "ph",
+    "source": "Wikipedia",
+    "tag": "conflict",
+    "text": "Duterte launched an anti-drug campaign that killed thousands in police operations.",
+    "url": "https://en.wikipedia.org/wiki/Philippine_drug_war",
+    "year": 2016
+  },
+  {
+    "anchors": [],
+    "date": "2016-07-12",
+    "scope": "ph",
+    "source": "Wikipedia",
+    "tag": "politics",
+    "text": "An arbitral tribunal ruled for the Philippines in the South China Sea dispute.",
+    "url": "https://en.wikipedia.org/wiki/South_China_Sea_Arbitration",
+    "year": 2016
+  },
+  {
+    "anchors": [
+      "gdp_per_capita_const"
+    ],
+    "date": "2017-01-23",
+    "scope": "global",
+    "source": "Wikipedia",
+    "tag": "economy",
+    "text": "The United States formally withdrew from the Trans-Pacific Partnership trade agreement.",
+    "url": "https://en.wikipedia.org/wiki/Trans-Pacific_Partnership",
+    "year": 2017
+  },
+  {
+    "anchors": [],
+    "date": "2017-04-29",
+    "scope": "ph",
+    "source": "Wikipedia",
+    "tag": "politics",
+    "text": "The Philippines chaired ASEAN's 50th anniversary summit in Manila.",
+    "url": "https://en.wikipedia.org/wiki/30th_ASEAN_Summit",
+    "year": 2017
+  },
+  {
+    "anchors": [],
+    "date": "2017-05-23",
+    "scope": "ph",
+    "source": "Wikipedia",
+    "tag": "conflict",
+    "text": "Pro-ISIS militants seized parts of Marawi, beginning a five-month urban battle.",
+    "url": "https://en.wikipedia.org/wiki/Siege_of_Marawi",
+    "year": 2017
+  },
+  {
+    "anchors": [
+      "inflation",
+      "gini"
+    ],
+    "date": "2017-12-19",
+    "scope": "ph",
+    "source": "LawPhil",
+    "tag": "economy",
+    "text": "The Philippines enacted the TRAIN Act, lowering income taxes and raising fuel excise taxes.",
+    "url": "https://lawphil.net/statutes/repacts/ra2017/ra_10963_2017.html",
+    "year": 2017
+  },
+  {
+    "anchors": [
+      "gdp_per_capita_const"
+    ],
+    "date": "2018-04-26",
+    "scope": "ph",
+    "source": "Wikipedia",
+    "tag": "economy",
+    "text": "The government closed Boracay to tourists for six months.",
+    "url": "https://en.wikipedia.org/wiki/Boracay",
+    "year": 2018
+  },
+  {
+    "anchors": [
+      "gdp_per_capita_const",
+      "inflation"
+    ],
+    "date": "2018-07-06",
+    "scope": "global",
+    "source": "Wikipedia",
+    "tag": "economy",
+    "text": "The United States and China imposed tariffs on 34 billion dollars of goods.",
+    "url": "https://en.wikipedia.org/wiki/China%E2%80%93United_States_trade_war",
+    "year": 2018
+  },
+  {
+    "anchors": [
+      "inflation",
+      "rice_kg_per_day_wage"
+    ],
+    "date": "2018-09",
+    "scope": "ph",
+    "source": "Philstar",
+    "tag": "economy",
+    "text": "Philippine inflation reached a nine-year high of 6.7 percent.",
+    "url": "https://www.philstar.com/business/2018/10/06/1857753/inflation-rises-67-september-2018",
+    "year": 2018
+  },
+  {
+    "anchors": [
+      "inflation",
+      "rice_kg_per_day_wage"
+    ],
+    "date": "2018-11-02",
+    "scope": "price",
+    "source": "Philstar",
+    "tag": "everyday",
+    "text": "LTFRB raised the Metro Manila minimum jeepney fare to ₱10.00.",
+    "url": "https://www.philstar.com/headlines/2018/10/18/1861035/ltfrb-approves-p10-jeepney-fare-november-2018",
+    "year": 2018
+  },
+  {
+    "anchors": [],
+    "date": "2019-01-21",
+    "scope": "ph",
+    "source": "Wikipedia",
+    "tag": "politics",
+    "text": "Voters ratified the Bangsamoro Organic Law in a plebiscite.",
+    "url": "https://en.wikipedia.org/wiki/Bangsamoro_Organic_Law",
+    "year": 2019
+  },
+  {
+    "anchors": [
+      "infant_mortality",
+      "life_expectancy"
+    ],
+    "date": "2019-02-06",
+    "scope": "ph",
+    "source": "Wikipedia",
+    "tag": "health",
+    "text": "The Department of Health declared measles outbreaks in Metro Manila and nearby regions.",
+    "url": "https://en.wikipedia.org/wiki/2019_measles_outbreak_in_the_Philippines",
+    "year": 2019
+  },
+  {
+    "anchors": [
+      "rice_kg_per_day_wage",
+      "inflation"
+    ],
+    "date": "2019-02-14",
+    "scope": "ph",
+    "source": "LawPhil",
+    "tag": "economy",
+    "text": "The Philippines enacted the Rice Tariffication Law, replacing rice import quotas with tariffs.",
+    "url": "https://lawphil.net/statutes/repacts/ra2019/ra_11203_2019.html",
+    "year": 2019
+  },
+  {
+    "anchors": [
+      "gdp_per_capita_const",
+      "life_expectancy"
+    ],
+    "date": "2019-12-31",
+    "scope": "global",
+    "source": "Wikipedia",
+    "tag": "health",
+    "text": "Health authorities identified a cluster of pneumonia cases in Wuhan, China.",
+    "url": "https://en.wikipedia.org/wiki/COVID-19_pandemic",
+    "year": 2019
+  },
+  {
+    "anchors": [],
+    "date": "2020-01-12",
+    "scope": "ph",
+    "source": "Wikipedia",
+    "tag": "disaster",
+    "text": "Taal Volcano erupted in Batangas after 43 years, reaching Alert Level 4.",
+    "url": "https://en.wikipedia.org/wiki/2020_Taal_Volcano_eruption",
+    "year": 2020
+  },
+  {
+    "anchors": [
+      "life_expectancy",
+      "gdp_per_capita_const"
+    ],
+    "date": "2020-03-11",
+    "scope": "global",
+    "source": "WHO",
+    "tag": "health",
+    "text": "The World Health Organization declared the COVID-19 outbreak a global pandemic.",
+    "url": "https://www.who.int/news/item/27-04-2020-who-timeline---covid-19",
+    "year": 2020
+  },
+  {
+    "anchors": [
+      "gdp_per_capita_const",
+      "remittances"
+    ],
+    "date": "2020-03-17",
+    "scope": "ph",
+    "source": "Wikipedia",
+    "tag": "everyday",
+    "text": "The Philippines placed Luzon under Enhanced Community Quarantine, suspending public transit and schools.",
+    "url": "https://en.wikipedia.org/wiki/Enhanced_community_quarantine_in_Luzon",
+    "year": 2020
+  },
+  {
+    "anchors": [],
+    "date": "2020-05-05",
+    "scope": "ph",
+    "source": "Wikipedia",
+    "tag": "politics",
+    "text": "The NTC ordered ABS-CBN to stop broadcasting after its franchise expired.",
+    "url": "https://en.wikipedia.org/wiki/ABS-CBN_franchise_renewal_controversy",
+    "year": 2020
+  },
+  {
+    "anchors": [
+      "gdp_per_capita_const"
+    ],
+    "date": "2021-02-01",
+    "scope": "global",
+    "source": "Wikipedia",
+    "tag": "politics",
+    "text": "Myanmar's military seized power and detained elected leader Aung San Suu Kyi.",
+    "url": "https://en.wikipedia.org/wiki/2021_Myanmar_coup_d%27%C3%A9tat",
+    "year": 2021
+  },
+  {
+    "anchors": [
+      "inflation"
+    ],
+    "date": "2021-02-01",
+    "scope": "price",
+    "source": "Official Gazette",
+    "tag": "everyday",
+    "text": "President Duterte imposed a 60-day price ceiling on pork and chicken in Metro Manila.",
+    "url": "https://www.officialgazette.gov.ph/2021/02/01/executive-order-no-124-s-2021/",
+    "year": 2021
+  },
+  {
+    "anchors": [
+      "life_expectancy"
+    ],
+    "date": "2021-03-01",
+    "scope": "ph",
+    "source": "Philstar",
+    "tag": "health",
+    "text": "The Philippines began its COVID-19 vaccination campaign with Sinovac doses.",
+    "url": "https://www.philstar.com/headlines/2021/03/01/2081273/philippines-starts-covid-19-vaccination-campaign",
+    "year": 2021
+  },
+  {
+    "anchors": [
+      "gdp_per_capita_const"
+    ],
+    "date": "2021-12-16",
+    "scope": "ph",
+    "source": "Wikipedia",
+    "tag": "disaster",
+    "text": "Super Typhoon Odette made landfall on Siargao Island in Surigao del Norte.",
+    "url": "https://en.wikipedia.org/wiki/Typhoon_Rai",
+    "year": 2021
+  },
+  {
+    "anchors": [
+      "inflation",
+      "gdp_per_capita_const"
+    ],
+    "date": "2022-02-24",
+    "scope": "global",
+    "source": "Wikipedia",
+    "tag": "conflict",
+    "text": "Russia launched a full-scale military invasion of Ukraine.",
+    "url": "https://en.wikipedia.org/wiki/2022_Russian_invasion_of_Ukraine",
+    "year": 2022
+  },
+  {
+    "anchors": [],
+    "date": "2022-06-30",
+    "scope": "ph",
+    "source": "Wikipedia",
+    "tag": "politics",
+    "text": "Ferdinand Marcos Jr. took office as the 17th Philippine president.",
+    "url": "https://en.wikipedia.org/wiki/Inauguration_of_Bongbong_Marcos",
+    "year": 2022
+  },
+  {
+    "anchors": [],
+    "date": "2022-07-27",
+    "scope": "ph",
+    "source": "Wikipedia",
+    "tag": "disaster",
+    "text": "A magnitude 7.0 earthquake struck Abra, killing 11 people.",
+    "url": "https://en.wikipedia.org/wiki/2022_Luzon_earthquake",
+    "year": 2022
+  },
+  {
+    "anchors": [
+      "inflation"
+    ],
+    "date": "2022-09-16",
+    "scope": "price",
+    "source": "Wikipedia",
+    "tag": "everyday",
+    "text": "The LTFRB approved a fare increase, raising the traditional jeepney minimum to ₱11.",
+    "url": "https://en.wikipedia.org/wiki/Jeepney",
+    "year": 2022
+  },
+  {
+    "anchors": [
+      "gdp_per_capita_const"
+    ],
+    "date": "2023-07-18",
+    "scope": "ph",
+    "source": "Official Gazette",
+    "tag": "economy",
+    "text": "Marcos signed the law creating the Philippines' first sovereign wealth fund.",
+    "url": "https://www.officialgazette.gov.ph/2023/07/18/republic-act-no-11954/",
+    "year": 2023
+  },
+  {
+    "anchors": [
+      "inflation",
+      "rice_kg_per_day_wage"
+    ],
+    "date": "2023-07-20",
+    "scope": "global",
+    "source": "AP",
+    "tag": "economy",
+    "text": "India banned exports of non-basmati white rice.",
+    "url": "https://apnews.com/article/india-rice-exports-ban-panic-buying-US-diaspora-c3be835332f14818780a3f147daab2ea",
+    "year": 2023
+  },
+  {
+    "anchors": [
+      "inflation",
+      "rice_kg_per_day_wage"
+    ],
+    "date": "2023-09-05",
+    "scope": "price",
+    "source": "Philstar",
+    "tag": "economy",
+    "text": "President Marcos imposed nationwide rice price caps of ₱41 and ₱45 per kilogram.",
+    "url": "https://www.philstar.com/headlines/2023/09/01/2292723/marcos-sets-nationwide-p41-p45-price-cap-on-rice",
+    "year": 2023
+  },
+  {
+    "anchors": [
+      "inflation"
+    ],
+    "date": "2023-10-26",
+    "scope": "ph",
+    "source": "Philstar",
+    "tag": "economy",
+    "text": "Bangko Sentral ng Pilipinas raised its benchmark policy rate to 6.50 percent.",
+    "url": "https://www.philstar.com/business/2023/10/26/2306764/bsp-raises-policy-rate-25-basis-points",
+    "year": 2023
+  },
+  {
+    "anchors": [],
+    "date": "2024-07-22",
+    "scope": "ph",
+    "source": "Philstar",
+    "tag": "politics",
+    "text": "President Marcos ordered a total ban on Philippine Offshore Gaming Operators.",
+    "url": "https://www.philstar.com/headlines/2024/07/22/2372336/effective-today-marcos-declares-pogo-ban-sona",
+    "year": 2024
+  },
+  {
+    "anchors": [],
+    "date": "2024-08-04",
+    "scope": "ph",
+    "source": "Wikipedia",
+    "tag": "everyday",
+    "text": "Carlos Yulo won two gymnastics gold medals at the Paris Olympics.",
+    "url": "https://en.wikipedia.org/wiki/Carlos_Yulo",
+    "year": 2024
+  },
+  {
+    "anchors": [
+      "inflation",
+      "gdp_per_capita_const"
+    ],
+    "date": "2024-09-18",
+    "scope": "global",
+    "source": "AP",
+    "tag": "economy",
+    "text": "The US Federal Reserve cut its benchmark interest rate by 50 basis points.",
+    "url": "https://apnews.com/article/federal-reserve-interest-rates-inflation-economy-cut-f5de251cfecb4e04b748daf72c15a847",
+    "year": 2024
+  },
+  {
+    "anchors": [
+      "gdp_per_capita_const"
+    ],
+    "date": "2024-10-24",
+    "scope": "ph",
+    "source": "Wikipedia",
+    "tag": "disaster",
+    "text": "Severe Tropical Storm Kristine made landfall in Divilacan, Isabela.",
+    "url": "https://en.wikipedia.org/wiki/Tropical_Storm_Trami_(2024)",
+    "year": 2024
+  },
+  {
+    "anchors": [],
+    "date": "2025-03-11",
+    "scope": "ph",
+    "source": "AP",
+    "tag": "politics",
+    "text": "Police arrested former president Rodrigo Duterte on an International Criminal Court warrant.",
+    "url": "https://apnews.com/article/philippines-duterte-icc-arrest-drugs-crimes-against-humanity-0d0bd5083205a2d6e43dd84e9c48ce82",
+    "year": 2025
+  },
+  {
+    "anchors": [
+      "gdp_per_capita_const",
+      "inflation"
+    ],
+    "date": "2025-04-02",
+    "scope": "global",
+    "source": "Federal Register (EO 14257)",
+    "tag": "economy",
+    "text": "The United States announced a 10 percent baseline tariff and higher reciprocal duties.",
+    "url": "https://www.federalregister.gov/presidential-documents/executive-orders",
+    "year": 2025
+  },
+  {
+    "anchors": [
+      "rice_kg_per_day_wage",
+      "gini"
+    ],
+    "date": "2025-07-18",
+    "scope": "price",
+    "source": "Inquirer",
+    "tag": "economy",
+    "text": "Metro Manila's daily non-agriculture minimum wage rose by ₱50 to ₱695.",
+    "url": "https://newsinfo.inquirer.net/2079032/p50-daily-wage-hike-in-metro-manila-takes-effect-july-18-dole",
+    "year": 2025
+  },
+  {
+    "anchors": [
+      "inflation"
+    ],
+    "date": "2025-12",
+    "scope": "ph",
+    "source": "GMA News",
+    "tag": "economy",
+    "text": "Philippine inflation averaged 1.7 percent in 2025, the slowest since 2016.",
+    "url": "https://www.gmanetwork.com/news/money/economy/971786/philippines-closes-2025-with-1-7-inflation-rate/story/",
+    "year": 2025
+  }
+]

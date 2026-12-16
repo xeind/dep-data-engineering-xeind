@@ -32,7 +32,7 @@ NOTEBOOKS_DIR = ROOT / "notebooks"
 # pipeline name -> scripts in run order. Ingest steps are the only ones that
 # touch the network, so --offline drops exactly those.
 PIPELINES = {
-    "main": ["ingest.py", "transform.py", "validate.py", "query.py"],
+    "main": ["ingest.py", "transform.py", "validate.py", "validate_events.py", "query.py"],
     "peers": ["ingest_peers.py", "transform_peers.py", "validate_peers.py"],
     "wage-rice": ["ingest_wage_rice.py", "transform_wage_rice.py", "validate_wage_rice.py"],
     "dashboard": ["export_dashboard_data.py"],

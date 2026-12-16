@@ -72,6 +72,9 @@ def main():
     sources = json.loads((REFERENCE / "primary_sources.json").read_text())
     write("primary_sources.json", sources)
 
+    year_events = json.loads((REFERENCE / "year_events.json").read_text())
+    write("year_events.json", year_events)
+
     # The processed CSVs themselves, served for download from the data page,
     # so a download is byte-for-byte what the pipeline produced.
     PUBLIC.mkdir(parents=True, exist_ok=True)
