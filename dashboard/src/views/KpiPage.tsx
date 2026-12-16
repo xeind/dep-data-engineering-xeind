@@ -4,7 +4,9 @@ import kpisJson from "../data/kpis.json";
 import annotationsJson from "../data/annotations.json";
 import type { Annotation, Kpi } from "../data/types";
 import KpiChart from "../components/KpiChart";
+import YearContextStrip from "../components/YearContextStrip";
 import { formatValue, VERDICT_LABEL } from "../lib/format";
+import { useYearKeys } from "../lib/useYearKeys";
 
 const KPIS = kpisJson as Kpi[];
 const ANNOTATIONS = annotationsJson as Annotation[];
@@ -34,6 +36,15 @@ export default function KpiPage() {
 function KpiView({ kpi }: { kpi: Kpi }) {
   const series = kpi.series;
   const [selected, setSelected] = useState(series[series.length - 1]);
+
+  useYearKeys({
+    onStep: (delta) =>
+      setSelected((cur) => {
+        const idx = series.findIndex((p) => p.year === cur.year);
+        const next = Math.min(series.length - 1, Math.max(0, idx + delta));
+        return series[next];
+      }),
+  });
 
   // Keep the selected row visible inside the scroll box. Only the box scrolls:
   // scrollIntoView could also move the page, which on load would jump down.
@@ -73,16 +84,35 @@ function KpiView({ kpi }: { kpi: Kpi }) {
       )}
 
       <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_16rem]">
-        <KpiChart
-          series={series}
-          since={kpi.since}
-          recentStart={kpi.recent.start}
-          annotations={ANNOTATIONS.filter((a) => a.chart === `kpi:${kpi.id}`)}
-          selected={selected}
-          onSelect={setSelected}
-          format={format}
-          label={kpi.kpi}
-        />
+        <div>
+          <KpiChart
+            series={series}
+            since={kpi.since}
+            recentStart={kpi.recent.start}
+            annotations={ANNOTATIONS.filter((a) => a.chart === `kpi:${kpi.id}`)}
+            selected={selected}
+            onSelect={setSelected}
+            format={format}
+            label={kpi.kpi}
+          />
+          <label className="mt-4 block">
+            <span className="sr-only">Year</span>
+            <input
+              type="range"
+              min={0}
+              max={series.length - 1}
+              value={Math.max(0, i)}
+              onChange={(e) => setSelected(series[Number(e.target.value)])}
+              className="w-full accent-[var(--accent)]"
+            />
+            <span className="text-ink-muted flex justify-between text-xs tabular-nums">
+              <span>{series[0].year}</span>
+              <span>h / l or ← / → step</span>
+              <span>{series[series.length - 1].year}</span>
+            </span>
+          </label>
+          <YearContextStrip year={selected.year} anchor={kpi.column} limit={2} className="mt-4" />
+        </div>
 
         <dl className="self-start text-sm tabular-nums" style={{ borderTop: "var(--rule-double)", borderBottom: "var(--rule-double)" }}>
           <div className="flex justify-between py-2" style={{ borderBottom: "var(--rule-dotted)" }}>

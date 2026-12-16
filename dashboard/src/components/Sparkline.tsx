@@ -8,6 +8,9 @@ type Props = {
   format: (value: number) => string;
   /** Readings before this year are drawn faded: a different, non-comparable basis. */
   since?: number | null;
+  /** Optional shared year from a parent scrubber (draws a synced vertical rule). */
+  activeYear?: number | null;
+  onHoverYear?: (year: number | null) => void;
   label: string;
 };
 
@@ -18,7 +21,7 @@ const PAD = 4;
 // Every sparkline shares the 1960–2025 axis, so years line up row to row.
 const x = (year: number) => PAD + ((year - FIRST_YEAR) / (LAST_YEAR - FIRST_YEAR)) * (W - 2 * PAD);
 
-export default function Sparkline({ series, format, since, label }: Props) {
+export default function Sparkline({ series, format, since, activeYear, onHoverYear, label }: Props) {
   const [hover, setHover] = useState<Point | null>(null);
   const values = series.map((p) => p.value);
   const lo = Math.min(...values);
@@ -30,6 +33,8 @@ export default function Sparkline({ series, format, since, label }: Props) {
   const main = since ? series.filter((p) => p.year >= since) : series;
   const first = main[0];
   const last = main[main.length - 1];
+  const syncedPoint = activeYear != null ? series.find((p) => p.year === activeYear) ?? null : null;
+  const active = hover ?? syncedPoint;
 
   function onMove(event: React.PointerEvent<SVGSVGElement>) {
     const box = event.currentTarget.getBoundingClientRect();
@@ -37,6 +42,7 @@ export default function Sparkline({ series, format, since, label }: Props) {
     let nearest = series[0];
     for (const p of series) if (Math.abs(p.year - year) < Math.abs(nearest.year - year)) nearest = p;
     setHover(nearest);
+    onHoverYear?.(nearest.year);
   }
 
   return (
@@ -49,7 +55,10 @@ export default function Sparkline({ series, format, since, label }: Props) {
         aria-label={label}
         className="block cursor-crosshair overflow-visible"
         onPointerMove={onMove}
-        onPointerLeave={() => setHover(null)}
+        onPointerLeave={() => {
+          setHover(null);
+          onHoverYear?.(null);
+        }}
       >
         {before.length > 1 && (
           <path d={path(before)} fill="none" stroke="var(--ink-muted)" strokeWidth={1.5} strokeDasharray="2 2" />
@@ -57,10 +66,13 @@ export default function Sparkline({ series, format, since, label }: Props) {
         <path d={path(main)} fill="none" stroke="var(--ink)" strokeWidth={1.5} strokeLinejoin="round" />
         <circle cx={x(first.year)} cy={y(first.value)} r={2.5} fill="var(--ink)" />
         <circle cx={x(last.year)} cy={y(last.value)} r={2.5} fill="var(--accent)" />
-        {hover && (
+        {activeYear != null && !active && (
+          <line x1={x(activeYear)} x2={x(activeYear)} y1={0} y2={H} stroke="var(--rule)" strokeDasharray="2 2" />
+        )}
+        {active && (
           <>
-            <line x1={x(hover.year)} x2={x(hover.year)} y1={0} y2={H} stroke="var(--rule)" />
-            <circle cx={x(hover.year)} cy={y(hover.value)} r={3} fill="var(--paper-raised)" stroke="var(--ink)" strokeWidth={1.5} />
+            <line x1={x(active.year)} x2={x(active.year)} y1={0} y2={H} stroke="var(--accent)" strokeOpacity={0.6} />
+            <circle cx={x(active.year)} cy={y(active.value)} r={3} fill="var(--paper-raised)" stroke="var(--accent)" strokeWidth={1.5} />
           </>
         )}
       </svg>

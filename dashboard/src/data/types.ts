@@ -42,3 +42,14 @@ export type Kpi = {
   verdict: Verdict;
   series: { year: number; value: number }[];
 };
+
+export type YearEvent = {
+  year: number;
+  date: string | null;
+  scope: "ph" | "global" | "price";
+  tag: "economy" | "politics" | "disaster" | "conflict" | "health" | "everyday";
+  text: string;
+  source: string;
+  url: string;
+  anchors: string[];
+};

@@ -1,8 +1,12 @@
+import { useState } from "react";
 import { Link } from "react-router";
 import kpisJson from "../data/kpis.json";
 import type { Kpi } from "../data/types";
 import Sparkline from "../components/Sparkline";
+import YearContextStrip from "../components/YearContextStrip";
 import { formatChange, formatValue, VERDICT_LABEL } from "../lib/format";
+import { useYearKeys } from "../lib/useYearKeys";
+import { FIRST_YEAR, LAST_YEAR } from "../pages";
 
 const KPIS = kpisJson as Kpi[];
 
@@ -42,6 +46,15 @@ function Pending() {
 }
 
 export default function Home() {
+  const [selectedYear, setSelectedYear] = useState(LAST_YEAR);
+  const [hoveredYear, setHoveredYear] = useState<number | null>(null);
+  const activeYear = hoveredYear ?? selectedYear;
+
+  useYearKeys({
+    onStep: (delta) =>
+      setSelectedYear((y) => Math.min(LAST_YEAR, Math.max(FIRST_YEAR, y + delta))),
+  });
+
   return (
     <article>
       <h1 className="font-serif max-w-3xl text-[length:var(--text-2xl)] leading-tight text-balance">
@@ -52,7 +65,23 @@ export default function Home() {
         the Philippines went from second-richest of four neighbours to poorest of five.
       </p>
 
-      <h2 className="text-ink-secondary mt-12 text-xs tracking-widest uppercase">Five measures</h2>
+      <div className="mt-12 flex flex-wrap items-end justify-between gap-4">
+        <h2 className="text-ink-secondary text-xs tracking-widest uppercase">Five measures</h2>
+        <label className="flex w-full max-w-sm flex-col gap-1">
+          <span className="text-ink-secondary flex justify-between text-xs tabular-nums">
+            <span>Scrub year: <strong className="text-ink font-semibold">{activeYear}</strong></span>
+            <span className="text-ink-muted">h / l or ← / →</span>
+          </span>
+          <input
+            type="range"
+            min={FIRST_YEAR}
+            max={LAST_YEAR}
+            value={activeYear}
+            onChange={(e) => setSelectedYear(Number(e.target.value))}
+            className="w-full accent-[var(--accent)]"
+          />
+        </label>
+      </div>
 
       {/* Desktop and tablet: the ledger table. */}
       <table className="mt-3 hidden w-full border-collapse text-sm tabular-nums sm:table" style={{ borderTop: "var(--rule-double)", borderBottom: "var(--rule-double)" }}>
@@ -69,13 +98,19 @@ export default function Home() {
         <tbody>
           {KPIS.map((kpi) => {
             const pending = FRAMING_PENDING.has(kpi.id);
+            const atYear = kpi.series.find((p) => p.year === activeYear);
             return (
               <tr key={kpi.id} className="hover:bg-paper-raised align-middle" style={{ borderBottom: "var(--rule-hair)" }}>
                 <th scope="row" className="py-3 pr-4 text-left font-normal">
                   <Link to={`/kpi/${kpi.id}`} className="text-ink hover:text-accent underline-offset-4 hover:underline">
                     {kpi.kpi}
                   </Link>
-                  <span className="text-ink-muted block text-xs">{kpi.unit}</span>
+                  <span className="text-ink-muted block text-xs">
+                    {kpi.unit}
+                    {!pending && activeYear !== LAST_YEAR && (
+                      <> · <span className="text-accent">{activeYear}: {atYear ? formatValue(kpi, atYear.value) : "no reading"}</span></>
+                    )}
+                  </span>
                 </th>
                 {pending ? (
                   <td colSpan={5} className="py-3"><Pending /></td>
@@ -85,8 +120,14 @@ export default function Home() {
                     <td className="py-3 pr-4 text-right whitespace-nowrap"><Reading kpi={kpi} which="end" /></td>
                     <td className="text-ink py-3 pr-4 text-right whitespace-nowrap">{formatChange(kpi)}</td>
                     <td className="py-3 pr-4">
-                      <Sparkline series={kpi.series} since={kpi.since} format={(v) => formatValue(kpi, v)}
-                        label={`${kpi.kpi}, ${kpi.series[0].year} to ${kpi.series[kpi.series.length - 1].year}`} />
+                      <Sparkline
+                        series={kpi.series}
+                        since={kpi.since}
+                        activeYear={activeYear}
+                        onHoverYear={setHoveredYear}
+                        format={(v) => formatValue(kpi, v)}
+                        label={`${kpi.kpi}, ${kpi.series[0].year} to ${kpi.series[kpi.series.length - 1].year}`}
+                      />
                     </td>
                     <td className="py-3"><VerdictCell kpi={kpi} /></td>
                   </>
@@ -101,10 +142,16 @@ export default function Home() {
       <ol className="mt-3 sm:hidden" style={{ borderTop: "var(--rule-double)", borderBottom: "var(--rule-double)" }}>
         {KPIS.map((kpi) => {
           const pending = FRAMING_PENDING.has(kpi.id);
+          const atYear = kpi.series.find((p) => p.year === activeYear);
           return (
             <li key={kpi.id} className="py-4 text-sm tabular-nums" style={{ borderBottom: "var(--rule-hair)" }}>
               <Link to={`/kpi/${kpi.id}`} className="text-ink font-medium">{kpi.kpi}</Link>
-              <span className="text-ink-muted block text-xs">{kpi.unit}</span>
+              <span className="text-ink-muted block text-xs">
+                {kpi.unit}
+                {!pending && activeYear !== LAST_YEAR && (
+                  <> · <span className="text-accent">{activeYear}: {atYear ? formatValue(kpi, atYear.value) : "no reading"}</span></>
+                )}
+              </span>
               {pending ? (
                 <div className="mt-2"><Pending /></div>
               ) : (
@@ -113,7 +160,16 @@ export default function Home() {
                     <span><Reading kpi={kpi} which="start" /> → <Reading kpi={kpi} which="end" /></span>
                     <span className="text-ink">{formatChange(kpi)}</span>
                   </div>
-                  <div className="mt-2"><Sparkline series={kpi.series} since={kpi.since} format={(v) => formatValue(kpi, v)} label={kpi.kpi} /></div>
+                  <div className="mt-2">
+                    <Sparkline
+                      series={kpi.series}
+                      since={kpi.since}
+                      activeYear={activeYear}
+                      onHoverYear={setHoveredYear}
+                      format={(v) => formatValue(kpi, v)}
+                      label={kpi.kpi}
+                    />
+                  </div>
                   <div className="mt-2"><VerdictCell kpi={kpi} /></div>
                 </>
               )}
@@ -121,6 +177,8 @@ export default function Home() {
           );
         })}
       </ol>
+
+      <YearContextStrip year={activeYear} limit={2} className="mt-5 max-w-3xl" />
 
       <p className="text-ink-secondary mt-6 max-w-3xl text-sm">
         What this cannot say: every number except the rice ratio is a national average, so none

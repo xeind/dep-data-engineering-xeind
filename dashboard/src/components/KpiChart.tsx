@@ -188,10 +188,12 @@ export default function KpiChart({
 
   function onKey(event: React.KeyboardEvent<HTMLDivElement>) {
     const i = series.findIndex((p) => p.year === selected.year);
-    if (event.key === "ArrowLeft" && i > 0) onSelect(series[i - 1]);
-    else if (event.key === "ArrowRight" && i < series.length - 1)
-      onSelect(series[i + 1]);
-    else return;
+    const step = event.shiftKey ? 5 : 1;
+    if (event.key === "ArrowLeft" || event.key === "h" || event.key === "H") {
+      onSelect(series[Math.max(0, i - step)]);
+    } else if (event.key === "ArrowRight" || event.key === "l" || event.key === "L") {
+      onSelect(series[Math.min(series.length - 1, i + step)]);
+    } else return;
     event.preventDefault();
   }
 

@@ -1,7 +1,9 @@
-import { useEffect, useRef } from "react";
+import { useRef } from "react";
 import { Link, useNavigate, useParams } from "react-router";
 import { FIRST_YEAR, LAST_YEAR } from "../pages";
 import { formatByUnit, formatChangeByUnit, gapReason, INDICATORS, latest, valueIn } from "../lib/indicators";
+import { useYearKeys } from "../lib/useYearKeys";
+import YearContextStrip from "../components/YearContextStrip";
 import kpisJson from "../data/kpis.json";
 import type { Kpi } from "../data/types";
 
@@ -26,25 +28,20 @@ export default function YearPage() {
   const navigate = useNavigate();
   const valid = Number.isInteger(year) && year >= FIRST_YEAR && year <= LAST_YEAR;
 
-  // ← and → step through the years, unless the reader is typing or sliding.
+  // h/l and ←/→ step through the years, unless the reader is typing or sliding.
   // The ref, not the rendered year, is the source: a second press (or a held
   // key) can arrive before React re-renders, and must still move on a year.
   const current = useRef(year);
   current.current = year;
-  useEffect(() => {
-    if (!valid) return;
-    function onKey(event: KeyboardEvent) {
-      const target = event.target as HTMLElement;
-      if (target.closest("input, select, textarea, [role=slider]") || event.metaKey || event.ctrlKey) return;
-      const step = event.key === "ArrowLeft" ? -1 : event.key === "ArrowRight" ? 1 : 0;
-      const next = current.current + step;
-      if (!step || next < FIRST_YEAR || next > LAST_YEAR) return;
+  useYearKeys({
+    enabled: valid,
+    onStep: (delta) => {
+      const next = Math.min(LAST_YEAR, Math.max(FIRST_YEAR, current.current + delta));
+      if (next === current.current) return;
       current.current = next;
       navigate(`/year/${next}`, { replace: true });
-    }
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [valid, navigate]);
+    },
+  });
 
   if (!valid) {
     return (
@@ -93,8 +90,10 @@ export default function YearPage() {
           onChange={(e) => navigate(`/year/${e.target.value}`, { replace: true })}
           className="w-full accent-[var(--accent)]"
         />
-        <span className="text-ink-muted flex justify-between text-xs tabular-nums"><span>{FIRST_YEAR}</span><span>← → keys step a year</span><span>{LAST_YEAR}</span></span>
+        <span className="text-ink-muted flex justify-between text-xs tabular-nums"><span>{FIRST_YEAR}</span><span>h / l or ← / → step a year</span><span>{LAST_YEAR}</span></span>
       </label>
+
+      <YearContextStrip year={year} limit={4} className="mt-6 max-w-3xl" />
 
       <p className="font-serif text-ink-secondary mt-6 max-w-3xl text-[length:var(--text-lg)]">
         {measured} of {INDICATORS.length} measures have a reading for {year}. Each sits beside its latest reading.

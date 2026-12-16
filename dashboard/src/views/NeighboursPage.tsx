@@ -2,9 +2,11 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { motion, MotionConfig } from "motion/react";
 import PeerChart from "../components/PeerChart";
 import ChartKey from "../components/ChartKey";
+import YearContextStrip from "../components/YearContextStrip";
 import annotationsJson from "../data/annotations.json";
 import type { Annotation } from "../data/types";
 import { MEASURES, ranking, yearSpan, type MeasureKey } from "../lib/peers";
+import { useYearKeys } from "../lib/useYearKeys";
 
 const PLAY_STEP_MS = 180;
 const ANNOTATIONS = annotationsJson as Annotation[];
@@ -45,6 +47,19 @@ export default function NeighboursPage() {
     return () => window.clearInterval(timer.current!);
   }, [playing, last]);
 
+  useYearKeys({
+    onStep: (delta) => {
+      setPlaying(false);
+      setYear((y) => Math.min(last, Math.max(first, y + delta)));
+    },
+    onTogglePlay: () => {
+      setPlaying((p) => {
+        if (!p && year >= last) setYear(first);
+        return !p;
+      });
+    },
+  });
+
   const { measured, missing } = ranking(key, year);
   const top = measured.length ? Math.max(...measured.map((r) => r.value)) : 1;
   const phRank = measured.findIndex((r) => r.code === "PH") + 1;
@@ -72,7 +87,7 @@ export default function NeighboursPage() {
             <input type="range" min={first} max={last} value={year}
               onChange={(e) => { setPlaying(false); setYear(Number(e.target.value)); }}
               className="w-full accent-[var(--accent)]" />
-            <span className="text-ink-muted flex justify-between text-xs tabular-nums"><span>{first}</span><span>{last}</span></span>
+            <span className="text-ink-muted flex justify-between text-xs tabular-nums"><span>{first}</span><span>h / l or ← / → · space to play</span><span>{last}</span></span>
           </label>
 
           <button type="button"
@@ -119,6 +134,8 @@ export default function NeighboursPage() {
                 ))}
               </tbody>
             </table>
+
+            <YearContextStrip year={year} preferGlobal limit={2} className="mt-5" />
           </section>
 
           <figure>
