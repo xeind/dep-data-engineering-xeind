@@ -69,9 +69,6 @@ def main():
         "rows": records(PROCESSED / "wage_rice.csv"),
     })
 
-    sources = json.loads((REFERENCE / "primary_sources.json").read_text())
-    write("primary_sources.json", sources)
-
     year_events = json.loads((REFERENCE / "year_events.json").read_text())
     write("year_events.json", year_events)
 
@@ -270,12 +267,19 @@ def source_list():
             "first_year": int(years.min()), "last_year": int(years.max()), "years": len(years),
             "url": f"https://data.worldbank.org/indicator/{code}?locations={COUNTRY_CODE}",
         })
+    events = json.loads((REFERENCE / "year_events.json").read_text())
+    wiki_count = sum(1 for e in events if e.get("source") == "Wikipedia")
     return {
         "world_bank": world_bank,
         "peers": {"countries": PEER_COUNTRIES, "indicators": PEER_INDICATORS},
         "psa_rice": [{"series": series, "name": t["name"], "url": f"{PXWEB_BASE}/{t['path']}"}
                      for series, t in RICE_TABLES.items()],
         "nwpc_wage_orders": {"url": WAGE_PDF_URL},
+        "year_events": {
+            "count": len(events),
+            "wikipedia_count": wiki_count,
+            "file": "data/reference/year_events.json",
+        },
     }
 
 

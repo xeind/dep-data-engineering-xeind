@@ -34,12 +34,25 @@ export default function RicePage() {
   useEffect(() => {
     function onKey(event: KeyboardEvent) {
       const target = event.target as HTMLElement | null;
-      if (!target || target.closest("input, select, textarea, [contenteditable]") || event.metaKey || event.ctrlKey || event.altKey) return;
+      if (
+        !target ||
+        target.closest("input, select, textarea, [contenteditable], [role=slider]") ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.altKey
+      ) {
+        return;
+      }
+      const inTable = tableBox.current?.contains(target) ?? false;
       const step = event.shiftKey ? 5 : 1;
       let delta = 0;
-      if (event.key === "j" || event.key === "J" || event.key === "ArrowDown" || event.key === "l" || event.key === "L") delta = step;
-      else if (event.key === "k" || event.key === "K" || event.key === "ArrowUp" || event.key === "h" || event.key === "H") delta = -step;
-      else return;
+      if (event.key === "j" || event.key === "J" || event.key === "l" || event.key === "L" || (inTable && event.key === "ArrowDown")) {
+        delta = step;
+      } else if (event.key === "k" || event.key === "K" || event.key === "h" || event.key === "H" || (inTable && event.key === "ArrowUp")) {
+        delta = -step;
+      } else {
+        return;
+      }
       event.preventDefault();
       setSelectedYear((y) => {
         const idx = ROWS.findIndex((r) => r.year === y);
@@ -71,12 +84,13 @@ export default function RicePage() {
 
       <div className="mt-6 flex max-w-4xl items-baseline justify-between text-xs text-ink-muted tabular-nums">
         <span>Selected year: <strong className="text-ink font-semibold">{selectedYear}</strong></span>
-        <span>j / k or ↑ / ↓ to scroll rows</span>
+        <span>j / k to step rows (↑ / ↓ when table focused)</span>
       </div>
 
       <div
         ref={tableBox}
-        className="mt-2 max-h-[30rem] max-w-4xl overflow-y-auto"
+        tabIndex={0}
+        className="mt-2 max-h-[30rem] max-w-4xl overflow-y-auto focus:outline-none"
         style={{ borderTop: "var(--rule-double)", borderBottom: "var(--rule-double)" }}
       >
         <table className="w-full table-fixed border-collapse text-sm tabular-nums [--bar-max:4.5rem] sm:[--bar-max:12rem]">

@@ -10,10 +10,6 @@ import { FIRST_YEAR, LAST_YEAR } from "../pages";
 
 const KPIS = kpisJson as Kpi[];
 
-// Held back from the front page until Xein settles how to present it
-// (M6-BUILD-LOG.md, "Waiting on Xein").
-const FRAMING_PENDING = new Set(["gini"]);
-
 const DIRECTION_WORD = { better: "better", worse: "worse", flat: "flat" };
 
 function Reading({ kpi, which }: { kpi: Kpi; which: "start" | "end" }) {
@@ -39,10 +35,6 @@ function VerdictCell({ kpi }: { kpi: Kpi }) {
       </span>
     </>
   );
-}
-
-function Pending() {
-  return <span className="text-ink-muted text-xs italic">Framing pending</span>;
 }
 
 export default function Home() {
@@ -105,7 +97,6 @@ export default function Home() {
         </thead>
         <tbody>
           {KPIS.map((kpi) => {
-            const pending = FRAMING_PENDING.has(kpi.id);
             const atYear = kpi.series.find((p) => p.year === activeYear);
             return (
               <tr key={kpi.id} className="hover:bg-paper-raised h-16 align-middle" style={{ borderBottom: "var(--rule-hair)" }}>
@@ -115,31 +106,25 @@ export default function Home() {
                   </Link>
                   <span className="text-ink-muted block truncate text-xs">
                     {kpi.unit}
-                    {!pending && activeYear !== LAST_YEAR && (
+                    {activeYear !== LAST_YEAR && (
                       <> · <span className="text-accent">{activeYear}: {atYear ? formatValue(kpi, atYear.value) : "no reading"}</span></>
                     )}
                   </span>
                 </th>
-                {pending ? (
-                  <td colSpan={5} className="py-3"><Pending /></td>
-                ) : (
-                  <>
-                    <td className="py-3 pr-4 text-right whitespace-nowrap"><Reading kpi={kpi} which="start" /></td>
-                    <td className="py-3 pr-4 text-right whitespace-nowrap"><Reading kpi={kpi} which="end" /></td>
-                    <td className="text-ink py-3 pr-4 text-right whitespace-nowrap">{formatChange(kpi)}</td>
-                    <td className="py-3 pr-4">
-                      <Sparkline
-                        series={kpi.series}
-                        since={kpi.since}
-                        activeYear={activeYear}
-                        onHoverYear={setHoveredYear}
-                        format={(v) => formatValue(kpi, v)}
-                        label={`${kpi.kpi}, ${kpi.series[0].year} to ${kpi.series[kpi.series.length - 1].year}`}
-                      />
-                    </td>
-                    <td className="py-3"><VerdictCell kpi={kpi} /></td>
-                  </>
-                )}
+                <td className="py-3 pr-4 text-right whitespace-nowrap"><Reading kpi={kpi} which="start" /></td>
+                <td className="py-3 pr-4 text-right whitespace-nowrap"><Reading kpi={kpi} which="end" /></td>
+                <td className="text-ink py-3 pr-4 text-right whitespace-nowrap">{formatChange(kpi)}</td>
+                <td className="py-3 pr-4">
+                  <Sparkline
+                    series={kpi.series}
+                    since={kpi.since}
+                    activeYear={activeYear}
+                    onHoverYear={setHoveredYear}
+                    format={(v) => formatValue(kpi, v)}
+                    label={`${kpi.kpi}, ${kpi.series[0].year} to ${kpi.series[kpi.series.length - 1].year}`}
+                  />
+                </td>
+                <td className="py-3"><VerdictCell kpi={kpi} /></td>
               </tr>
             );
           })}
@@ -149,38 +134,31 @@ export default function Home() {
       {/* Phones: one card per measure. */}
       <ol className="mt-3 sm:hidden" style={{ borderTop: "var(--rule-double)", borderBottom: "var(--rule-double)" }}>
         {KPIS.map((kpi) => {
-          const pending = FRAMING_PENDING.has(kpi.id);
           const atYear = kpi.series.find((p) => p.year === activeYear);
           return (
             <li key={kpi.id} className="py-4 text-sm tabular-nums" style={{ borderBottom: "var(--rule-hair)" }}>
               <Link to={`/kpi/${kpi.id}`} className="text-ink font-medium">{kpi.kpi}</Link>
               <span className="text-ink-muted block text-xs">
                 {kpi.unit}
-                {!pending && activeYear !== LAST_YEAR && (
+                {activeYear !== LAST_YEAR && (
                   <> · <span className="text-accent">{activeYear}: {atYear ? formatValue(kpi, atYear.value) : "no reading"}</span></>
                 )}
               </span>
-              {pending ? (
-                <div className="mt-2"><Pending /></div>
-              ) : (
-                <>
-                  <div className="mt-2 flex items-baseline justify-between gap-3">
-                    <span><Reading kpi={kpi} which="start" /> → <Reading kpi={kpi} which="end" /></span>
-                    <span className="text-ink">{formatChange(kpi)}</span>
-                  </div>
-                  <div className="mt-2">
-                    <Sparkline
-                      series={kpi.series}
-                      since={kpi.since}
-                      activeYear={activeYear}
-                      onHoverYear={setHoveredYear}
-                      format={(v) => formatValue(kpi, v)}
-                      label={kpi.kpi}
-                    />
-                  </div>
-                  <div className="mt-2"><VerdictCell kpi={kpi} /></div>
-                </>
-              )}
+              <div className="mt-2 flex items-baseline justify-between gap-3">
+                <span><Reading kpi={kpi} which="start" /> → <Reading kpi={kpi} which="end" /></span>
+                <span className="text-ink">{formatChange(kpi)}</span>
+              </div>
+              <div className="mt-2">
+                <Sparkline
+                  series={kpi.series}
+                  since={kpi.since}
+                  activeYear={activeYear}
+                  onHoverYear={setHoveredYear}
+                  format={(v) => formatValue(kpi, v)}
+                  label={kpi.kpi}
+                />
+              </div>
+              <div className="mt-2"><VerdictCell kpi={kpi} /></div>
             </li>
           );
         })}
@@ -194,6 +172,7 @@ export default function Home() {
       </p>
       <p className="text-ink-muted mt-2 text-xs">
         Improved means better over the whole record and over the last ten years. A move under 5% counts as flat.
+        Gini uses 2000–2023 income surveys; earlier consumption surveys (hollow dots) do not compare.
       </p>
     </article>
   );

@@ -15,6 +15,7 @@ World Bank API, PH, 16 indicators
                                     data/processed/indicators.json    same table, dashboard shape
                                     data/processed/cleaning-report.json
   -> scripts/validate.py         25 checks
+  -> scripts/validate_events.py  9 checks on data/reference/year_events.json
   -> scripts/query.py            -> output/query-results.md           5 SQL questions
 
 PEERS                                        (validate_peers.py reads indicators.csv)
@@ -53,7 +54,8 @@ dep-data-engineering-xeind/
 │   │   ├── ncr_wage_orders.csv     # hand-transcribed from the NWPC PDF
 │   │   └── nwpc_daily_minimum_wage_non_agriculture_2026-09-02.pdf
 │   ├── reference/
-│   │   └── presidencies.csv        # lookup for query.py
+│   │   ├── presidencies.csv        # lookup for query.py
+│   │   └── year_events.json        # 258 contextual events, 1960–2025
 │   └── processed/
 │       ├── indicators.csv
 │       ├── indicators.json
@@ -66,6 +68,7 @@ dep-data-engineering-xeind/
 │   ├── ingest.py                   # main: fetch
 │   ├── transform.py                # main: reshape + derive
 │   ├── validate.py                 # main: data quality gate
+│   ├── validate_events.py          # main: contextual events quality gate
 │   ├── query.py                    # main: run sql/ against indicators.csv
 │   ├── ingest_peers.py             # peers: fetch
 │   ├── transform_peers.py          # peers: reshape
@@ -134,10 +137,12 @@ adds five derived columns — growth rate, index-to-1960, life-expectancy gain,
 a chained CPI index rebased to 2024, and the peso conversion. Nothing is
 imputed or smoothed. See [CLEANING-NOTES.md](./CLEANING-NOTES.md).
 
-### Validate (`scripts/validate.py`)
+### Validate (`scripts/validate.py`, `scripts/validate_events.py`)
 
 25 checks covering index completeness, column coverage, plausible ranges,
-monotonic population, and the CPI base year. This is the gate between the
+monotonic population, and the CPI base year, plus 9 checks on
+`data/reference/year_events.json` (year coverage, schema, HTTPS source URLs,
+date-year match, word cap, uniqueness). These are the gates between the
 pipeline and anything that consumes its output.
 
 ### Query (`scripts/query.py`)

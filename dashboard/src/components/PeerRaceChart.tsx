@@ -54,7 +54,7 @@ export default function PeerRaceChart({ year, label }: Props) {
     ((Math.log(gdp) - Math.log(480)) / (Math.log(15000) - Math.log(480))) *
       (width - 48 - 78);
   const yPx = (life: number) =>
-    28 + ((80 - life) / (80 - 44)) * (height - 28 - 40);
+    28 + ((80 - life) / (80 - 40)) * (height - 28 - 40);
 
   const { trails, starts, current } = useMemo(() => {
     const upTo = ALL_POINTS.filter((p) => p.year <= year);
@@ -97,7 +97,7 @@ export default function PeerRaceChart({ year, label }: Props) {
         labelAnchor: "right",
       },
       y: {
-        domain: [44, 80],
+        domain: [40, 80],
         grid: true,
         label: "↑ Life expectancy at birth, years",
         labelAnchor: "top",
@@ -149,6 +149,7 @@ export default function PeerRaceChart({ year, label }: Props) {
           {current.map((p) => (
             <motion.g
               key={p.code}
+              initial={{ x: xPx(p.gdp), y: yPx(p.life) }}
               animate={{ x: xPx(p.gdp), y: yPx(p.life) }}
               transition={{ type: "spring", stiffness: 260, damping: 28, mass: 0.8 }}
             >

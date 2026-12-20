@@ -9,6 +9,7 @@ type Sources = {
   peers: { countries: Record<string, string>; indicators: string[] };
   psa_rice: { series: string; name: string; url: string }[];
   nwpc_wage_orders: { url: string };
+  year_events: { count: number; wikipedia_count: number; file: string };
 };
 type Limits = { heading: string; items: { title: string; text: string }[] }[];
 
@@ -128,6 +129,11 @@ export default function MethodPage() {
         <li>
           <span className="text-ink-secondary">Minimum wage:</span> NWPC wage orders,{" "}
           <a href={SOURCES.nwpc_wage_orders.url} className="text-accent underline-offset-4 hover:underline">summary PDF</a>, transcribed by hand with page references.
+        </li>
+        <li>
+          <span className="text-ink-secondary">Year events:</span> {SOURCES.year_events.count} contextual notes in{" "}
+          <code className="font-mono text-xs">{SOURCES.year_events.file}</code> ({SOURCES.year_events.wikipedia_count} citing Wikipedia under{" "}
+          <a href="https://creativecommons.org/licenses/by-sa/4.0/" className="text-accent underline-offset-4 hover:underline">CC BY-SA 4.0</a>, the rest news and official records). Display only; not used in any KPI or SQL result.
         </li>
       </ul>
 

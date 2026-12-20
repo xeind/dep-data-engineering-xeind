@@ -77,9 +77,9 @@ function KpiView({ kpi }: { kpi: Kpi }) {
 
       {kpi.id === "gini" && (
         <p className="border-accent text-ink-secondary mt-4 max-w-3xl border-l-2 pl-3 text-sm">
-          Framing pending. Readings before {kpi.since} measure how evenly households spend; later
-          ones measure how evenly they earn. Hollow dots mark the earlier basis, and the
-          verdict uses {kpi.since} onward only.
+          Readings before {kpi.since} measure how evenly households spend; later ones measure how
+          evenly they earn. Hollow dots mark the earlier basis, and the verdict uses {kpi.since}{" "}
+          onward only.
         </p>
       )}
 

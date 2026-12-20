@@ -29,11 +29,13 @@ export default function NeighboursPage() {
   const annotations = useMemo(() => ANNOTATIONS.filter((a) => a.chart === `peers:${key}`), [key]);
   const timer = useRef<number | null>(null);
 
-  // A measure change keeps the year if the new measure covers it.
+  // A measure change keeps the year if the new measure covers it (and stays within race bounds in race view).
   function chooseMeasure(next: MeasureKey) {
     const [a, b] = yearSpan(next);
+    const lo = view === "race" ? Math.max(a, RACE_FIRST_YEAR) : a;
+    const hi = view === "race" ? Math.min(b, RACE_LAST_YEAR) : b;
     setKey(next);
-    setYear((y) => Math.min(Math.max(y, a), b));
+    setYear((y) => Math.min(Math.max(y, lo), hi));
   }
 
   function chooseView(next: "lines" | "race") {

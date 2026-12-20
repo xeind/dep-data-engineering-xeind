@@ -10,29 +10,17 @@ the four neighbours with data, and by 2025 it was the poorest of five.
 
 A Python pipeline pulls 16 World Bank series for the Philippines, the same
 core series for four neighbours, and 36 years of NCR minimum wages and rice
-prices. It runs 50 checks on the result, then publishes it as a site where
+prices. It runs 59 checks on the result, then publishes it as a site where
 every number can be traced to its source and every SQL query re-run in the
 browser.
 
-## Thought Process
-
-I'm still figuring out what exactly I want to build. But here's where my head is at.
+## Background
 
 Johnny Harris did this thing - [1955 vs 2025: Who had it better in the US?](https://www.youtube.com/watch?v=J4qqIJ312zI). He stacked decades of data on GDP, wages, housing, inflation, and asked: did life actually improve? The format is simple: one question and the numbers, no 30-dropdown dashboards.
 
 Every older Filipino I know says the same thing: *"Dati, mas madali ang buhay."* My grandparents. The tindera sa kanto. Every tito at the family reunion talking about how his first salary bought a full week of groceries and may sukli pa. *"Kami noon, nakabili na ng bahay at lupa sa first job pa lang."* *"Kayo kasi, ang lapit lang naka-Grab pa."* Before, life was easier. Pero totoo ba? Or is that just nostalgia with a side of *"kayo kasi, puro kayo Grab at Shopee"*?
 
-So I started pulling data. World Bank API goes back to 1960 for the Philippines. GDP, life expectancy, inflation, inequality, remittances, internet access. And now I'm wondering: **could you actually build one timeline that lets you see Filipino quality of life unfold across 65 years?**
-
-What I'm imagining: zoom into any year - 1980, 1997, 2010 - and see what life looked like. GDP was X. Life expectancy was Y. A jeepney ride cost Z. OFW remittances were surging (or not yet). The internet was still a decade away. Martial Law just ended (or was still happening). Toggle between presidencies. Compare Marcos Sr.'s GDP numbers against Cory's. Turn on Internet Era and watch what changed after 1994. Turn on OFW Boom and see remittances track against GDP.
-
-The graph would be one 65-year timeline with layers you can toggle: GDP as the default line, then overlay life expectancy, inflation, inequality. Color-coded presidency bands in the background. Event markers for Martial Law, EDSA, Asian Financial Crisis, COVID. Era toggles that gray out sections of the timeline so you can see "before internet" vs "after internet" side by side.
-
-I don't know if I can get all the data I want. Land prices from 1970? Probably not. What a jeepney ride cost in 1985? Unlikely. But maybe what World Bank gives me is enough: 11 indicators, 65 years, free. And if I'm upfront about the gaps, the project still works.
-
-The question I keep coming back to: **did the average Filipino's life actually get better?** I mean more than GDP: health, education, opportunity, and who got them.
-
-I'm not sure yet. That's what the project is supposed to figure out.
+World Bank data goes back to 1960 for the Philippines across GDP, life expectancy, inflation, inequality, remittances, and basic services. Pairing those national series with four ASEAN peers and 36 years of NCR minimum wages and rice prices lets us test that claim against 65 years of records while staying upfront about what the data cannot show.
 
 ---
 
@@ -162,16 +150,14 @@ Useful starting indicators:
 - **Format:** Official PSA statistical release pages with downloadable household survey tables/files
 - **Coverage:** Philippines household income and expenditure survey data, nationwide, reported by survey round instead of a full annual API series
 - **Why it could still work:** If the World Bank API is too macro-level for the affordability question, FIES can still support a narrower version of the project focused on household income, spending, and living-standard trends.
-- **Known limitations:** The PSA site is currently blocked by a Cloudflare challenge from this environment, the survey is less frequent than the World Bank annual series, and the files may need manual download and cleaning.
-
-For Week 2, my committed plan is: **primary source = World Bank API**, **fallback source = PSA FIES**.
+- **Known limitations:** The PSA site is blocked by a Cloudflare challenge from automated scripts, the survey is less frequent than the World Bank annual series, and the files require manual download and cleaning.
 
 ## Pipeline
 
 Three pipelines, each ingest → transform → validate, then one export step
 that writes everything the site reads:
 
-- **Main:** 16 World Bank series for the Philippines, 1960–2025, 25 checks.
+- **Main:** 16 World Bank series for the Philippines, 1960–2025, 25 checks, plus 9 checks on contextual year events (`data/reference/year_events.json`).
 - **Peers:** the same core series for Thailand, Viet Nam, Indonesia and
   Malaysia, 7 checks.
 - **Wage-rice:** NCR minimum wage orders and PSA rice prices, 1990–2025,
@@ -234,17 +220,21 @@ the main pipeline goes first.
 python scripts/ingest.py               # 1. pull raw JSON from the World Bank API
 python scripts/transform.py            # 2. build the clean dataset
 python scripts/validate.py             # 3. 25 data quality checks
-python scripts/query.py                # 4. answer the business questions in SQL
+python scripts/validate_events.py      # 4. 9 checks on contextual year events
+python scripts/query.py                # 5. answer the business questions in SQL
 
 # Peers: the Philippines and 4 neighbours, 5 indicators, 1960-2025
-python scripts/ingest_peers.py         # 5. pull raw JSON for 5 countries
-python scripts/transform_peers.py      # 6. build peers.csv
-python scripts/validate_peers.py       # 7. 7 checks
+python scripts/ingest_peers.py         # 6. pull raw JSON for 5 countries
+python scripts/transform_peers.py      # 7. build peers.csv
+python scripts/validate_peers.py       # 8. 7 checks
 
 # Wage-rice: NCR minimum wage against the NCR rice price, 1990-2025
-python scripts/ingest_wage_rice.py     # 8. PSA rice prices, NWPC PDF, transcription check
-python scripts/transform_wage_rice.py  # 9. build wage_rice.csv
-python scripts/validate_wage_rice.py   # 10. 18 checks
+python scripts/ingest_wage_rice.py     # 9. PSA rice prices, NWPC PDF, transcription check
+python scripts/transform_wage_rice.py  # 10. build wage_rice.csv
+python scripts/validate_wage_rice.py   # 11. 18 checks
+
+# Dashboard export
+python scripts/export_dashboard_data.py  # 12. write JSON, CSVs, and ledger.sqlite for the site
 
 # Analysis, after the data steps
 jupyter nbconvert --to notebook --execute --inplace notebooks/insights.ipynb
@@ -259,6 +249,7 @@ Only the three ingest steps need the network. Skip them to work offline.
 | `ingest.py` | World Bank API, 16 indicators | `data/raw/world_bank_ph_indicators.json` |
 | `transform.py` | the raw snapshot | `data/processed/indicators.csv`, `indicators.json`, `cleaning-report.json` |
 | `validate.py` | `indicators.csv` | nothing; exits non-zero if a check fails |
+| `validate_events.py` | `data/reference/year_events.json` | nothing; exits non-zero if a check fails |
 | `query.py` | `indicators.csv` + `data/reference/presidencies.csv` | `output/query-results.md` |
 | `ingest_peers.py` | World Bank API, 5 countries × 5 indicators | `data/raw/world_bank_peers.json` |
 | `transform_peers.py` | the peers snapshot | `data/processed/peers.csv` |
@@ -266,6 +257,7 @@ Only the three ingest steps need the network. Skip them to work offline.
 | `ingest_wage_rice.py` | PSA OpenSTAT API, NWPC PDF, `data/raw/ncr_wage_orders.csv` | `data/raw/psa_rice_prices.json`, the NWPC PDF |
 | `transform_wage_rice.py` | `psa_rice_prices.json` + `ncr_wage_orders.csv` | `data/processed/wage_rice.csv` |
 | `validate_wage_rice.py` | `wage_rice.csv` + `ncr_wage_orders.csv` | nothing; exits non-zero if a check fails |
+| `export_dashboard_data.py` | processed tables, `sql/`, `data/reference/` | `dashboard/src/data/*.json`, `dashboard/public/data/*` |
 
 `scripts/indicators.py` is not a step. It holds the 16 indicator codes,
 column names, units, and gap reasons, and every other script imports it.
@@ -293,7 +285,7 @@ and run in date order, the year index is complete, the kilos figure
 recomputes exactly from wage and price, and every rice price rests on at
 least 10 monthly reports.
 
-All 50 checks currently pass: 25 + 7 + 18.
+All 59 checks currently pass: 25 + 9 + 7 + 18.
 
 ## Datasets
 
@@ -405,7 +397,7 @@ inside or beside them, so every number can be checked.
 | Rice | What does a day's minimum wage buy? 1990–2025 |
 | Data | What exactly is in the dataset? Every table, searchable, with CSV downloads |
 | SQL | Can I check the numbers myself? The five queries, editable, run in the browser |
-| Method | Where does every number come from? The pipeline, all 50 checks, sources, limits |
+| Method | Where does every number come from? The pipeline, all 59 checks, sources, limits |
 
 The first plan was one 65-year timeline with toggles. The site keeps the
 questions behind it, "pick any year" and "pick two presidencies", and answers

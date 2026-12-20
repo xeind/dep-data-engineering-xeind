@@ -31,6 +31,7 @@ export default function Sparkline({ series, format, since, activeYear, onHoverYe
 
   const before = since ? series.filter((p) => p.year < since) : [];
   const main = since ? series.filter((p) => p.year >= since) : series;
+  const sparse = series.length < 20;
   const first = main[0];
   const last = main[main.length - 1];
   const syncedPoint = activeYear != null ? series.find((p) => p.year === activeYear) ?? null : null;
@@ -60,12 +61,25 @@ export default function Sparkline({ series, format, since, activeYear, onHoverYe
           onHoverYear?.(null);
         }}
       >
-        {before.length > 1 && (
-          <path d={path(before)} fill="none" stroke="var(--ink-muted)" strokeWidth={1.5} strokeDasharray="2 2" />
+        {sparse ? (
+          <>
+            {before.map((p) => (
+              <circle key={p.year} cx={x(p.year)} cy={y(p.value)} r={2} fill="var(--paper)" stroke="var(--ink-muted)" strokeWidth={1.2} />
+            ))}
+            {main.map((p) => (
+              <circle key={p.year} cx={x(p.year)} cy={y(p.value)} r={2} fill={p.year === last.year ? "var(--accent)" : "var(--ink)"} />
+            ))}
+          </>
+        ) : (
+          <>
+            {before.length > 1 && (
+              <path d={path(before)} fill="none" stroke="var(--ink-muted)" strokeWidth={1.5} strokeDasharray="2 2" />
+            )}
+            <path d={path(main)} fill="none" stroke="var(--ink)" strokeWidth={1.5} strokeLinejoin="round" />
+            <circle cx={x(first.year)} cy={y(first.value)} r={2.5} fill="var(--ink)" />
+            <circle cx={x(last.year)} cy={y(last.value)} r={2.5} fill="var(--accent)" />
+          </>
         )}
-        <path d={path(main)} fill="none" stroke="var(--ink)" strokeWidth={1.5} strokeLinejoin="round" />
-        <circle cx={x(first.year)} cy={y(first.value)} r={2.5} fill="var(--ink)" />
-        <circle cx={x(last.year)} cy={y(last.value)} r={2.5} fill="var(--accent)" />
         {activeYear != null && !active && (
           <line x1={x(activeYear)} x2={x(activeYear)} y1={0} y2={H} stroke="var(--rule)" strokeDasharray="2 2" />
         )}
