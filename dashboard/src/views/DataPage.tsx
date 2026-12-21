@@ -156,7 +156,7 @@ function DatasetTable({ dataset }: { dataset: Dataset }) {
           Download {dataset.file}
         </a>
         <span className="text-ink-muted ml-auto text-xs tabular-nums">
-          {rows.length} of {dataset.rows.length} rows
+          {rows.length} of {dataset.rows.length} rows{allColumns.length - hidden > 6 ? " · scroll sideways →" : ""}
         </span>
       </div>
 
@@ -172,7 +172,7 @@ function DatasetTable({ dataset }: { dataset: Dataset }) {
                       key={header.id}
                       scope="col"
                       aria-sort={sorted === "asc" ? "ascending" : sorted === "desc" ? "descending" : "none"}
-                      className={`text-ink-secondary px-2 py-2 font-normal whitespace-nowrap first:sticky first:left-0 first:bg-paper ${TEXT_COLUMNS.has(header.column.id) ? "text-left" : "text-right"}`}
+                      className={`text-ink-secondary px-2 py-2 font-normal whitespace-nowrap first:sticky first:left-0 first:z-[2] first:bg-paper first:shadow-[4px_0_6px_-4px_rgba(20,33,61,0.18)] ${TEXT_COLUMNS.has(header.column.id) ? "text-left" : "text-right"}`}
                     >
                       <button type="button" onClick={header.column.getToggleSortingHandler()} className="hover:text-ink">
                         <table.FlexRender header={header} />
@@ -188,7 +188,7 @@ function DatasetTable({ dataset }: { dataset: Dataset }) {
             {rows.map((row) => (
               <tr key={row.id} className="hover:bg-paper-raised" style={{ borderBottom: "var(--rule-hair)" }}>
                 {row.getVisibleCells().map((cell) => (
-                  <td key={cell.id} className={`px-2 py-1 whitespace-nowrap first:sticky first:left-0 first:bg-paper ${TEXT_COLUMNS.has(cell.column.id) ? "text-left" : "text-right"}`}>
+                  <td key={cell.id} className={`px-2 py-1 whitespace-nowrap first:sticky first:left-0 first:bg-paper first:shadow-[4px_0_6px_-4px_rgba(20,33,61,0.18)] ${TEXT_COLUMNS.has(cell.column.id) ? "text-left" : "text-right"}`}>
                     <table.FlexRender cell={cell} />
                   </td>
                 ))}

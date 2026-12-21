@@ -104,12 +104,35 @@ export default function KpiChart({
     // line suggests values between surveys. Hollow dots are the earlier basis.
     const sparse = series.length < 20;
     const last = series[series.length - 1].year;
+    const firstYear = series[0].year;
+    const yMax = Math.max(...series.map((p) => p.value));
+    const nearRight = selected.year >= LAST_YEAR - 11;
+    const nearLeft = selected.year <= FIRST_YEAR + 8;
+    const calloutAnchor = nearRight ? "end" : nearLeft ? "start" : "middle";
+    const calloutDx = nearRight ? -7 : nearLeft ? 7 : 0;
+    const selIdx = series.findIndex((p) => p.year === selected.year);
+    const neighbor = nearRight
+      ? series[selIdx - 1]
+      : nearLeft
+        ? series[selIdx + 1]
+        : null;
+    // Check if the selected year already has a numbered turning-point marker;
+    // put the callout on the opposite side of that numeral so they never collide.
+    const pointAnn = annotations.find((a) => a.kind === "point" && a.year === selected.year);
+    const annIsDip =
+      pointAnn != null &&
+      selected.value < (series[selIdx - 1]?.value ?? Infinity) &&
+      selected.value < (series[selIdx + 1]?.value ?? Infinity);
+    const placeBelow = pointAnn
+      ? !annIsDip
+      : neighbor != null && neighbor.value > selected.value && selected.value > yMax * 0.25;
+    const calloutDy = placeBelow ? 16 : -13;
     const chart = Plot.plot({
       width,
       height: Math.max(240, Math.min(360, width * 0.44)),
       marginLeft: 56,
       marginRight: 16,
-      marginTop: 30,
+      marginTop: 34,
       style: {
         fontFamily: "var(--font-sans)",
         fontSize: "12px",
@@ -117,7 +140,7 @@ export default function KpiChart({
         background: "transparent",
       },
       x: { domain: [FIRST_YEAR, LAST_YEAR], tickFormat: "d", label: null },
-      y: { zero: true, grid: true, label: null, tickFormat: format },
+      y: { domain: [0, yMax * 1.12], nice: true, grid: true, label: null, tickFormat: format },
       marks: [
         Plot.rect([{ x1: recentStart, x2: last }], {
           x1: "x1",
@@ -125,12 +148,30 @@ export default function KpiChart({
           fill: "var(--ink)",
           fillOpacity: 0.05,
         }),
+        firstYear > FIRST_YEAR
+          ? Plot.ruleX([firstYear], {
+              stroke: "var(--rule)",
+              strokeDasharray: "2 3",
+            })
+          : null,
+        firstYear > FIRST_YEAR
+          ? Plot.text([{ x: firstYear, text: `Starts ${firstYear}` }], {
+              x: "x",
+              text: "text",
+              frameAnchor: "bottom",
+              dy: -8,
+              dx: -6,
+              textAnchor: "end",
+              fill: "var(--ink-muted)",
+              fontSize: 10.5,
+            })
+          : null,
         Plot.ruleY([0], { stroke: "var(--rule)" }),
         sparse
           ? Plot.dot(before, {
               x: "year",
               y: "value",
-              r: 3,
+              r: 3.5,
               fill: "var(--paper)",
               stroke: "var(--ink-muted)",
               strokeWidth: 1.5,
@@ -145,7 +186,7 @@ export default function KpiChart({
               })
             : null,
         sparse
-          ? Plot.dot(main, { x: "year", y: "value", r: 3, fill: "var(--ink)" })
+          ? Plot.dot(main, { x: "year", y: "value", r: 3.5, fill: "var(--ink)" })
           : Plot.line(main, {
               x: "year",
               y: "value",
@@ -166,6 +207,23 @@ export default function KpiChart({
           stroke: "var(--accent)",
           strokeWidth: 2,
         }),
+        Plot.text(
+          [{ year: selected.year, value: selected.value, text: `${selected.year} · ${format(selected.value)}` }],
+          {
+            x: "year",
+            y: "value",
+            text: "text",
+            dy: calloutDy,
+            dx: calloutDx,
+            textAnchor: calloutAnchor,
+            fill: "var(--accent)",
+            fontSize: 11,
+            fontWeight: 600,
+            stroke: "var(--paper)",
+            strokeWidth: 4,
+            paintOrder: "stroke",
+          },
+        ),
       ],
     });
     scale.current = chart.scale("x") as { invert: (v: number) => number };

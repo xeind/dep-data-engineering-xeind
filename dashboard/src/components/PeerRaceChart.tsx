@@ -42,6 +42,11 @@ export default function PeerRaceChart({ year, label }: Props) {
   const box = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState(0);
   const height = width ? Math.max(280, Math.min(400, width * 0.52)) : 0;
+  const compact = width > 0 && width < 460;
+  const marginLeft = compact ? 40 : 48;
+  const marginRight = compact ? 70 : 86;
+  const marginTop = 28;
+  const marginBottom = 40;
 
   useEffect(() => {
     const observer = new ResizeObserver(([e]) => setWidth(Math.floor(e.contentRect.width)));
@@ -50,11 +55,11 @@ export default function PeerRaceChart({ year, label }: Props) {
   }, []);
 
   const xPx = (gdp: number) =>
-    48 +
+    marginLeft +
     ((Math.log(gdp) - Math.log(480)) / (Math.log(15000) - Math.log(480))) *
-      (width - 48 - 78);
+      (width - marginLeft - marginRight);
   const yPx = (life: number) =>
-    28 + ((80 - life) / (80 - 40)) * (height - 28 - 40);
+    marginTop + ((80 - life) / (80 - 40)) * (height - marginTop - marginBottom);
 
   const { trails, starts, current } = useMemo(() => {
     const upTo = ALL_POINTS.filter((p) => p.year <= year);
@@ -71,16 +76,58 @@ export default function PeerRaceChart({ year, label }: Props) {
     };
   }, [year]);
 
+  // Separate only truly overlapping label clusters (connected components with
+  // horizontal and vertical box overlap), centered around each cluster's mean y.
+  const labelOffsets = useMemo(() => {
+    const out = new Map<string, number>();
+    if (!width || !height) return out;
+    const placed = current.map((p) => ({ code: p.code, x: xPx(p.gdp), y: yPx(p.life) }));
+    const visited = new Set<string>();
+    const minGap = compact ? 12 : 15;
+    const xThreshold = compact ? 52 : 76;
+    const lo = marginTop + 6;
+    const hi = height - marginBottom - 6;
+
+    for (const start of placed) {
+      if (visited.has(start.code)) continue;
+      const cluster: typeof placed = [];
+      const queue = [start];
+      visited.add(start.code);
+      while (queue.length) {
+        const cur = queue.shift()!;
+        cluster.push(cur);
+        for (const other of placed) {
+          if (visited.has(other.code)) continue;
+          if (Math.abs(cur.x - other.x) < xThreshold && Math.abs(cur.y - other.y) < minGap) {
+            visited.add(other.code);
+            queue.push(other);
+          }
+        }
+      }
+      if (cluster.length < 2) continue;
+      cluster.sort((a, b) => a.y - b.y);
+      const mid = cluster.reduce((s, c) => s + c.y, 0) / cluster.length;
+      const total = (cluster.length - 1) * minGap;
+      const startY = Math.max(lo, Math.min(hi - total, mid - total / 2));
+      cluster.forEach((c, idx) => {
+        out.set(c.code, startY + idx * minGap - c.y);
+      });
+    }
+    return out;
+  }, [current, width, height, compact, marginLeft, marginRight]);
+
+  const ph = current.find((p) => p.code === "PH") ?? null;
+
   useEffect(() => {
     if (!width) return;
 
     const chart = Plot.plot({
       width,
       height,
-      marginLeft: 48,
-      marginRight: 78,
-      marginTop: 28,
-      marginBottom: 40,
+      marginLeft,
+      marginRight,
+      marginTop,
+      marginBottom,
       style: {
         fontFamily: "var(--font-sans)",
         fontSize: "12px",
@@ -91,7 +138,9 @@ export default function PeerRaceChart({ year, label }: Props) {
         type: "log",
         domain: [480, 15000],
         ticks: [500, 1000, 2000, 5000, 10000],
-        tickFormat: (v: number) => `$${v.toLocaleString("en-US")}`,
+        tickFormat: compact
+          ? (v: number) => (v >= 1000 ? `$${v / 1000}k` : `$${v}`)
+          : (v: number) => `$${v.toLocaleString("en-US")}`,
         grid: true,
         label: "GDP per capita, constant 2015 US$ (log scale) →",
         labelAnchor: "right",
@@ -114,6 +163,12 @@ export default function PeerRaceChart({ year, label }: Props) {
           fill: "var(--ink)",
           fillOpacity: 0.08,
         }),
+        ph
+          ? Plot.ruleX([ph.gdp], { stroke: COLOR.PH, strokeOpacity: 0.25, strokeDasharray: "2 3" })
+          : null,
+        ph
+          ? Plot.ruleY([ph.life], { stroke: COLOR.PH, strokeOpacity: 0.25, strokeDasharray: "2 3" })
+          : null,
         Plot.line(trails, {
           x: "gdp",
           y: "life",
@@ -134,7 +189,7 @@ export default function PeerRaceChart({ year, label }: Props) {
     });
     box.current!.replaceChildren(chart);
     return () => chart.remove();
-  }, [width, height, year, trails, starts]);
+  }, [width, height, year, trails, starts, ph, compact, marginLeft, marginRight]);
 
   return (
     <div className="relative">
@@ -146,34 +201,48 @@ export default function PeerRaceChart({ year, label }: Props) {
           height={height}
           aria-hidden
         >
-          {current.map((p) => (
-            <motion.g
-              key={p.code}
-              initial={{ x: xPx(p.gdp), y: yPx(p.life) }}
-              animate={{ x: xPx(p.gdp), y: yPx(p.life) }}
-              transition={{ type: "spring", stiffness: 260, damping: 28, mass: 0.8 }}
-            >
-              <circle
-                r={p.code === "PH" ? 7.5 : 5.5}
-                fill={COLOR[p.code]}
-                stroke="var(--paper)"
-                strokeWidth={2}
-              />
-              <text
-                dx={10}
-                textAnchor="start"
-                dy="0.35em"
-                fill="var(--ink)"
-                fontSize={12}
-                fontWeight={p.code === "PH" ? 700 : 400}
-                stroke="var(--paper)"
-                strokeWidth={4}
-                paintOrder="stroke"
+          {current.map((p) => {
+            const labelDy = labelOffsets.get(p.code) ?? 0;
+            return (
+              <motion.g
+                key={p.code}
+                initial={{ x: xPx(p.gdp), y: yPx(p.life) }}
+                animate={{ x: xPx(p.gdp), y: yPx(p.life) }}
+                transition={{ type: "spring", stiffness: 260, damping: 28, mass: 0.8 }}
               >
-                {p.name}
-              </text>
-            </motion.g>
-          ))}
+                {Math.abs(labelDy) > 4 && (
+                  <line
+                    x1={0}
+                    y1={0}
+                    x2={10}
+                    y2={labelDy}
+                    stroke="var(--rule)"
+                    strokeWidth={1}
+                  />
+                )}
+                <circle
+                  r={p.code === "PH" ? 7.5 : 5.5}
+                  fill={COLOR[p.code]}
+                  stroke="var(--paper)"
+                  strokeWidth={2}
+                />
+                <text
+                  x={10}
+                  y={labelDy}
+                  textAnchor="start"
+                  dy="0.35em"
+                  fill="var(--ink)"
+                  fontSize={compact ? 11 : 12}
+                  fontWeight={p.code === "PH" ? 700 : 400}
+                  stroke="var(--paper)"
+                  strokeWidth={4}
+                  paintOrder="stroke"
+                >
+                  {p.name}
+                </text>
+              </motion.g>
+            );
+          })}
         </svg>
       )}
     </div>

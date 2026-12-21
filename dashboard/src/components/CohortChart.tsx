@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import * as Plot from "@observablehq/plot";
 import { incomePath, REFERENCE_COHORTS, WINDOW_AGE } from "../lib/cohort";
+import { spreadPositions } from "../lib/labels";
 
 const MINUS = "−";
 
@@ -45,18 +46,41 @@ export default function CohortChart({ born }: { born: number }) {
     const yMin = Math.floor((minIndex - 4) / 5) * 5;
     const yMax = Math.ceil((maxIndex + 4) / 5) * 5;
 
-    // The last reading of each cohort, where its label goes.
+    const height = Math.max(220, Math.min(320, width * 0.45));
+    const plotHeight = Math.max(120, height - 60);
+    const minGap = ((yMax - yMin) * 14) / plotHeight;
+
+    // The last reading of each cohort, spread so nearby birth years (e.g. 1974 and 1975) never overlap.
     const ends = (rows: ReturnType<typeof incomePath>) => {
       const last = new Map<number, (typeof rows)[number]>();
       for (const r of rows) last.set(r.born, r);
       return [...last.values()];
     };
+    const otherEnds = ends(others);
+    const myEnd = mine.slice(-1);
+    const allEnds = [
+      ...otherEnds.map((d) => ({ ...d, isMine: false })),
+      ...myEnd.map((d) => ({ ...d, isMine: true })),
+    ];
+    // Only collide labels that end near the same age (usually age 20).
+    const rightEdge = allEnds.filter((d) => d.age >= WINDOW_AGE - 2);
+    const spread = spreadPositions(
+      rightEdge.map((d) => ({ id: String(d.born), y: d.index })),
+      minGap,
+      yMin + minGap * 0.3,
+      yMax - minGap * 0.3,
+    );
+    const placedEnds = allEnds.map((d) => {
+      const labelY = spread.get(String(d.born)) ?? d.index;
+      const shiftedPx = (Math.abs(labelY - d.index) / (yMax - yMin)) * plotHeight;
+      return { ...d, labelY, shifted: shiftedPx > 4 };
+    });
 
     const chart = Plot.plot({
       width,
-      height: Math.max(220, Math.min(320, width * 0.45)),
+      height,
       marginLeft: 44,
-      marginRight: 48,
+      marginRight: 54,
       style: { fontFamily: "var(--font-sans)", fontSize: "12px", color: "var(--ink-secondary)", background: "transparent" },
       x: { domain: [0, WINDOW_AGE], label: "Age", labelAnchor: "right", ticks: 11 },
       y: { domain: [yMin, yMax], grid: true, label: "Birth year = 100", labelAnchor: "top" },
@@ -73,10 +97,42 @@ export default function CohortChart({ born }: { born: number }) {
           : null,
         Plot.ruleY([100], { stroke: "var(--ink-muted)", strokeDasharray: "2 3" }),
         Plot.line(others, { x: "age", y: "index", z: "born", stroke: "var(--rule)", strokeWidth: 1.5 }),
-        Plot.text(ends(others), { x: "age", y: "index", text: (d) => String(d.born), dx: 6, textAnchor: "start", fill: "var(--ink-muted)" }),
+        Plot.link(
+          placedEnds.filter((d) => d.shifted),
+          {
+            x1: "age",
+            y1: "index",
+            x2: (d) => d.age + 0.5,
+            y2: "labelY",
+            stroke: "var(--rule)",
+            strokeWidth: 1,
+          },
+        ),
+        Plot.text(placedEnds.filter((d) => !d.isMine), {
+          x: (d) => d.age + (d.shifted ? 0.6 : 0),
+          y: "labelY",
+          text: (d) => String(d.born),
+          dx: 6,
+          textAnchor: "start",
+          fill: "var(--ink-muted)",
+          stroke: "var(--paper)",
+          strokeWidth: 3,
+          paintOrder: "stroke",
+        }),
         Plot.line(mine, { x: "age", y: "index", stroke: "var(--accent)", strokeWidth: 2.5 }),
-        Plot.dot(mine.slice(-1), { x: "age", y: "index", r: 3.5, fill: "var(--accent)" }),
-        Plot.text(mine.slice(-1), { x: "age", y: "index", text: (d) => String(d.born), dx: 6, textAnchor: "start", fill: "var(--accent)", fontWeight: 600 }),
+        Plot.dot(myEnd, { x: "age", y: "index", r: 3.5, fill: "var(--accent)" }),
+        Plot.text(placedEnds.filter((d) => d.isMine), {
+          x: (d) => d.age + (d.shifted ? 0.6 : 0),
+          y: "labelY",
+          text: (d) => String(d.born),
+          dx: 6,
+          textAnchor: "start",
+          fill: "var(--accent)",
+          fontWeight: 600,
+          stroke: "var(--paper)",
+          strokeWidth: 4,
+          paintOrder: "stroke",
+        }),
         active ? Plot.ruleX([active.age], { stroke: "var(--accent)", strokeWidth: 1 }) : null,
         active
           ? Plot.dot([active], {
@@ -130,7 +186,7 @@ export default function CohortChart({ born }: { born: number }) {
             Age {active.age} ({active.year}): {active.index.toFixed(1)}{" "}
             <span className="text-ink-muted font-normal">({signedDelta(active.index)})</span>
           </span>
-          <span className="text-ink-muted">Hover or h / l to scrub</span>
+          <span className="text-ink-muted hidden sm:inline">Hover or h / l to scrub</span>
         </div>
       )}
       <div

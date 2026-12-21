@@ -84,7 +84,7 @@ export default function RicePage() {
 
       <div className="mt-6 flex max-w-4xl items-baseline justify-between text-xs text-ink-muted tabular-nums">
         <span>Selected year: <strong className="text-ink font-semibold">{selectedYear}</strong></span>
-        <span>j / k to step rows (↑ / ↓ when table focused)</span>
+        <span className="hidden sm:inline">j / k to step rows (↑ / ↓ when table focused)</span>
       </div>
 
       <div

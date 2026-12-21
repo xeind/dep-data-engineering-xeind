@@ -31,27 +31,27 @@ export default function YearContextStrip({
   return (
     <section
       aria-label={`Events in ${year}`}
-      style={{ minHeight: `${1.6 + limit * 1.45}rem` }}
-      className={`border-accent/60 min-w-0 overflow-hidden border-l-2 pl-3 text-xs ${className}`}
+      style={{ minHeight: `${1.8 + limit * 2.25}rem` }}
+      className={`border-accent/60 min-w-0 border-l-2 pl-3 text-xs ${className}`}
     >
       <p className="text-ink-secondary tracking-widest uppercase tabular-nums">In {year}</p>
-      <ul className="mt-1.5 space-y-1">
+      <ul className="mt-1.5 space-y-1.5">
         {items.map((e, idx) => (
           <li key={`${e.year}-${idx}`} className="text-ink-secondary flex items-baseline gap-x-2">
             <span className="text-ink-muted w-10 shrink-0 text-[10px] tracking-wider uppercase">
               {SCOPE_LABEL[e.scope]}
             </span>
-            <span className="text-ink min-w-0 flex-1 truncate" title={e.text}>
-              {e.text}
+            <span className="text-ink min-w-0 flex-1 leading-snug">
+              {e.text}{" "}
+              <a
+                href={e.url}
+                target="_blank"
+                rel="noreferrer"
+                className="text-ink-muted hover:text-accent whitespace-nowrap underline-offset-2 hover:underline"
+              >
+                {e.source}
+              </a>
             </span>
-            <a
-              href={e.url}
-              target="_blank"
-              rel="noreferrer"
-              className="text-ink-muted hover:text-accent shrink-0 underline-offset-2 hover:underline"
-            >
-              {e.source}
-            </a>
           </li>
         ))}
       </ul>

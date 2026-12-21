@@ -19,9 +19,9 @@ export default function Layout() {
             <JumpMenu />
           </span>
         </div>
-        {/* Primary story navigation: descriptive/representative pages only. */}
-        <nav aria-label="Pages" className="-mx-[var(--gutter)] mt-4 overflow-x-auto px-[var(--gutter)] [mask-image:linear-gradient(to_right,black_80%,transparent)] sm:[mask-image:none]">
-          <ul className="flex gap-5 pb-3 text-sm whitespace-nowrap">
+        {/* Primary story navigation: fits all six links on 375 px without clipping. */}
+        <nav aria-label="Pages" className="-mx-[var(--gutter)] mt-4 overflow-x-auto px-[var(--gutter)]">
+          <ul className="flex gap-3.5 pb-3 text-[13px] whitespace-nowrap sm:gap-6 sm:text-sm">
             {PAGES.filter((p) => p.group === "story").map((page) => (
               <li key={page.href}>
                 <NavLink

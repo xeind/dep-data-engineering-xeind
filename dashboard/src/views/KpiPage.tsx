@@ -107,7 +107,7 @@ function KpiView({ kpi }: { kpi: Kpi }) {
             />
             <span className="text-ink-muted flex justify-between text-xs tabular-nums">
               <span>{series[0].year}</span>
-              <span>h / l or ← / → step</span>
+              <span className="hidden sm:inline">h / l or ← / → step</span>
               <span>{series[series.length - 1].year}</span>
             </span>
           </label>
@@ -149,7 +149,7 @@ function KpiView({ kpi }: { kpi: Kpi }) {
           {/* A scroll box with a pinned header: GDP alone has 66 readings. */}
           <div ref={tableBox} className="mt-2 max-h-[28rem] overflow-y-auto" style={{ borderTop: "var(--rule-double)", borderBottom: "var(--rule-double)" }}>
           <table className="w-full border-collapse text-sm tabular-nums">
-            <thead className="bg-paper sticky top-0">
+            <thead className="bg-paper sticky top-0 z-[1]">
               <tr className="text-ink-secondary text-xs" style={{ borderBottom: "var(--rule-dotted)" }}>
                 <th scope="col" className="py-1.5 text-left font-normal">Year</th>
                 <th scope="col" className="py-1.5 text-right font-normal">Reading</th>

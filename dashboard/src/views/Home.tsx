@@ -62,7 +62,7 @@ export default function Home() {
         <label className="flex w-full max-w-sm flex-col gap-1">
           <span className="text-ink-secondary flex justify-between text-xs tabular-nums">
             <span>Scrub year: <strong className="text-ink font-semibold">{activeYear}</strong></span>
-            <span className="text-ink-muted">h / l or ← / →</span>
+            <span className="text-ink-muted hidden sm:inline">h / l or ← / →</span>
           </span>
           <input
             type="range"

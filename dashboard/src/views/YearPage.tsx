@@ -90,7 +90,11 @@ export default function YearPage() {
           onChange={(e) => navigate(`/year/${e.target.value}`, { replace: true })}
           className="w-full accent-[var(--accent)]"
         />
-        <span className="text-ink-muted flex justify-between text-xs tabular-nums"><span>{FIRST_YEAR}</span><span>h / l or ← / → step a year</span><span>{LAST_YEAR}</span></span>
+        <span className="text-ink-muted flex justify-between text-xs tabular-nums">
+          <span>{FIRST_YEAR}</span>
+          <span className="hidden sm:inline">h / l or ← / → step a year</span>
+          <span>{LAST_YEAR}</span>
+        </span>
       </label>
 
       <YearContextStrip year={year} limit={4} className="mt-6 max-w-3xl" />
@@ -101,16 +105,16 @@ export default function YearPage() {
 
       <table className="mt-6 w-full table-fixed border-collapse text-sm tabular-nums" style={{ borderTop: "var(--rule-double)", borderBottom: "var(--rule-double)" }}>
         <colgroup>
-          <col className="w-[44%] sm:w-[46%]" />
-          <col className="w-[22%] sm:w-[18%]" />
-          <col className="w-[34%] sm:w-[20%]" />
+          <col className="w-[42%] sm:w-[46%]" />
+          <col className="w-[27%] sm:w-[18%]" />
+          <col className="w-[31%] sm:w-[20%]" />
           <col className="hidden sm:table-column sm:w-[16%]" />
         </colgroup>
         <thead>
           <tr className="text-ink-secondary text-left text-xs" style={{ borderBottom: "var(--rule-dotted)" }}>
-            <th scope="col" className="py-2 pr-4 font-normal">Measure</th>
-            <th scope="col" className="py-2 pr-4 text-right font-normal">{year}</th>
-            <th scope="col" className="py-2 pr-4 text-right font-normal">Latest</th>
+            <th scope="col" className="py-2 pr-3 font-normal sm:pr-4">Measure</th>
+            <th scope="col" className="py-2 pr-3 text-right font-normal sm:pr-4">{year}</th>
+            <th scope="col" className="py-2 text-right font-normal sm:pr-4">Latest</th>
             <th scope="col" className="hidden py-2 text-right font-normal sm:table-cell">Change</th>
           </tr>
         </thead>
@@ -119,26 +123,24 @@ export default function YearPage() {
             const then = valueIn(ind.column, year);
             const now = latest(ind.column);
             return (
-              <tr key={ind.column} className="hover:bg-paper-raised h-14 align-middle" style={{ borderBottom: "var(--rule-hair)" }}>
-                <th scope="row" className="py-2.5 pr-4 text-left font-normal">
-                  <span className="block truncate" title={ind.label}>{ind.label}</span>
-                  <span className="text-ink-muted block truncate text-xs" title={ind.unit}>{ind.unit}</span>
+              <tr key={ind.column} className="hover:bg-paper-raised min-h-14 align-middle" style={{ borderBottom: "var(--rule-hair)" }}>
+                <th scope="row" className="py-2.5 pr-3 text-left font-normal sm:pr-4">
+                  <span className="block leading-snug">{ind.label}</span>
+                  <span className="text-ink-muted block text-xs leading-snug">{ind.unit}</span>
                 </th>
                 {then === null ? (
-                  <td colSpan={3} className="text-ink-muted py-2.5 pl-2 text-right text-xs">
-                    <div className="truncate" title={gapReason(ind.column)}>
-                      <span className="italic">Not measured.</span> {gapReason(ind.column)}
-                    </div>
+                  <td colSpan={3} className="text-ink-muted py-2.5 pl-2 text-right text-xs leading-snug">
+                    <span className="italic">Not measured.</span> {gapReason(ind.column)}
                   </td>
                 ) : (
                   <>
-                    <td className="text-ink py-2.5 pr-4 text-right font-medium whitespace-nowrap">{formatByUnit(ind.unit, then)}</td>
+                    <td className="text-ink py-2.5 pr-3 text-right font-medium whitespace-nowrap sm:pr-4">{formatByUnit(ind.unit, then)}</td>
                     <td className="py-2.5 text-right whitespace-nowrap sm:pr-4">
-                      {formatByUnit(ind.unit, now.value)}
-                      <span className="text-ink-muted ml-1.5 text-xs">{now.year}</span>
-                      {/* Phones: the change sits under the latest reading. */}
+                      <span>{formatByUnit(ind.unit, now.value)}</span>
+                      <span className="text-ink-muted ml-1.5 hidden text-xs sm:inline">{now.year}</span>
+                      {/* Phones: year and change sit together under the latest reading so wide values never collide. */}
                       <span className="text-ink-secondary block text-xs sm:hidden">
-                        {change(ind.column, ind.unit, year, then, now)}
+                        <span className="text-ink-muted">{now.year}</span> · {change(ind.column, ind.unit, year, then, now)}
                       </span>
                     </td>
                     <td className="text-ink-secondary hidden py-2.5 text-right whitespace-nowrap sm:table-cell">

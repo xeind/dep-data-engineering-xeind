@@ -12,13 +12,14 @@ export function numbered(annotations: Annotation[]) {
     .map((a, i) => ({ ...a, n: i + 1 }));
 }
 
-/** Plot text options for a numeral; the paper-coloured stroke is a halo. */
+/** Plot text options for a numeral; the paper-coloured stroke is a halo behind the fill. */
 export const NUMERAL = {
   fill: "var(--ink)",
   fontSize: 11,
   fontWeight: 600,
   stroke: "var(--paper)",
   strokeWidth: 4,
+  paintOrder: "stroke",
 } as const;
 
 /** The key: optional rows first (a shading swatch), then each numbered marker. */

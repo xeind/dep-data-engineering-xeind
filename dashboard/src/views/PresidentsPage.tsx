@@ -72,11 +72,16 @@ export default function PresidentsPage() {
         show who or what caused the change.
       </p>
 
-      <div className="mt-8 overflow-x-auto">
+      <div className="mt-6 flex flex-wrap items-baseline justify-between gap-2 text-xs text-ink-muted">
+        <span>Click any column header to sort.</span>
+        <span className="sm:hidden">Scroll sideways for more columns →</span>
+      </div>
+
+      <div className="mt-2 overflow-x-auto">
         <table className="w-full min-w-[40rem] border-collapse text-sm tabular-nums" style={{ borderTop: "var(--rule-double)", borderBottom: "var(--rule-double)" }}>
           <thead>
             <tr className="text-ink-secondary text-xs" style={{ borderBottom: "var(--rule-dotted)" }}>
-              <th scope="col" aria-sort={sort.key === "order" ? "ascending" : "none"} className="bg-paper sticky left-0 py-2 pr-4 text-left align-bottom font-normal">
+              <th scope="col" aria-sort={sort.key === "order" ? "ascending" : "none"} className="bg-paper sticky left-0 z-[1] py-2 pr-4 text-left align-bottom font-normal shadow-[4px_0_6px_-4px_rgba(20,33,61,0.18)] sm:shadow-none">
                 <button type="button" onClick={() => setSort({ key: "order", desc: false })} className="hover:text-ink">Administration</button>
               </th>
               {COLUMNS.map((c) => (
@@ -91,9 +96,9 @@ export default function PresidentsPage() {
           </thead>
           <tbody>
             {rows.map((r) => (
-              <tr key={r.president} style={{ borderBottom: "var(--rule-hair)" }}>
+              <tr key={r.president} className="hover:bg-paper-raised" style={{ borderBottom: "var(--rule-hair)" }}>
                 {/* Pinned, so the name stays in view when the table scrolls sideways on a phone. */}
-                <th scope="row" className="bg-paper sticky left-0 py-2.5 pr-4 text-left font-normal">
+                <th scope="row" className="bg-paper sticky left-0 z-[1] py-2.5 pr-4 text-left font-normal shadow-[4px_0_6px_-4px_rgba(20,33,61,0.18)] sm:shadow-none">
                   {r.president}
                   <span className="text-ink-muted block text-xs">{r.term.replace("-", "–")}</span>
                 </th>

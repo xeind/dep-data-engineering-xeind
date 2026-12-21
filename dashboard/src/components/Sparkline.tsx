@@ -63,6 +63,9 @@ export default function Sparkline({ series, format, since, activeYear, onHoverYe
       >
         {sparse ? (
           <>
+            {since != null && before.length > 0 && (
+              <line x1={x(since) - 2} x2={x(since) - 2} y1={2} y2={H - 2} stroke="var(--rule)" strokeDasharray="1.5 2" />
+            )}
             {before.map((p) => (
               <circle key={p.year} cx={x(p.year)} cy={y(p.value)} r={2} fill="var(--paper)" stroke="var(--ink-muted)" strokeWidth={1.2} />
             ))}

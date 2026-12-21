@@ -100,7 +100,7 @@ export default function NeighboursPage() {
             <input type="range" min={first} max={last} value={year}
               onChange={(e) => { setPlaying(false); setYear(Number(e.target.value)); }}
               className="w-full accent-[var(--accent)]" />
-            <span className="text-ink-muted flex justify-between text-xs tabular-nums"><span>{first}</span><span>h / l or ← / → · space to play</span><span>{last}</span></span>
+            <span className="text-ink-muted flex justify-between text-xs tabular-nums"><span>{first}</span><span className="hidden sm:inline">h / l or ← / → · space to play</span><span>{last}</span></span>
           </label>
 
           <button type="button"
@@ -185,11 +185,19 @@ export default function NeighboursPage() {
               </>
             ) : (
               <>
-                <PeerChart measure={key} year={year} format={measure.format} unit={log ? `${measure.unit}, log scale` : measure.unit}
-                  log={log} annotations={annotations} label={`${measure.label} for five countries, ${first} to ${last}`} />
+                <PeerChart
+                  measure={key}
+                  year={year}
+                  onSelectYear={(y) => { setPlaying(false); setYear(Math.min(last, Math.max(first, y))); }}
+                  format={measure.format}
+                  unit={log ? `${measure.unit}, log scale` : measure.unit}
+                  log={log}
+                  annotations={annotations}
+                  label={`${measure.label} for five countries, ${first} to ${last}`}
+                />
                 <figcaption className="text-ink-secondary mt-3 text-xs">
                   <p className="text-ink-muted mb-2">
-                    Dashed line: the year in the table. Colours stay with each country, not its rank.
+                    Dashed line: the year in the table (click or drag the chart to scrub). Colours stay with each country, not its rank.
                     {log && " On a log scale equal steps are equal growth rates, so a steeper line grew faster."}
                   </p>
                   <ChartKey annotations={annotations} />
