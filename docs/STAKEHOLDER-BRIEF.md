@@ -45,6 +45,29 @@ how evenly they earn, so the 1985 reading of 41.0 does not compare with 2023.
   2025 it was last on income, at $4,066 behind Vietnam's $4,308. By 2024 it
   was also last on life expectancy (69.9 years) and infant mortality (21.7).
 
+## What I would do
+
+1. **Fresh grad weighing a job abroad: compare offers on what the pay
+   buys, not on the salary.** Take a foreign salary after rent, food and
+   the cost of sending money home, and set it against pay here. Home is
+   last of five neighbours on income per person, but it is still
+   growing: for someone born in 2005, income per person nearly doubled
+   (+99.5%) by age 20. Falling behind the neighbours is a reason to
+   compare carefully, not proof that staying is a loss.
+2. **OFW parent: plan for income at home to carry more of the
+   household.** Remittances peaked at 12.8% of GDP in 2005 and are now
+   8.5%, because the economy grew faster than the money sent home. A
+   family can still rely on them; the country relies on them less than
+   it did.
+3. **Health planners (DOH and local health offices): look first at
+   infant mortality.** It fell 65% since 1960, from 62.3 to 21.7 deaths
+   per 1,000 births, but has stayed at about 22 since 2014. The figure is
+   national, so the next step is to find which regions are holding it
+   up.
+
+If only one thing gets acted on, make it infant mortality. It is the
+one lived measure in this brief that has stopped improving.
+
 ## What this cannot say
 
 - Every number except the rice ratio is a national average. None says how a
